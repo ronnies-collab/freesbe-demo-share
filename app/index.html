@@ -1,0 +1,146 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="color-scheme" content="light"><!doctype html>
+<meta charset="utf-8">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freesbe UI</title>
+<style>
+/* Minimal viewer: version names on top, every page in a side menu, the phone as big as the window allows */
+@font-face{font-family:"EricaSansFOT";src:url(v2/fonts/EricaSansFOT-Regular.ttf) format("truetype");font-weight:351 550;font-display:swap}
+@font-face{font-family:"EricaSansFOT";src:url(v2/fonts/EricaSansFOT-Bold.ttf) format("truetype");font-weight:551 900;font-display:swap}
+:root{
+  --tq:#61D4D2; --tq-d:#368E8D; --tq-l:#E5F6F8;
+  --ink:#262626; --mut:#757575; --line:#E6EBEC; --bg:#F5F8F9; --card:#FFFFFF;
+  --f:"EricaSansFOT",-apple-system,"SF Pro Text",system-ui,sans-serif;
+  --num:-apple-system,"SF Pro Display",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+html,body{height:100svh}   /* iPhone Safari: only the part above its own toolbar */
+body{background:var(--bg);color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased;direction:rtl;display:grid;grid-template-rows:56px minmax(0,1fr)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible{outline:2px solid var(--tq-d);outline-offset:2px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.fsw{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--bg)}.fsw button{height:28px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--mut)}.fsw button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(38,38,38,.14)}
+.fcmp{font-size:13px;font-weight:700;color:var(--tq-d);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;white-space:nowrap}
+.top img{height:20px;width:auto;display:block}
+.vers{display:flex;gap:4px;padding:4px;border-radius:10px;background:var(--bg)}
+.vers button{min-width:52px;height:32px;padding:0 14px;border-radius:7px;font:700 13px var(--num);letter-spacing:.4px;color:var(--mut)}
+.vers button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(38,38,38,.14)}
+
+.main{display:grid;grid-template-columns:208px minmax(0,1fr);min-height:0}
+.nav{overflow:auto;padding:16px 12px;border-left:1px solid var(--line);background:var(--card);scrollbar-width:thin}
+.nav h2{margin:16px 10px 6px;font-size:11px;font-weight:700;color:var(--mut);letter-spacing:.2px}
+.nav h2:first-child{margin-top:0}
+.nav button{display:block;width:100%;text-align:right;height:36px;padding:0 10px;border-radius:8px;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav button:hover{background:var(--bg)}
+.nav button[aria-pressed="true"]{background:var(--tq-l);color:var(--tq-d);font-weight:700}
+.stage{position:relative;min-width:0}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+
+@media (max-width:720px){
+  body{grid-template-rows:56px auto minmax(0,1fr)}
+  .top{padding:0 12px}
+  .main{display:contents}
+  .nav{display:flex;gap:4px;overflow-x:auto;padding:8px 12px;border-left:0;border-bottom:1px solid var(--line)}
+  .nav h2{display:none}
+  .nav button{width:auto;flex:none;height:32px;padding:0 12px;font-size:13px}
+}
+</style>
+
+<header class="top">
+  <img src="v2/img/freesbe-wordmark.svg" alt="freesbe">
+  <div style="display:flex;align-items:center;gap:10px"><a href="owner-states.html" style="font-size:13px;font-weight:700;color:var(--tq-d);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;white-space:nowrap">4 מצבי בעל רכב</a><div class="vers" id="vers" role="group" aria-label="גרסה" hidden></div></div>
+</header>
+<div class="main">
+  <nav class="nav" id="nav" aria-label="עמודים"></nav>
+  <main class="stage"><iframe id="frame" title="מסך האפליקציה"></iframe></main>
+</div>
+
+<script>
+(function(){
+  // Every version = one entry + its own folder (v1/, v2/ ...). Built versions open any screen with #s=<screen>.
+  var ALL=[
+    ['כניסה',[['login','כניסה','fh-c-login.html']]],
+    ['רכב חשמלי',[
+      ['home','בית','fh-c-daniel.html'],['cars','הרכב שלי','fh-c-daniel.html#s=cars'],['about','על הרכב','fh-c-daniel.html#s=about'],
+      ['services','שירותים','fh-c-daniel.html#s=services'],['charge','טעינה','fh-c-daniel.html#s=charge'],['map','מפת טעינה','fh-c-daniel.html#s=map'],['scan','סריקת עמדה','fh-c-daniel.html#s=scan'],
+      ['session','טוען עכשיו','fh-c-daniel.html#s=session'],['receipt','קבלה','fh-c-daniel.html#s=receipt'],['station','העמדה שלי','fh-c-daniel.html#s=station'],
+      ['service','טיפולים','fh-c-daniel.html#s=service'],['insurance','ביטוח','fh-c-daniel.html#s=insurance'],['finance','מימון','fh-c-daniel.html#s=finance'],
+      ['docs','מסמכים','fh-c-daniel.html#s=docs'],['rental','השכרה','fh-c-daniel.html#s=rental'],['events','אירועים','fh-c-daniel.html#s=events'],
+      ['lights','מקרא נורות','fh-c-daniel.html#s=lights'],['more','אזור אישי','fh-c-daniel.html#s=more'],['ai','עוזר AI','fh-c-daniel.html#s=ai'],['aichat','שיחה עם AI','fh-c-daniel.html#s=aichat']]],
+    ['בעל רכב · עוד מצבים',[['evnop','חשמלי בלי פוינטר','fh-c-ev-nop.html'],['icep','בנזין עם פוינטר','fh-c-ice-p.html'],['icenop','בנזין בלי פוינטר','fh-c-ice-nop.html']]],
+    ['ליסינג',[
+      ['lhome','בית','fh-c-leasing.html'],['lcars','הרכב שלי','fh-c-leasing.html#s=cars'],['labout','על הרכב','fh-c-leasing.html#s=about'],
+      ['lservice','טיפולים ופניות','fh-c-leasing.html#s=service'],['lfinance','הליסינג שלי','fh-c-leasing.html#s=finance'],
+      ['linsurance','ביטוח','fh-c-leasing.html#s=insurance'],['ldocs','מסמכים ואישורים','fh-c-leasing.html#s=docs'],
+      ['lstation','העמדה בעבודה','fh-c-leasing.html#s=station'],['lmap','מפת טעינה','fh-c-leasing.html#s=map'],
+      ['lmore','אזור אישי','fh-c-leasing.html#s=more'],['lai','עוזר AI','fh-c-leasing.html#s=ai']]],
+    ['עוד משתמשים',[['phome','רק עמדה בבית','fh-c-home.html'],['pcharge','אין כלום, רוצה להטעין','fh-c-charge.html'],['pnew','נרשמה, עוד בלי רכב','fh-c-new.html']]]
+  ];
+  var BASIC=['login','home','phome','pcharge','pnew','evnop','icep','icenop'];          // the original prototype has no deep links
+  // V2 = the teammate's version: his own 13 screens, opened through his own menu
+  var TEAM=[['כניסה',[['login','כניסה','index.html#s=login'],['guest','מה יש לך?','index.html#s=guest']]],
+    ['האפליקציה',[['home','בית','index.html#s=home'],['energy','טעינה','index.html#s=energy'],['map','מפת עמדות','index.html#s=map'],
+      ['scan','סריקת עמדה','index.html#s=scan'],['session','טוען עכשיו','index.html#s=session'],['receipt','קבלה','index.html#s=receipt'],
+      ['car','הרכב שלי','index.html#s=car'],['services','שירותים','index.html#s=services'],['alerts','התראות','index.html#s=alerts'],
+      ['ai','freesbe AI','index.html#s=ai'],['more','אזור אישי','index.html#s=me']]]];
+  // V3 = the redesign content in the teammate's language (was V4): every page, in its own app (index.html#s=<screen>&p=<persona>)
+  var V3M=[['כניסה',[['login','כניסה','index.html#s=login'],['guest','מה יש לך?','index.html#s=guest']]],
+    ['רכב חשמלי',[['home','בית','index.html#s=home'],['cars','רכבים','index.html#s=cars'],['about','על הרכב','index.html#s=car'],
+      ['energy','טעינה','index.html#s=energy'],['station','העמדה שלי','index.html#s=station'],['map','מפת טעינה','index.html#s=map'],
+      ['scan','סריקת עמדה','index.html#s=scan'],['session','טוען עכשיו','index.html#s=session'],['receipt','קבלה','index.html#s=receipt'],
+      ['service','טיפולים','index.html#s=service'],['insurance','ביטוח','index.html#s=insurance'],['finance','מימון','index.html#s=finance'],
+      ['docs','מסמכים','index.html#s=docs'],['services','שירותים','index.html#s=services'],['rental','השכרה','index.html#s=rental'],
+      ['events','אירועים','index.html#s=events'],['more','אזור אישי','index.html#s=more'],['alerts','התראות','index.html#s=alerts'],
+      ['ai','עוזר AI','index.html#s=ai'],['aichat','שיחה עם AI','index.html#s=aichat']]],
+    ['עוד משתמשים',[['phome','רק עמדה בבית','index.html#s=home&p=charger'],['pcharge','אין כלום, רוצה להטעין','index.html#s=home&p=guest']]]];
+  // V4 = the redesign before the 03.12 charging flow (was V5): no separate charging screen; V5 = with it (was V3)
+  var NOCHG=ALL.map(function(g){ return [g[0],g[1].filter(function(it){ return it[0]!=='charge'; })]; });
+  var VERSIONS=[{id:'v2',menu:NOCHG}];   // 10.12: V1 removed
+  var vers=document.getElementById('vers'), nav=document.getElementById('nav'), frame=document.getElementById('frame');
+  var state={v:VERSIONS[VERSIONS.length-1].id, s:'home'};
+  function V(id){ for(var i=0;i<VERSIONS.length;i++) if(VERSIONS[i].id===id) return VERSIONS[i]; return VERSIONS[VERSIONS.length-1]; }
+  function has(v,s){ return !v.only||v.only.indexOf(s)>-1; }
+  function menu(v){ return v.menu||ALL; }
+  function file(s,v){ var M=menu(v||V(state.v)); for(var g=0;g<M.length;g++) for(var i=0;i<M[g][1].length;i++) if(M[g][1][i][0]===s) return M[g][1][i][2]; return null; }
+  var BUST='&b=1797983600';   // build stamp (client build sets it) so phones never show a cached page after an update
+  function src(v,s){ var f=file(s,v), h=f.indexOf('#'), q='?embed=1'+BUST; return v.id+'/'+(h<0?f+q:f.slice(0,h)+q+f.slice(h)); }
+  function render(){
+    var v=V(state.v); if(!file(state.s,v)||!has(v,state.s)) state.s='home';
+    vers.innerHTML=''; VERSIONS.forEach(function(x){ var b=document.createElement('button'); b.type='button'; b.textContent=x.id.toUpperCase();
+      b.setAttribute('aria-pressed',x.id===v.id); b.onclick=function(){ go(x.id,state.s); }; vers.appendChild(b); });
+    nav.innerHTML=''; menu(v).forEach(function(g){ var items=g[1].filter(function(it){ return has(v,it[0]); }); if(!items.length) return;
+      var h=document.createElement('h2'); h.textContent=g[0]; nav.appendChild(h);
+      items.forEach(function(it){ var b=document.createElement('button'); b.type='button'; b.textContent=it[1];
+        b.setAttribute('aria-pressed',it[0]===state.s); b.onclick=function(){ go(v.id,it[0]); }; nav.appendChild(b); }); });
+    var u=src(v,state.s); if(frame.getAttribute('src')!==u) frame.setAttribute('src',u);
+  }
+  function go(v,s){ state.v=v; state.s=s; var h='#'+v+'-'+s; if(location.hash!==h) history.replaceState(null,'',h); render(); }
+  function read(){ var m=/^#(v\d+)-([a-z]+)$/.exec(location.hash||''); if(m){ state.v=V(m[1]).id; state.s=m[2]; } }
+  // keep the menu in sync when you navigate inside the prototype
+  // one fit for every built version (V1's own fit made it smaller and top-pinned): the phone is centred in the frame
+  // with 16px clear on every side, the same size in V1 and V2, never cut off
+  function fit(){ try{ var d=frame.contentDocument, st=d&&d.querySelector('.stagewrap > .stage'); if(!st) return;
+    var W=frame.clientWidth, H=frame.clientHeight, P=W<520?16:24, T=W<520?12:20, B=W<520?28:28, f0=Math.min((H-T-B)/736,(W-2*P)/340), k=W<520?Math.max(f0,Math.min(1,(W-2*P)/340)):f0, sc=k>f0+.001; /* 16.12: on a laptop/desktop the whole phone always fits the window; only on a phone-width window it keeps real size and scrolls */
+    var s=d.getElementById('vw-fit'); if(!s){ s=d.createElement('style'); s.id='vw-fit'; d.head.appendChild(s); }
+    s.textContent='html .pbar,html .pfoot{display:none!important}'
+      +'html body .stagewrap{position:fixed!important;inset:0!important;display:grid!important;place-items:'+(sc?'start center':'center')+'!important;padding:'+T+'px 0 '+B+'px!important;box-sizing:border-box!important;margin:0!important;overflow:'+(sc?'hidden auto':'hidden')+'!important}'
+      +'html body .stagewrap > .stage{transform:scale('+k+')!important;transform-origin:center!important;margin:'+((k-1)*368)+'px '+((k-1)*170)+'px!important}';
+  }catch(e){} }
+
+  addEventListener('resize',function(){ fit(); setTimeout(fit,120); });
+  frame.addEventListener('load',function(){ fit(); setTimeout(fit,80); setTimeout(fit,500); try{
+    // the original login page has no embed mode: hide its page bar here (the file itself stays untouched)
+    var d=frame.contentDocument; if(d&&d.querySelector('.bar .pchips')&&!d.getElementById('vw-embed')){ var st=d.createElement('style'); st.id='vw-embed';
+      st.textContent='.bar{display:none!important}'; d.head.appendChild(st); frame.contentWindow.dispatchEvent(new Event('resize')); }
+    var L=frame.contentWindow.location, f=L.pathname.split('/').pop(), m=/[#&]s=([a-z]+)/.exec(L.hash), k=f+(m?'#s='+m[1]:'');
+    var M=menu(V(state.v)); if(V(state.v).menu) return; for(var g=0;g<M.length;g++) for(var i=0;i<M[g][1].length;i++) if(M[g][1][i][2]===k&&M[g][1][i][0]!==state.s){ go(state.v,M[g][1][i][0]); return; }
+  }catch(e){} });
+  addEventListener('hashchange',function(){ read(); render(); });
+  read(); render();
+})();
+</script>
+
+</body></html>

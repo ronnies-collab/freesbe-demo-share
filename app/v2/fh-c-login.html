@@ -1,0 +1,1817 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head><meta name="color-scheme" content="light"><meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הפריסבי שלי</title>
+<style>
+@font-face{font-family:"EricaSansFOT";src:url(fonts/EricaSansFOT-Regular.ttf) format("truetype");ascent-override:76%;descent-override:24%;line-gap-override:0%;font-weight:351 550;font-display:swap;unicode-range:U+0000-0024,U+0026-002F,U+003A-20A9,U+20AB-FFFF}
+@font-face{font-family:"EricaSansFOT";src:url(fonts/EricaSansFOT-Bold.ttf) format("truetype");ascent-override:76%;descent-override:24%;line-gap-override:0%;font-weight:551 900;font-display:swap;unicode-range:U+0000-0024,U+0026-002F,U+003A-20A9,U+20AB-FFFF}
+/* login · phone + SMS code for freesbe customers, or continue as a guest (→ "אין כלום, רוצה להטעין") */
+:root{--tq:#61D4D2;--tq-d:#368E8D;--ink:#262626;--mut:#757575;--line:#ECECEC;--bg:#F5F8F9;
+  --f:"EricaSansFOT",-apple-system,"SF Pro Text",system-ui,sans-serif;--num:-apple-system,"SF Pro Display",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px max(16px,env(safe-area-inset-left,0px)) 0}
+.ttl{font-size:15px;font-weight:700;margin-inline-end:auto}.ttl small{font-weight:500;color:var(--mut);margin-inline-start:8px;font-size:12.5px}
+.pchips{display:flex;gap:4px;padding:3px;border-radius:99px;background:rgba(127,140,142,.14)}
+.pchips a{font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;opacity:.75}
+.pchips a.on{background:#fff;opacity:1;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.stage{display:grid;place-items:center;padding:18px 16px 28px}
+.phone{width:390px;max-width:none;aspect-ratio:390/844;transform-origin:top center;border-radius:54px;background:#262626;padding:11px;box-shadow:0 30px 60px -30px rgba(0,40,40,.45)}
+.screen{position:relative;height:100%;border-radius:44px;overflow:hidden;
+  background:radial-gradient(130% 50% at 50% -4%,rgba(97,212,210,.22),rgba(97,212,210,0) 62%),radial-gradient(55% 22% at 12% 46%,rgba(97,212,210,.16),transparent 72%),radial-gradient(45% 20% at 92% 58%,rgba(255,228,0,.12),transparent 72%),radial-gradient(60% 24% at 30% 92%,rgba(127,232,229,.14),transparent 72%),#F5F8F9}
+.sb{position:absolute;inset:0 0 auto;height:50px;display:flex;justify-content:space-between;align-items:center;padding:0 30px;font:600 15px var(--num);direction:ltr;z-index:3}
+.di{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000}
+.bt{width:25px;height:12px;border-radius:4px;border:1.5px solid #262626;position:relative}.bt::after{content:"";position:absolute;inset:1.5px;width:70%;border-radius:2px;background:#262626}
+.v{position:absolute;inset:0;padding:96px 24px 34px;display:flex;flex-direction:column;transition:opacity .28s,transform .28s}
+.v[hidden]{display:flex!important;opacity:0;transform:translateX(-24px);pointer-events:none}
+.wm{height:30px;width:auto;align-self:flex-start;margin-bottom:34px}
+h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+.sub{margin:10px 0 0;font-size:15px;line-height:1.45;color:var(--mut);max-width:30ch}
+.fld{margin-top:28px;background:#fff;border-radius:18px;box-shadow:0 1px 2px rgba(10,30,30,.04),0 12px 26px -18px rgba(10,40,40,.25);padding:12px 16px 10px;border:1.5px solid transparent;transition:border-color .2s}
+.fld:focus-within{border-color:var(--tq)}
+.fld label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+.fld input{width:100%;border:0;outline:0;background:none;font:600 22px var(--num);letter-spacing:.5px;color:var(--ink);direction:ltr;text-align:right;padding:2px 0}
+.fld input::placeholder{color:#b9c2c3;font-weight:500}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:12px;border:0;font:700 16px var(--f);cursor:pointer;width:100%}
+.btn.p{background:var(--tq);color:var(--ink);margin-top:14px;box-shadow:0 10px 22px -14px rgba(0,150,146,.9)}
+.btn.p:active{transform:scale(.985)}
+.btn.s{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn svg{width:18px;height:18px}
+.or{display:flex;align-items:center;gap:12px;margin:26px 0 18px;color:#A3A3A3;font-size:13px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.gcap{margin:10px 4px 0;text-align:center;font-size:12.5px;color:var(--mut);line-height:1.4}
+.legal{margin-top:auto;text-align:center;font-size:11.5px;color:#A3A3A3;line-height:1.5}
+.legal u{text-underline-offset:2px}
+.back{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 1px var(--line);cursor:pointer;margin-bottom:26px;border:0}
+.back svg{width:18px;height:18px}
+.otp{display:flex;gap:10px;justify-content:center;margin-top:30px;direction:ltr}
+.otp span{width:60px;height:68px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(10,30,30,.04),0 10px 22px -16px rgba(10,40,40,.3);display:grid;place-items:center;font:600 28px var(--num);border:1.5px solid transparent;transition:border-color .2s,transform .2s}
+.otp span.cur{border-color:var(--tq)}
+.otp span.f{transform:translateY(-2px)}
+.auto{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:16px;font-size:13px;color:var(--tq-d);min-height:20px}
+.resend{margin-top:10px;text-align:center;font-size:13px;color:var(--mut)}
+.ok{width:76px;height:76px;border-radius:50%;background:var(--tq);display:grid;place-items:center;margin:40px auto 22px;box-shadow:0 18px 30px -18px rgba(0,150,146,.9)}
+.ok svg{width:36px;height:36px}
+.v.done{align-items:stretch;text-align:center}
+.v.done .sub{margin-inline:auto}
+.cars{margin-top:26px;background:#fff;border-radius:20px;padding:6px 16px;box-shadow:0 1px 2px rgba(10,30,30,.04),0 12px 26px -18px rgba(10,40,40,.25);text-align:right}
+.car{display:flex;align-items:center;gap:12px;padding:10px 0}.car + .car{border-top:1px solid #F5F8F9}
+.car img{width:74px;height:40px;object-fit:contain;transform:scaleX(-1)}
+.car span{display:grid;gap:1px;flex:1}.car b{font-size:15px}.car small{font-size:12.5px;color:var(--mut)}
+.pl{font:700 11.5px/20px var(--num);letter-spacing:.5px;background:#FFE500;border-radius:4px;padding:0 7px;box-shadow:inset 0 0 0 1.2px rgba(0,0,0,.7);direction:ltr}
+.v.done .btn.p{margin-top:auto}
+@media (prefers-reduced-motion:reduce){.v{transition:none}}
+a[href^='tel:'],a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;font:inherit!important;pointer-events:none}</style>
+<script>window.NO_REORDER_HINT=1</script><style data-layer="login-id">html:not(#a):not(#b):not(#c) #v4 .fld{margin-top:0!important}html:not(#a):not(#b):not(#c) #phf{margin-top:12px!important}html:not(#a):not(#b):not(#c) #nm{font-family:inherit!important;direction:rtl!important;letter-spacing:0!important}html:not(#a):not(#b):not(#c) .lcons{display:flex!important;align-items:center!important;gap:8px!important;margin:12px 2px 0!important;font-size:12px!important;line-height:16px!important;font-weight:400!important;color:#262626!important;cursor:pointer!important}html:not(#a):not(#b):not(#c) .lcons input{position:absolute!important;opacity:0!important;pointer-events:none!important}html:not(#a):not(#b):not(#c) .lcons i{flex:none!important;width:20px!important;height:20px!important;border-radius:6px!important;box-shadow:inset 0 0 0 1.5px #C9CFCF!important;display:grid!important;place-items:center!important;background:#fff!important}html:not(#a):not(#b):not(#c) .lcons input:checked+i{background:#61D4D2!important;box-shadow:none!important}html:not(#a):not(#b):not(#c) .lcons input:checked+i::after{content:""!important;width:9px!important;height:5px!important;border-left:2px solid #06201f!important;border-bottom:2px solid #06201f!important;transform:rotate(-45deg) translate(1px,-1px)!important}html:not(#a):not(#b):not(#c) #go4{margin-top:16px!important}</style></head>
+<body>
+<div class="bar"><span class="ttl">freesbe · V2<small>כניסה בתעודת זהות וטלפון · לנסות: 050-123-4567 הוא מספר מוכר, כל מספר אחר פותח חשבון חדש</small></span>
+  <nav class="pchips" aria-label="פרסונה"><a class="on">כניסה</a><a href="fh-c-daniel.html">רכב חשמלי</a><a href="fh-c-home.html">רק עמדה בבית</a><a href="fh-c-charge.html">אין כלום, רוצה להטעין</a></nav></div>
+<div class="stage"><div class="phone"><div class="screen">
+  <div class="sb"><span>9:41</span><span class="di"></span><span class="bt"></span></div>
+
+  <section class="v lg" id="v1"><div class="lg-band"><img class="wm" src="img/freesbe-wordmark.svg" alt="freesbe"><h1>היי, טוב לראות אותך</h1><p class="lg-sub">הרכב, הטעינה והביטוח שלך במקום אחד</p><img class="lg-car" src="img/g6-side.webp" alt=""></div><div class="lg-sheet"><h2>כניסה</h2><p class="sub">נשלח קוד אימות ב-SMS</p><div class="fld" id="idf"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16c.6-1.3 1.6-2 2.7-2s2.1.7 2.7 2M14 10h4M14 13.5h3"/></svg></span><span class="fw"><label for="idn">תעודת זהות</label><input id="idn" type="tel" inputmode="numeric" maxlength="9" placeholder="000000000" autocomplete="off"></span></div><div class="fld" id="phf"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span><span class="fw"><label for="ph">מספר טלפון</label><input id="ph" type="tel" inputmode="tel" placeholder="050-000-0000" autocomplete="tel"></span></div><button class="btn p" id="send">לשלוח קוד</button><div class="or">או</div><a class="btn s" href="fh-c-charge.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#61D4D2"/></svg>להמשיך כאורח</a><p class="legal">המשך הכניסה מהווה אישור של <u>תנאי השימוש</u> ו<u>מדיניות הפרטיות</u></p></div></section>
+
+  <section class="v lg" id="v2" hidden><div class="lg-band lg-band-s"><button class="back" id="b2" aria-label="חזרה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1>מה הקוד?</h1><p class="lg-sub">שלחנו קוד בן 4 ספרות ל-<bdi id="ph2">050-123-4567</bdi></p></div><div class="lg-sheet"><div class="otp" id="otp"><span class="cur"></span><span></span><span></span><span></span></div><div class="auto" id="auto"></div><p class="resend">לא הגיע? אפשר לשלוח שוב בעוד <bdi>0:24</bdi></p></div></section>
+
+  <section class="v lg" id="v4" hidden><div class="lg-band lg-band-s"><h1>נעים להכיר</h1><p class="lg-sub">פתחנו לך חשבון. נשאר רק השם</p></div><div class="lg-sheet"><div class="fld" id="nmf"><span class="fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3 3.8-4.5 7-4.5s5.8 1.5 7 4.5"/></svg></span><span class="fw"><label for="nm">שם מלא</label><input id="nm" type="text" placeholder="למשל: נועה לוי" autocomplete="name"></span></div><label class="lcons" id="lcons"><input type="checkbox" id="mk"><i></i><span>אשמח לקבל עדכונים והטבות מ-freesbe</span></label><button class="btn p" id="go4">להמשיך</button></div></section>
+
+  <section class="v done" id="v3" hidden>
+    <div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#262626" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h1>מצאנו אותך, גיא</h1>
+    <p class="sub">אלה הרכבים והעמדות שרשומים על שמך ב-freesbe</p>
+    <div class="cars">
+      <div class="car"><img src="img/g6-side.webp" alt=""><span><b>XPeng G6</b><small>הרכב שלך</small></span><span class="pl">412-87-603</span></div>
+      <div class="car"><img src="img/tiggo-side-clean.webp" alt=""><span><b>Tiggo 7 PHEV</b><small>של מיכל</small></span><span class="pl">238-51-904</span></div>
+    </div>
+    <a class="btn p" href="fh-c-daniel.html">כניסה לאפליקציה</a>
+  </section>
+</div></div></div>
+<script>
+(function(){
+  var v1=document.getElementById('v1'), v2=document.getElementById('v2'), v3=document.getElementById('v3'), v4=document.getElementById('v4'), ph=document.getElementById('ph'), t;
+  var KNOWN='0501234567';
+  function show(a,b){ a.hidden=true; b.hidden=false; }
+  function leave(u){ if(window.__noGo) window.__went=u; else location.href=u; }
+  ph.addEventListener('input',function(){ var d=ph.value.replace(/\D/g,'').slice(0,10); ph.value=d.length>6?d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6):d.length>3?d.slice(0,3)+'-'+d.slice(3):d; });
+  var idn=document.getElementById('idn');
+  idn.addEventListener('input',function(){ idn.value=idn.value.replace(/\D/g,'').slice(0,9); });
+  document.getElementById('send').addEventListener('click',function(){
+    if(idn.value.length<9) idn.value='012345678';
+    if(ph.value.replace(/\D/g,'').length<10) ph.value='050-123-4567';
+    var known=ph.value.replace(/\D/g,'')===KNOWN;
+    document.getElementById('ph2').textContent=ph.value; show(v1,v2);
+    var boxes=[].slice.call(document.querySelectorAll('#otp span')), code='4821', i=0, auto=document.getElementById('auto');
+    boxes.forEach(function(b){ b.textContent=''; b.className=''; }); boxes[0].className='cur'; auto.textContent='';
+    clearTimeout(t); t=setTimeout(function step(){
+      if(i===0) auto.textContent='הקוד הגיע ב-SMS ומולא אוטומטית';
+      boxes[i].textContent=code[i]; boxes[i].className='f'; i++;
+      if(i<4){ boxes[i].className='cur'; t=setTimeout(step,170); } else t=setTimeout(function(){ show(v2,known?v3:v4); },650);
+    },900);
+  });
+  document.getElementById('b2').addEventListener('click',function(){ clearTimeout(t); show(v2,v1); });
+  document.getElementById('go4').addEventListener('click',function(){ leave('fh-c-new.html'); });
+  var enter=document.querySelector('#v3 a.btn'); if(enter) enter.addEventListener('click',function(e){ if(window.__noGo){ e.preventDefault(); window.__went=enter.getAttribute('href'); } });
+})();
+</script>
+<script>(function(){ var ph=document.querySelector('.phone'), st=ph.parentElement;
+function fit(){ var k=Math.min(1,(innerHeight-130)/844,(innerWidth-24)/390); ph.style.transform='scale('+k+')'; ph.style.marginBottom=(844*(k-1))+'px'; }
+fit(); addEventListener('resize',fit); })();</script>
+<script>(function(){ if(!/[?&]embed/.test(location.search)) return; var st=document.createElement('style'); st.textContent='.bar{display:none!important}.stage{padding:12px 0!important}'; document.head.appendChild(st); var ph=document.querySelector('.phone'); function fit(){ var k=Math.min(1,(innerHeight-24)/844,(innerWidth-24)/390); ph.style.transform='scale('+k+')'; ph.style.marginBottom=(844*(k-1))+'px'; } fit(); addEventListener('resize',fit); setTimeout(fit,50); })();</script><style data-layer="layer-ds.css">/* freesbe · V2 design layer
+   One system on top of every V1 screen, from the Freesbe Design System (Figma, read-only):
+   gutter 16 · rhythm 8 · section gap 24 · connected 16 · radii 16/8/4 · type H32 H24 T18 T16 T14 T12 */
+:root{
+  --tq:#61D4D2; --tq-d:#368E8D; --tq-m:#AEECEB; --tq-l:#E5F6F8;
+  --yel:#FBE64D; --yel-l:#FFF9CC; --plate:#FFE500;
+  --ink:#262626; --mut:#757575; --div:#ECECEC; --bg:#F5F8F9; --card:#FFFFFF;
+  --ok:#258750; --ok-l:#DDFFED; --warn:#C77A12; --warn-l:#FFF6EC; --err:#FB4118;
+  --g:16px;                         /* screen gutter */
+  --r-l:16px; --r-m:8px; --r-s:4px; /* DS rounded corners */
+  --sh:0 1px 2px rgba(38,38,38,.04),0 6px 20px -6px rgba(38,38,38,.10);
+  --sh-hi:0 2px 4px rgba(38,38,38,.04),0 14px 32px -10px rgba(38,38,38,.18);
+}
+
+/* ---------- type scale ---------- */
+.proto:not(#v2) .screen{color:var(--ink)}
+.proto:not(#v2) .lt2{font-size:32px!important;line-height:40px!important;font-weight:700!important;letter-spacing:-.01em!important;padding:4px var(--g) 0!important;margin:0!important}
+.proto:not(#v2) .lt2:empty{display:none!important}
+.proto:not(#v2) .lt2.tabt,.proto:not(#v2) .content > .lt2[style]{padding-top:16px!important}
+.proto:not(#v2) .sub2,.proto:not(#v2) .sub3{font-size:14px!important;line-height:20px!important;color:var(--mut)!important;padding:4px var(--g) 0!important;margin:0!important;text-align:right!important;left:auto!important}
+.proto:not(#v2) .fsec,.proto:not(#v2) .gsec,.proto:not(#v2) .h5,.proto:not(#v2) .svsec{font-size:18px!important;line-height:24px!important;font-weight:700!important;color:var(--ink)!important;padding:24px var(--g) 12px!important;margin:0!important;letter-spacing:0!important;text-transform:none!important}
+.proto:not(#v2) .fsec b{font-size:18px!important;font-weight:700!important}
+.proto:not(#v2) .fsec.sm2{padding-top:24px!important}
+.proto:not(#v2) small{letter-spacing:0}
+
+/* ---------- page header (back button row) ---------- */
+.proto:not(#v2) .gh{padding:52px 12px 4px!important;min-height:0!important}
+.proto:not(#v2) .gh .back:not(.txt){width:40px!important;height:40px!important;border-radius:50%!important;background:var(--card)!important;box-shadow:var(--sh)!important;border:0!important}
+.proto:not(#v2) .gh .back.txt{width:auto!important;padding:0 16px!important;border-radius:20px!important;font-size:14px!important;font-weight:700!important}
+
+/* ---------- content: every block sits on the same 16px gutter ---------- */
+.proto:not(#v2) .content{padding-bottom:128px!important}
+.proto:not(#v2) .grp,.proto:not(#v2) .mlist,.proto:not(#v2) .rlist,.proto:not(#v2) .elist,.proto:not(#v2) .rsr,.proto:not(#v2) .rcar,.proto:not(#v2) .nextd,.proto:not(#v2) .docw,
+.proto:not(#v2) .statc,.proto:not(#v2) .scv,.proto:not(#v2) .scfd,.proto:not(#v2) .tyre,.proto:not(#v2) .segc,.proto:not(#v2) .tiles2,.proto:not(#v2) .garage2,.proto:not(#v2) .hsb,
+.proto:not(#v2) .addrow,.proto:not(#v2) .cfa,.proto:not(#v2) .msearch[style]{margin-left:var(--g)!important;margin-right:var(--g)!important}
+.proto:not(#v2) .rnote{margin:12px var(--g) 0!important;padding:0!important;font-size:12px!important;line-height:18px!important;color:var(--mut)!important}
+
+/* cards: one surface, one radius, one shadow */
+.proto:not(#v2) .grp,.proto:not(#v2) .mlist,.proto:not(#v2) .rlist,.proto:not(#v2) .elist,.proto:not(#v2) .rsr,.proto:not(#v2) .rcar,.proto:not(#v2) .nextd,.proto:not(#v2) .docw,
+.proto:not(#v2) .statc,.proto:not(#v2) .scfd,.proto:not(#v2) .tyre,.proto:not(#v2) .t2,.proto:not(#v2) .fgrid .t,.proto:not(#v2) .hgrp,.proto:not(#v2) .q,
+.proto:not(#v2) .svc,.proto:not(#v2) .cx-card{border-radius:var(--r-l)!important;background:var(--card)!important;box-shadow:var(--sh)!important;border:0!important}
+.proto:not(#v2) .nextd,.proto:not(#v2) .rcar,.proto:not(#v2) .docw,.proto:not(#v2) .statc,.proto:not(#v2) .rsr,.proto:not(#v2) .scfd{padding:16px!important}
+.proto:not(#v2) .nextd,.proto:not(#v2) .rcar,.proto:not(#v2) .docw,.proto:not(#v2) .rsr,.proto:not(#v2) .segc,.proto:not(#v2) .garage2{margin-top:16px!important}
+
+/* list rows: 56 min height, 16 inside, hairline dividers that start at the text */
+.proto:not(#v2) .rw,.proto:not(#v2) .mrow,.proto:not(#v2) .srow,.proto:not(#v2) .rrow,.proto:not(#v2) .erow{min-height:56px!important;padding:12px 16px!important;gap:12px!important;align-items:center!important;font-size:16px!important;line-height:22px!important}
+.proto:not(#v2) .rw small,.proto:not(#v2) .mrow small,.proto:not(#v2) .srow small,.proto:not(#v2) .rrow small,.proto:not(#v2) .erow small{font-size:14px!important;line-height:20px!important;color:var(--mut)!important;margin-top:2px!important}
+.proto:not(#v2) .rw .v{font-size:14px!important;color:var(--mut)!important;gap:4px!important;white-space:nowrap!important}
+.proto:not(#v2) .rw + .rw,.proto:not(#v2) .mrow + .mrow,.proto:not(#v2) .srow + .srow,.proto:not(#v2) .rrow + .rrow,.proto:not(#v2) .erow + .erow{border-top:1px solid var(--div)!important}
+.proto:not(#v2) .ri{width:36px!important;height:36px!important;border-radius:var(--r-m)!important;background:var(--tq-l)!important;color:var(--tq-d)!important;flex:none!important;display:grid!important;place-items:center!important}
+.proto:not(#v2) .ri svg{width:18px!important;height:18px!important}
+
+/* ---------- buttons: DS radius 8, 48 tall, one weight ---------- */
+.proto:not(#v2) .cta .p,.proto:not(#v2) .cta .s,.proto:not(#v2) .cfa .p,.proto:not(#v2) .cfa .s,.proto:not(#v2) .rgo,.proto:not(#v2) .hsb .p,.proto:not(#v2) .hsb .s,.proto:not(#v2) .stopb,
+.proto:not(#v2) .sbtn2 .navb,.proto:not(#v2) .sbtn2 .scan,.proto:not(#v2) .cx-acts .pri,.proto:not(#v2) .cx-acts .sec{min-height:48px!important;height:auto!important;border-radius:var(--r-m)!important;font-size:16px!important;font-weight:700!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:0 16px!important;box-shadow:none!important}
+.proto:not(#v2) .cta .p,.proto:not(#v2) .cfa .p,.proto:not(#v2) .rgo,.proto:not(#v2) .hsb .p,.proto:not(#v2) .sbtn2 .scan,.proto:not(#v2) .cx-acts .pri{background:var(--tq)!important;color:var(--ink)!important;border:0!important}
+.proto:not(#v2) .cta .s,.proto:not(#v2) .cfa .s,.proto:not(#v2) .hsb .s,.proto:not(#v2) .sbtn2 .navb,.proto:not(#v2) .cx-acts .sec,.proto:not(#v2) .stopb{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--div)!important}
+.proto:not(#v2) .cta,.proto:not(#v2) .cfa,.proto:not(#v2) .hsb{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:16px!important}
+.proto:not(#v2) .hsb{margin-top:16px!important}
+.proto:not(#v2) .rgo{margin-top:16px!important;width:100%!important}
+.proto:not(#v2) .ebt,.proto:not(#v2) .wal{min-height:36px!important;border-radius:var(--r-m)!important;padding:0 14px!important;font-size:14px!important;font-weight:700!important;display:inline-flex!important;align-items:center!important;background:var(--tq-l)!important;color:var(--tq-d)!important;border:0!important;white-space:nowrap!important}
+
+/* ---------- hero cards (נקסט טיפול / ביטוח / מימון) ---------- */
+.proto:not(#v2) .nextd{padding-left:96px!important;min-height:0!important}
+.proto:not(#v2) .nextd .nx3{width:64px!important;height:64px!important;left:16px!important;top:16px!important}
+.proto:not(#v2) .nextd .k{font-size:12px!important;font-weight:700!important;color:var(--tq-d)!important;letter-spacing:.02em!important}
+.proto:not(#v2) .nextd h4{font-size:24px!important;line-height:30px!important;font-weight:700!important;margin:4px 0 0!important}
+.proto:not(#v2) .nextd .place{font-size:14px!important;color:var(--mut)!important;margin-top:8px!important;line-height:20px!important}
+.proto:not(#v2) .nextd .cta{margin-left:-80px!important}
+
+/* small number tiles */
+.proto:not(#v2) .tiles2{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+.proto:not(#v2) .t2{padding:16px!important;min-height:0!important}
+.proto:not(#v2) .t2 small{font-size:12px!important;color:var(--mut)!important}
+.proto:not(#v2) .t2 b{font-size:24px!important;line-height:30px!important;font-weight:700!important;font-variant-numeric:tabular-nums}
+
+/* segmented control */
+.proto:not(#v2) .segc{border-radius:var(--r-m)!important;padding:4px!important;background:#ECEFF0!important;box-shadow:none!important}
+.proto:not(#v2) .segc span{border-radius:6px!important;font-size:14px!important;min-height:32px!important}
+.proto:not(#v2) .segc span.on{background:var(--card)!important;box-shadow:0 1px 3px rgba(38,38,38,.14)!important}
+
+/* ---------- status pills ---------- */
+.proto:not(#v2) .rtag,.proto:not(#v2) .nb,.proto:not(#v2) .pill,.proto:not(#v2) .nrw em{border-radius:var(--r-s)!important;font-size:12px!important;font-weight:700!important;padding:2px 8px!important;line-height:18px!important}
+.proto:not(#v2) .rtag{direction:ltr!important;unicode-bidi:isolate!important}
+.proto:not(#v2) .nrw em.ok{background:var(--ok-l)!important;color:var(--ok)!important}
+.proto:not(#v2) .nrw em.busy{background:#F0F0F0!important;color:var(--mut)!important}
+
+/* license plates: brand yellow, DS small radius */
+.proto:not(#v2) .ccpl,.proto:not(#v2) .pl{border-radius:var(--r-s)!important}
+
+/* ---------- lists with images ---------- */
+.proto:not(#v2) .rrow img,.proto:not(#v2) .mrow img{width:72px!important;height:40px!important;object-fit:contain!important;flex:none!important}
+.proto:not(#v2) .rtx{min-width:0!important;flex:1!important}
+.proto:not(#v2) .rtx b{display:block!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:16px!important;line-height:22px!important}
+.proto:not(#v2) .rpr{text-align:left!important;flex:none!important;display:grid!important;justify-items:end!important;gap:2px!important}
+.proto:not(#v2) .rpr b{font-size:18px!important;font-variant-numeric:tabular-nums}
+.proto:not(#v2) .rpr small{font-size:12px!important}
+
+/* events */
+.proto:not(#v2) .edt{width:48px!important;height:52px!important;border-radius:var(--r-m)!important;background:var(--tq-l)!important;flex:none!important;display:grid!important;place-content:center!important;text-align:center!important}
+.proto:not(#v2) .edt b{font-size:20px!important;line-height:22px!important}
+.proto:not(#v2) .edt small{font-size:12px!important;color:var(--tq-d)!important;margin:0!important}
+.proto:not(#v2) .etx{flex:1!important;min-width:0!important}
+.proto:not(#v2) .etx b{font-size:16px!important;line-height:22px!important;}
+
+/* ---------- home ---------- */
+.proto:not(#v2) .fhh{padding:8px var(--g) 0!important}
+.proto:not(#v2) .fht{font-size:32px!important;line-height:40px!important}
+.proto:not(#v2) .chips{padding:12px var(--g) 4px!important;gap:8px!important;scroll-padding-inline:var(--g)!important}
+.proto:not(#v2) .chip{height:40px!important;border-radius:20px!important;box-shadow:var(--sh)!important;font-size:14px!important;padding:0 14px 0 10px!important;gap:6px!important}
+.proto:not(#v2) .chip img{width:24px!important;height:24px!important}
+.proto:not(#v2) .svcb{margin:16px var(--g) 0!important;border-radius:var(--r-l)!important;padding:12px 16px 12px 44px!important;min-height:64px!important}
+.proto:not(#v2) .svcb .svcx{left:12px!important;width:24px!important;height:24px!important}
+.proto:not(#v2) .ccs{padding:16px var(--g) 16px!important;gap:12px!important;scroll-padding-inline:var(--g)!important;margin:0!important}
+.proto:not(#v2) .ccs > .cc{flex:0 0 calc(100% - 0px)!important;border-radius:var(--r-l)!important;padding:20px!important;scroll-snap-align:center!important}
+.proto:not(#v2) .cqa{gap:8px!important;margin-top:16px!important}
+.proto:not(#v2) .q{border-radius:var(--r-m)!important;box-shadow:0 0 0 1px var(--div)!important;padding:10px 6px!important;min-height:72px!important;justify-content:center!important}
+.proto:not(#v2) .q b{font-size:12px!important;line-height:16px!important}
+.proto:not(#v2) .ccd,.proto:not(#v2) .prd{margin:0!important;padding:0!important;height:8px!important;gap:6px!important;justify-content:center!important;align-items:center!important}
+.proto:not(#v2) .hcar{padding:16px var(--g) 16px!important;gap:12px!important;margin:8px 0 0!important;scroll-padding-inline:var(--g)!important}
+.proto:not(#v2) .hgrp{flex:0 0 100%!important;border-radius:var(--r-l)!important}
+.proto:not(#v2) .hcd{margin-top:0!important}
+.proto:not(#v2) .prw{margin-top:16px!important}
+.proto:not(#v2) .prs{padding:0 var(--g) 16px!important;gap:12px!important;scroll-padding-inline:var(--g)!important}
+.proto:not(#v2) .pr{border-radius:var(--r-l)!important}
+.proto:not(#v2) .prk{font-size:12px!important;font-weight:700!important}
+.proto:not(#v2) .fgrid{padding:0 var(--g)!important;gap:8px!important}
+.proto:not(#v2) .fgrid .t{padding:16px!important;gap:8px!important;min-height:112px!important}
+.proto:not(#v2) .fgrid .t b{font-size:16px!important;line-height:22px!important}
+.proto:not(#v2) .fgrid .t small{font-size:12px!important}
+
+/* ---------- services grid ---------- */
+.proto:not(#v2) .svh{padding:16px var(--g) 0!important}
+.proto:not(#v2) .svh h2{font-size:32px!important;line-height:40px!important;margin:0!important}
+.proto:not(#v2) .svh p{font-size:14px!important;line-height:20px!important;color:var(--mut)!important;margin:4px 0 0!important}
+.proto:not(#v2) .svg3{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important;padding:0 var(--g)!important}
+.proto:not(#v2) .svc{padding:12px 8px 14px!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:4px!important;min-height:132px!important}
+.proto:not(#v2) .svc img{width:56px!important;height:56px!important;margin-bottom:4px!important}
+.proto:not(#v2) .svc b{font-size:14px!important;line-height:18px!important}
+.proto:not(#v2) .svc small{font-size:12px!important;line-height:16px!important;color:var(--mut)!important}
+
+/* ---------- more / search ---------- */
+.proto:not(#v2) .msearch[style]{margin-top:16px!important;height:48px!important;border-radius:var(--r-m)!important}
+.proto:not(#v2) .content > .grp[style]{margin-top:16px!important}
+.proto:not(#v2) .addrow{margin-top:16px!important;min-height:52px!important;border-radius:var(--r-l)!important;border:1.5px dashed #C9C9C9!important;background:transparent!important;font-size:14px!important;font-weight:700!important;justify-content:center!important;gap:8px!important}
+
+/* ---------- station / charging ---------- */
+.proto:not(#v2) .garage2{border-radius:var(--r-l)!important}
+.proto:not(#v2) .garage2 .tag{border-radius:var(--r-m)!important;box-shadow:var(--sh)!important;padding:8px 12px!important;font-size:14px!important;line-height:18px!important}
+.proto:not(#v2) .garage2 .tag small{font-size:12px!important;display:block!important}
+.proto:not(#v2) .statc .top{gap:16px!important;align-items:center!important}
+.proto:not(#v2) .statc .pct{font-size:28px!important;font-variant-numeric:tabular-nums}
+.proto:not(#v2) .statc .minis{margin-top:16px!important;padding-top:16px!important;border-top:1px solid var(--div)!important}
+.proto:not(#v2) .statc .minis small{font-size:12px!important;color:var(--mut)!important}
+.proto:not(#v2) .statc .minis b{font-size:18px!important;font-variant-numeric:tabular-nums}
+.proto:not(#v2) .cfs{gap:0!important}
+.proto:not(#v2) .cfs b{font-size:20px!important;font-variant-numeric:tabular-nums}
+.proto:not(#v2) .cfs small{font-size:12px!important;color:var(--mut)!important}
+.proto:not(#v2) .sesb{margin:16px var(--g) 0!important;font-size:14px!important}
+.proto:not(#v2) .rcpt b{font-size:24px!important;line-height:30px!important}
+.proto:not(#v2) .rcpt small{font-size:14px!important;color:var(--mut)!important}
+.proto:not(#v2) .rw.tot{font-weight:700!important;font-size:18px!important}
+.proto:not(#v2) .rw.tot .v{color:var(--ink)!important;font-size:18px!important}
+
+/* ---------- map sheets ---------- */
+.proto:not(#v2) .near,.proto:not(#v2) .msh{border-radius:var(--r-l) var(--r-l) 0 0!important}
+.proto:not(#v2) .near h5{font-size:18px!important;margin:0 0 8px!important}
+.proto:not(#v2) .nrw{min-height:52px!important;gap:12px!important}
+.proto:not(#v2) .mfilt span{border-radius:var(--r-m)!important;font-size:14px!important;min-height:36px!important}
+
+/* ---------- bottom bar ---------- */
+.proto:not(#v2) .tabcap span{font-size:12px!important}
+
+
+/* ---------- tuned for the 320px screen of the prototype ---------- */
+.proto:not(#v2) .cta .p,.proto:not(#v2) .cta .s,.proto:not(#v2) .cfa .p,.proto:not(#v2) .cfa .s,.proto:not(#v2) .rgo,.proto:not(#v2) .hsb .p,.proto:not(#v2) .hsb .s,.proto:not(#v2) .stopb,.proto:not(#v2) .sbtn2 .navb,.proto:not(#v2) .sbtn2 .scan,.proto:not(#v2) .cx-acts .pri,.proto:not(#v2) .cx-acts .sec{font-size:15px!important;padding:0 10px!important;white-space:nowrap!important}
+.proto:not(#v2) .hsb .s{font-size:14px!important}
+.proto:not(#v2) .nextd{padding:16px 16px 16px 80px!important}
+.proto:not(#v2) .nextd .nx3{width:56px!important;height:56px!important}
+.proto:not(#v2) .nextd h4{font-size:20px!important;line-height:26px!important}
+.proto:not(#v2) .nextd .cta{margin-left:-64px!important}
+.proto:not(#v2) .rrow,.proto:not(#v2) .erow,.proto:not(#v2) .mrow,.proto:not(#v2) .srow,.proto:not(#v2) .rw{height:auto!important}
+.proto:not(#v2) .rtx b{font-size:15px!important}
+.proto:not(#v2) .etx b{font-size:15px!important}
+.proto:not(#v2) .ebt{padding:0 12px!important;min-height:32px!important}
+.proto:not(#v2) .statc .top{display:grid!important;grid-template-columns:auto 1fr!important;gap:12px!important;direction:rtl!important}
+.proto:not(#v2) .statc .pct{font-size:24px!important;order:2!important;direction:ltr!important}
+.proto:not(#v2) .statc .meta{order:1!important;min-width:0!important}
+.proto:not(#v2) .statc .meta b{font-size:15px!important;line-height:20px!important;display:block!important}
+.proto:not(#v2) .statc .meta span{font-size:12px!important;color:var(--mut)!important}
+.proto:not(#v2) .gh{padding-bottom:8px!important}
+.proto:not(#v2) .nextd{padding-left:72px!important}
+.proto:not(#v2) .nextd .nx3{width:48px!important;height:48px!important}
+.proto:not(#v2) .nextd .cta{margin-left:-56px!important}
+.proto:not(#v2) .nextd .place{font-size:13px!important}
+.proto:not(#v2) .rcpl .v{color:var(--ink)!important;font-variant-numeric:tabular-nums}
+.proto:not(#v2) .t2 b{font-size:20px!important;line-height:26px!important;white-space:nowrap!important}
+
+.proto:not(#v2) .scv{border-radius:var(--r-l)!important;margin-top:16px!important}
+.proto:not(#v2) .svc b{white-space:nowrap!important}
+
+/* 3-column "for you" grid (home-charger and guest personas) */
+.proto:not(#v2) .fgrid.g3:not(.g22) .t{padding:12px 10px!important;min-height:0!important}
+.proto:not(#v2) .fgrid.g3:not(.g22) .t b{font-size:14px!important;line-height:18px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+.proto:not(#v2) .fgrid .t small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+
+/* ---------- login (fh-c-login) ---------- */
+body:not(.proto):not(#v2) .v{padding:96px 16px 32px!important}
+body:not(.proto):not(#v2) .wm{height:28px!important;margin-bottom:40px!important}
+body:not(.proto):not(#v2) h1{font-size:32px!important;line-height:40px!important;font-weight:700!important;letter-spacing:-.01em!important}
+body:not(.proto):not(#v2) .sub{font-size:16px!important;line-height:24px!important;margin-top:8px!important;color:var(--mut)!important}
+body:not(.proto):not(#v2) .fld{margin-top:32px!important;border-radius:var(--r-m)!important;border:1px solid #D8D8D8!important;box-shadow:none!important;padding:10px 16px 8px!important}
+body:not(.proto):not(#v2) .fld:focus-within{border-color:var(--tq)!important;box-shadow:0 0 0 3px rgba(97,212,210,.18)!important}
+body:not(.proto):not(#v2) .fld label{font-size:12px!important}
+body:not(.proto):not(#v2) .btn{height:52px!important;border-radius:var(--r-m)!important;font-size:16px!important}
+body:not(.proto):not(#v2) .btn.p{margin-top:16px!important;box-shadow:none!important}
+body:not(.proto):not(#v2) .btn.s{border:1px solid #D8D8D8!important}
+body:not(.proto):not(#v2) .or{margin:24px 0 16px!important;font-size:12px!important}
+body:not(.proto):not(#v2) .or::before,body:not(.proto):not(#v2) .or::after{background:var(--div)!important}
+body:not(.proto):not(#v2) .otp{gap:8px!important;margin-top:32px!important}
+body:not(.proto):not(#v2) .otp span{width:64px!important;height:72px!important;border-radius:var(--r-m)!important;border:1px solid #D8D8D8!important;box-shadow:none!important}
+body:not(.proto):not(#v2) .otp span.cur{border-color:var(--tq)!important;box-shadow:0 0 0 3px rgba(97,212,210,.18)!important}
+body:not(.proto):not(#v2) .back{margin-bottom:24px!important}
+body:not(.proto):not(#v2) .legal{font-size:12px!important}
+body:not(.proto):not(#v2) .pchips a{font-size:13px}
+</style><style data-layer="layer-nav.css">/* freesbe · V2 layer (on top of v2.css)
+   1. docked bottom bar: 5 equal slots, scan in the middle, labels never squeezed
+   2. "על הרכב" concepts A / B / C
+   3. alignment pass */
+:root{--bar-h:84px}
+
+/* ================= 1. bottom bar ================= */
+.proto:not(#v2) .tabs{position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;height:var(--bar-h)!important;margin:0!important;padding:6px 8px 22px!important;
+  display:grid!important;grid-template-columns:repeat(5,1fr)!important;align-items:start!important;gap:0!important;z-index:20!important;
+  background:rgba(255,255,255,.89)!important;-webkit-backdrop-filter:blur(22px) saturate(1.8)!important;backdrop-filter:blur(22px) saturate(1.8)!important;
+  border-top:1px solid rgba(255,255,255,.7)!important;border-radius:0!important;box-shadow:0 -6px 20px -12px rgba(38,38,38,.18)!important;animation:none!important}
+.proto:not(#v2) .tabs .tabcap{display:contents!important}
+.proto:not(#v2) .tabs .tabcap::before,.proto:not(#v2) .tabs .tabcap::after,.proto:not(#v2) .tabs::before,.proto:not(#v2) .tabs::after{display:none!important}
+.proto:not(#v2) .tabcap span{all:unset;box-sizing:border-box;position:relative;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;
+  height:52px!important;padding-top:6px!important;font-family:inherit!important;font-size:11px!important;line-height:13px!important;font-weight:700!important;color:#757575!important;white-space:nowrap!important;cursor:pointer;background:none!important;border-radius:0!important;flex:none!important;min-width:0!important}
+.proto:not(#v2) .tabcap span svg{width:24px!important;height:24px!important;color:inherit!important;flex:none!important;margin:0!important}
+.proto:not(#v2) .tabcap span.on{color:#262626!important}
+.proto:not(#v2) .tabcap span.on svg{color:#368E8D!important}
+.proto:not(#v2) .tabcap span.on::before{content:"";position:absolute;top:0;left:50%;width:24px;height:3px;margin-left:-12px;border-radius:0 0 3px 3px;background:#61D4D2}
+.proto:not(#v2) .tabcap span .tdot{position:absolute!important;top:6px!important;left:calc(50% + 8px)!important;right:auto!important;width:8px!important;height:8px!important;border-radius:50%!important;background:#FB4118!important;border:2px solid #fff!important;box-sizing:content-box!important}
+/* order (RTL): בית · רכבים · סריקה · מפת טעינה · עוד */
+.proto:not(#v2) .tabcap span:nth-child(1){order:1}
+.proto:not(#v2) .tabcap span:nth-child(2){order:2}
+.proto:not(#v2) .tabs .aibtn{order:3}
+.proto:not(#v2) .tabcap span:nth-child(3){order:4}
+.proto:not(#v2) .tabcap span:nth-child(4){order:5}
+.proto:not(#v2) .tabs .aibtn{position:relative!important;justify-self:center!important;align-self:start!important;width:52px!important;height:52px!important;margin-top:-18px!important;border-radius:50%!important;
+  background:#61D4D2!important;box-shadow:0 0 0 4px #fff,0 8px 18px -6px rgba(0,150,146,.7)!important;display:grid!important;place-items:center!important;inset:auto!important;transform:none!important}
+.proto:not(#v2) .tabs .aibtn svg{width:24px!important;height:24px!important;color:#262626!important}
+/* content clears the bar; floating sheets sit above it */
+.proto:not(#v2) .content{padding-bottom:calc(var(--bar-h) + 32px)!important}
+.proto:not(#v2) .near{bottom:calc(var(--bar-h) + 12px)!important;left:12px!important;right:12px!important}
+.proto:not(#v2) .msh{bottom:calc(var(--bar-h) + 12px)!important}
+.proto:not(#v2) .cx-dock{bottom:calc(var(--bar-h) + 8px)!important}
+
+/* tab screens: same header rhythm as pushed screens */
+.proto:not(#v2) .lt2.tabt,.proto:not(#v2) .content > .lt2[style]{padding-top:60px!important}
+.proto:not(#v2) .svh{padding-top:60px!important}
+
+/* ================= 2. על הרכב ================= */
+.ab-hero{position:relative;margin:8px 16px 0;padding:16px;border-radius:16px;background:linear-gradient(160deg,#E5F6F8 0%,#fff 70%);box-shadow:0 1px 2px rgba(38,38,38,.04),0 6px 20px -6px rgba(38,38,38,.10);overflow:hidden;min-height:148px}
+.ab-id h1{margin:0;font-size:24px;line-height:30px;font-weight:700;color:#262626}
+.ab-plate{display:inline-flex;align-items:center;gap:6px;margin-top:8px;height:24px;padding:0 8px 0 0;border-radius:4px;background:#FFE500;box-shadow:inset 0 0 0 1.2px rgba(0,0,0,.75);font:700 13px/24px -apple-system,"SF Pro Display",system-ui,sans-serif;letter-spacing:.5px;color:#262626;overflow:hidden}
+.ab-plate i{font-style:normal;font-size:9px;background:#1f4fbf;color:#fff;padding:0 4px;height:100%;display:grid;place-items:center}
+.ab-id{position:relative;z-index:1;width:calc(100% - 128px)}
+.ab-sub{margin:8px 0 0!important;font-size:12px!important;line-height:16px!important;color:#757575!important;max-width:none!important}
+.ab-hero img{position:absolute;left:-10px;bottom:12px;width:148px;height:auto;transform:scaleX(-1);pointer-events:none}
+.ab-h{margin:0;padding:24px 16px 12px;font-size:18px;line-height:24px;font-weight:700;color:#262626}
+
+/* verdict + alert (A) */
+.ab-verdict{display:flex;align-items:center;gap:8px;margin:16px 16px 0;font-size:14px;line-height:20px}
+.ab-verdict i{width:10px;height:10px;border-radius:50%;background:#F99F3C;box-shadow:0 0 0 4px #FFF6EC;flex:none}
+.ab-verdict b{font-weight:700;color:#262626}
+.ab-verdict span{color:#757575;margin-inline-start:auto}
+.ab-alert{display:grid;grid-template-columns:1fr 96px;gap:12px;margin:12px 16px 0;padding:16px;border-radius:16px;background:#FFF6EC;box-shadow:inset 0 0 0 1px #FBE1C2}
+.ab-alert-t{grid-column:1;grid-row:1;min-width:0}
+.ab-alert-t small{display:block;font-size:12px;line-height:16px;font-weight:700;color:#C77A12}
+.ab-alert-t b{display:block;font-size:18px;line-height:24px;font-weight:700;color:#262626;margin-top:2px}
+.ab-alert-t p{margin:4px 0 0;font-size:14px;line-height:20px;color:#5E5E5E}
+.ab-tyres{grid-column:2;grid-row:1;position:relative;width:96px;height:128px;align-self:start}
+.ab-tyres img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ab-psi{position:absolute;min-width:26px;height:20px;padding:0 4px;border-radius:4px;background:#fff;font:700 11px/20px -apple-system,system-ui,sans-serif;text-align:center;color:#262626;box-shadow:0 1px 3px rgba(38,38,38,.18)}
+.ab-psi.fl{top:22px;left:-6px}.ab-psi.fr{top:22px;right:-6px}.ab-psi.rl{bottom:22px;left:-6px}.ab-psi.rr{bottom:22px;right:-6px}
+.ab-psi.warn{background:#F99F3C;color:#fff}
+.ab-btn{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;height:44px;margin-top:12px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
+.ab-btn.p{background:#262626;color:#fff}
+.ab-btn svg{width:18px;height:18px}
+.ab-alert .ab-btn{grid-column:1/-1;margin-top:4px}
+.ab-alert-t + .ab-tyres{}
+.ab-ok{display:flex;flex-wrap:wrap;gap:8px;margin:12px 16px 0}
+.ab-ok span{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px 0 8px;border-radius:4px;background:#DDFFED;color:#258750;font-size:12px;font-weight:700;white-space:nowrap}
+.ab-ok span svg{width:14px;height:14px}
+.ab-ok span.warn{background:#FFF6EC;color:#C77A12}
+.ab-ok2{margin-top:16px}
+
+/* list */
+.ab-list{margin:0 16px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(38,38,38,.04),0 6px 20px -6px rgba(38,38,38,.10);overflow:hidden}
+.ab-row{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 16px;cursor:pointer}
+.ab-row + .ab-row{border-top:1px solid #ECECEC}
+.ab-ri{width:36px;height:36px;border-radius:8px;background:#E5F6F8;color:#368E8D;display:grid;place-items:center;flex:none}
+.ab-ri svg{width:18px;height:18px}
+.ab-rt{flex:1;min-width:0;display:grid;gap:2px}
+.ab-rt b{font-size:15px;line-height:20px;font-weight:700;color:#262626}
+.ab-rt small{font-size:12px;line-height:16px;color:#757575}
+.ab-v{font-size:14px;color:#262626;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ab-chev{width:16px;height:16px;color:#A3A3A3;flex:none;transform:scaleX(-1)}
+.ab-bar{display:block;height:4px;border-radius:2px;background:#ECECEC;overflow:hidden;margin-top:4px;max-width:120px}
+.ab-bar i{display:block;height:100%;background:#61D4D2;border-radius:2px}
+
+/* insurance card */
+.ab-ins{margin:0 16px;padding:16px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(38,38,38,.04),0 6px 20px -6px rgba(38,38,38,.10),inset 0 0 0 1px #AEECEB;cursor:pointer}
+.ab-ins-h{display:flex;align-items:center;gap:12px}
+.ab-ins-h img{width:48px;height:48px;flex:none}
+.ab-ins-h span{display:grid;gap:2px;min-width:0}
+.ab-ins-h small{font-size:12px;line-height:16px;font-weight:700;color:#368E8D}
+.ab-ins-h b{font-size:18px;line-height:24px;font-weight:700;color:#262626}
+.ab-ins-h em{font-style:normal;font-size:12px;line-height:16px;color:#757575}
+.ab-ins-a{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.ab-go{display:flex;align-items:center;justify-content:center;height:40px;border-radius:8px;background:#E5F6F8;color:#262626;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
+.ab-go:first-child{background:#61D4D2}
+
+/* numbers */
+.ab-nums{display:grid;grid-template-columns:repeat(3,1fr);margin:0 16px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(38,38,38,.04),0 6px 20px -6px rgba(38,38,38,.10)}
+.ab-nums div{padding:14px 12px;display:grid;gap:2px}
+.ab-nums div + div{border-right:1px solid #ECECEC}
+.ab-nums small{font-size:12px;line-height:16px;color:#757575}
+.ab-nums b{font-size:18px;line-height:24px;font-weight:700;color:#262626;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ab-nums em{font-style:normal;font-size:12px;font-weight:400;color:#757575}
+
+/* B · timeline */
+.ab-tl{margin:0 16px;padding:8px 16px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(38,38,38,.04),0 6px 20px -6px rgba(38,38,38,.10)}
+.ab-tl-i{position:relative;display:grid;gap:2px;padding:12px 28px 12px 0;cursor:pointer}
+.ab-tl-i::before{content:"";position:absolute;right:7px;top:0;bottom:0;width:2px;background:#ECECEC}
+.ab-tl-i:first-child::before{top:18px}.ab-tl-i:last-child::before{bottom:calc(100% - 18px)}
+.ab-tl-d{position:absolute;right:2px;top:14px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #C9C9C9}
+.ab-tl-i.warn .ab-tl-d{background:#F99F3C;box-shadow:0 0 0 4px #FFF6EC}
+.ab-tl-i.ins .ab-tl-d{background:#61D4D2;box-shadow:0 0 0 4px #E5F6F8}
+.ab-tl-w{font-size:12px;line-height:16px;font-weight:700;color:#368E8D}
+.ab-tl-i.warn .ab-tl-w{color:#C77A12}
+.ab-tl-i b{font-size:15px;line-height:20px;font-weight:700;color:#262626}
+.ab-tl-i small{font-size:12px;line-height:16px;color:#757575}
+
+/* C · wallet */
+.ab-wallet{display:grid;gap:12px;margin:16px 16px 0}
+.ab-card{position:relative;padding:16px;border-radius:16px;box-shadow:0 1px 2px rgba(38,38,38,.04),0 10px 24px -10px rgba(38,38,38,.25);cursor:pointer}
+.ab-card.tq{background:linear-gradient(135deg,#61D4D2,#368E8D);color:#fff}
+.ab-card.yl{background:#FBE64D;color:#262626}
+.ab-card.wt{background:#fff;color:#262626}
+.ab-card-h{display:flex;align-items:center;justify-content:space-between}
+.ab-card-h small{font-size:12px;font-weight:700;opacity:.85}
+.ab-card-h svg{width:20px;height:20px;opacity:.85}
+.ab-card > b{display:block;margin-top:12px;font-size:20px;line-height:26px;font-weight:700}
+.ab-card-pl{font-family:-apple-system,"SF Pro Display",system-ui,sans-serif;letter-spacing:1px;text-align:right}
+.ab-card-f{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;opacity:.85}
+.ab-card-a{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.ab-card-a span{height:36px;border-radius:8px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff}
+.ab-card-a span:first-child{background:#fff;color:#262626}
+
+/* ================= 3. alignment pass ================= */
+/* home header: avatar and greeting on one baseline, same gutter as cards */
+.proto:not(#v2) .fhh{display:flex!important;align-items:center!important;justify-content:space-between!important;padding:8px 16px 0!important;min-height:48px!important}
+.proto:not(#v2) .ava{width:40px!important;height:40px!important;position:static!important}
+.proto:not(#v2) .fht{font-size:28px!important;line-height:36px!important;margin:0!important}
+/* section header rows: title + chevron on one line, chevron muted */
+.proto:not(#v2) .fsec{display:flex!important;align-items:center!important;gap:6px!important}
+.proto:not(#v2) .fsec svg{width:16px!important;height:16px!important;color:#A3A3A3!important}
+/* list chevrons all the same */
+.proto:not(#v2) .rw .v svg,.proto:not(#v2) .mrow > svg,.proto:not(#v2) .srow > svg{width:16px!important;height:16px!important;color:#A3A3A3!important}
+/* carousel dots: one size, one color */
+.proto:not(#v2) .ccd i,.proto:not(#v2) .prd i{width:6px!important;height:6px!important;border-radius:3px!important;background:#D8D8D8!important;transition:width .2s}
+.proto:not(#v2) .ccd i.on,.proto:not(#v2) .prd i.on{width:18px!important;background:#262626!important}
+/* promo carousel: card grows with its text instead of clipping it */
+.proto:not(#v2) .prs{align-items:stretch!important}
+.proto:not(#v2) .pr{height:auto!important;min-height:136px!important;padding:16px 16px 16px 112px!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:4px!important}
+.proto:not(#v2) .pr b{font-size:18px!important;line-height:24px!important}
+.proto:not(#v2) .pr small{font-size:12px!important;line-height:16px!important;white-space:normal!important;overflow:visible!important}
+.proto:not(#v2) .pr img{width:88px!important;height:88px!important;left:12px!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important}
+.proto:not(#v2) .pr > span,.proto:not(#v2) .pr > b,.proto:not(#v2) .pr > small{max-width:none!important;width:auto!important;margin-inline:0!important}
+.proto:not(#v2) .pr{padding-left:100px!important;min-height:128px!important}
+.proto:not(#v2) .pr img{width:80px!important;height:80px!important}
+.proto:not(#v2) .pr .prb,.proto:not(#v2) .pr > em{align-self:flex-start!important;margin-top:8px!important}
+.proto:not(#v2) .fgrid .t b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+
+/* iPhone Safari doesn't clip blurred children to the screen's rounded corners: round the bar itself + clip the screen (Eden 03.12) */
+.proto:not(#v2) .tabs{border-radius:0 0 43px 43px!important}
+.screen{clip-path:inset(0 round 43px)}
+</style><style data-layer="layer-v3.css">/* freesbe · V2 layer (on top of v2.css + v3.css)
+   1. mobile type scale  2. header band for every inner page  3. car profile (על הרכב) */
+
+/* ================= 1. mobile type scale =================
+   title 22 · greeting 24 · section 16 · body 14 · secondary 12 · caption 11 · button 14 */
+.proto:not(#v2) .lt2{font-size:22px!important;line-height:28px!important}
+.proto:not(#v2) .fht{font-size:24px!important;line-height:30px!important}
+.proto:not(#v2) .svh h2{font-size:22px!important;line-height:28px!important}
+.proto:not(#v2) .svh p,.proto:not(#v2) .sub2,.proto:not(#v2) .sub3{font-size:12px!important;line-height:16px!important}
+.proto:not(#v2) .fsec,.proto:not(#v2) .gsec,.proto:not(#v2) .h5,.proto:not(#v2) .svsec,.proto:not(#v2) .fsec b{font-size:16px!important;line-height:22px!important}
+.proto:not(#v2) .fsec,.proto:not(#v2) .gsec,.proto:not(#v2) .h5,.proto:not(#v2) .svsec{padding:20px 16px 10px!important}
+.proto:not(#v2) .rw,.proto:not(#v2) .mrow,.proto:not(#v2) .srow,.proto:not(#v2) .rrow,.proto:not(#v2) .erow{font-size:14px!important;line-height:20px!important;min-height:52px!important}
+.proto:not(#v2) .rw small,.proto:not(#v2) .mrow small,.proto:not(#v2) .srow small,.proto:not(#v2) .rrow small,.proto:not(#v2) .erow small,.proto:not(#v2) .rw .v{font-size:12px!important;line-height:16px!important}
+.proto:not(#v2) .rtx b,.proto:not(#v2) .etx b{font-size:14px!important;line-height:20px!important}
+.proto:not(#v2) .rpr b{font-size:16px!important}
+.proto:not(#v2) .nextd h4{font-size:18px!important;line-height:24px!important}
+.proto:not(#v2) .nextd .place,.proto:not(#v2) .nextd .k{font-size:12px!important}
+.proto:not(#v2) .t2 b,.proto:not(#v2) .cfs b{font-size:18px!important;line-height:24px!important}
+.proto:not(#v2) .statc .pct{font-size:22px!important}
+.proto:not(#v2) .statc .meta b{font-size:14px!important}
+.proto:not(#v2) .rcpt b{font-size:20px!important;line-height:26px!important}
+.proto:not(#v2) .rcpt small,.proto:not(#v2) .rnote{font-size:12px!important}
+.proto:not(#v2) .rw.tot,.proto:not(#v2) .rw.tot .v{font-size:16px!important}
+.proto:not(#v2) .cta .p,.proto:not(#v2) .cta .s,.proto:not(#v2) .cfa .p,.proto:not(#v2) .cfa .s,.proto:not(#v2) .rgo,.proto:not(#v2) .hsb .p,.proto:not(#v2) .hsb .s,.proto:not(#v2) .stopb,.proto:not(#v2) .sbtn2 .navb,.proto:not(#v2) .sbtn2 .scan,.proto:not(#v2) .cx-acts .pri,.proto:not(#v2) .cx-acts .sec{font-size:14px!important;min-height:44px!important}
+.proto:not(#v2) .ebt,.proto:not(#v2) .wal{font-size:12px!important}
+.proto:not(#v2) .chip{height:36px!important;font-size:13px!important}
+.proto:not(#v2) .chip img{width:22px!important;height:22px!important}
+.proto:not(#v2) .pr b{font-size:16px!important;line-height:22px!important}
+.proto:not(#v2) .fgrid .t b{font-size:14px!important;line-height:20px!important}
+.proto:not(#v2) .fgrid .t{min-height:96px!important}
+.proto:not(#v2) .svc b{font-size:13px!important}
+.proto:not(#v2) .svc small{font-size:11px!important}
+.proto:not(#v2) .q b{font-size:11px!important}
+.proto:not(#v2) .near h5{font-size:16px!important}
+.proto:not(#v2) .segc span{font-size:13px!important}
+.proto:not(#v2) .svcb b{font-size:15px!important}
+.proto:not(#v2) .svcb small{font-size:12px!important}
+
+/* ================= 2. header band (all inner pages) ================= */
+:root{--band:radial-gradient(90% 70% at 100% 0%,rgba(97,212,210,.55) 0%,rgba(97,212,210,0) 60%),radial-gradient(60% 60% at 0% 100%,rgba(251,230,77,.18) 0%,rgba(251,230,77,0) 70%),linear-gradient(170deg,#0E4A49 0%,#17605F 55%,#237473 100%)}
+.proto:not(#v2) .band{position:relative;margin:-50px 0 0!important;padding:50px 0 24px!important;background:var(--band);border-radius:0 0 24px 24px;color:#fff;overflow:hidden}
+.proto:not(#v2) .band > *{position:relative;z-index:1}
+.proto:not(#v2) .band .gh{margin:0!important;top:0!important;padding:4px 12px 0!important;color:#fff;position:relative!important}
+.proto:not(#v2) .band .gh b{color:#fff!important;font-size:14px!important}
+.proto:not(#v2) .band .gh .back:not(.txt){width:36px!important;height:36px!important;background:rgba(255,255,255,.14)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)!important;color:#fff!important}
+.proto:not(#v2) .band .gh .back svg{color:#fff!important;width:18px!important;height:18px!important}
+.proto:not(#v2) .band .gh .back.txt{background:rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)!important;height:32px!important;font-size:13px!important}
+.proto:not(#v2) .band .lt2{color:#fff!important;padding:12px 16px 0!important}
+.proto:not(#v2) .band .sub2,.proto:not(#v2) .band .sub3{color:rgba(255,255,255,.72)!important;padding-top:2px!important}
+.proto:not(#v2) .band .sub3 bdi,.proto:not(#v2) .band .sub2 bdi{color:#fff}
+/* status bar on the band */
+.proto:not(#v2) .screen:has(.band) .sb{color:#fff!important}
+.proto:not(#v2) .screen:has(.band) .bt{border-color:#fff!important}
+.proto:not(#v2) .screen:has(.band) .bt::after{background:#fff!important}
+/* first card rides up onto the band */
+.proto:not(#v2) .band:has(+ .nextd,+ .rcar,+ .docw,+ .rsr,+ .grp,+ .tiles2,+ .statc,+ .segc,+ .garage2,+ .ring){padding-bottom:44px!important}
+.proto:not(#v2) .band + .nextd,.proto:not(#v2) .band + .rcar,.proto:not(#v2) .band + .docw,.proto:not(#v2) .band + .rsr,.proto:not(#v2) .band + .grp,
+.proto:not(#v2) .band + .tiles2,.proto:not(#v2) .band + .statc,.proto:not(#v2) .band + .segc,.proto:not(#v2) .band + .garage2{margin-top:-28px!important;position:relative;z-index:2}
+.proto:not(#v2) .band + .ring{margin-top:-28px!important;position:relative;z-index:2}
+.proto:not(#v2) .band + .garage2{border-radius:16px!important;overflow:hidden!important}
+.proto:not(#v2) .band + .segc{background:#fff!important;box-shadow:0 1px 2px rgba(38,38,38,.04),0 6px 20px -6px rgba(38,38,38,.10)!important}
+.proto:not(#v2) .screen:has(.band) .content{background:#F5F8F9}
+.proto:not(#v2) .screen:has(.band){background:#F5F8F9!important}
+
+/* ================= 3. car profile ================= */
+.c4-band{padding-bottom:0!important;min-height:0}
+.c4-id{padding:8px 16px 0;display:grid;justify-items:start;gap:4px}
+.c4-id small{font-size:12px;line-height:16px;color:rgba(255,255,255,.72)}
+.c4-id h1{margin:0;font-size:24px;line-height:30px;font-weight:700;color:#fff}
+.c4-plate{display:inline-flex;align-items:center;gap:6px;height:22px;padding-right:8px;margin-top:4px;border-radius:4px;background:#FFE500;box-shadow:inset 0 0 0 1px rgba(0,0,0,.7);overflow:hidden;font:700 12px/22px -apple-system,"SF Pro Display",system-ui,sans-serif;letter-spacing:.5px;color:#262626}
+.c4-plate i{font-style:normal;font-size:8px;height:100%;padding:0 4px;display:grid;place-items:center;background:#1f4fbf;color:#fff}
+.c4-live{display:flex;align-items:center;gap:6px;margin:10px 16px 0;font-size:12px;color:rgba(255,255,255,.85)}
+.c4-live i{width:8px;height:8px;border-radius:50%;background:#5DE3B0;box-shadow:0 0 0 3px rgba(93,227,176,.25)}
+.c4-car{display:block;width:240px;height:auto;margin:-8px auto -14px;transform:scaleX(-1);filter:drop-shadow(0 18px 14px rgba(0,0,0,.35))}
+
+.c4-stats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);margin:-6px 16px 0;padding:12px 0;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(38,38,38,.04),0 10px 24px -10px rgba(38,38,38,.22)}
+.c4-stats > div{display:grid;gap:2px;padding:0 12px;align-content:start}
+.c4-stats > div + div{border-right:1px solid #ECECEC}
+.c4-stats small{font-size:11px;line-height:14px;color:#757575}
+.c4-stats b{font-size:18px;line-height:24px;font-weight:700;color:#262626;white-space:nowrap;font-variant-numeric:tabular-nums}
+.c4-stats em{font-style:normal;font-size:11px;font-weight:400;color:#757575}
+.c4-bar{display:block;height:3px;border-radius:2px;background:#ECECEC;margin-top:4px;overflow:hidden}
+.c4-bar i{display:block;height:100%;background:#61D4D2}
+
+.c4-alert{display:flex;align-items:center;gap:12px;margin:12px 16px 0;padding:12px 14px;border-radius:12px;background:#FFF6EC;box-shadow:inset 0 0 0 1px #FBE1C2;cursor:pointer}
+.c4-alert-i{width:32px;height:32px;border-radius:8px;background:#F99F3C;color:#fff;display:grid;place-items:center;flex:none}
+.c4-alert-i svg{width:18px;height:18px}
+.c4-alert-t{flex:1;min-width:0;display:grid;gap:2px}
+.c4-alert-t b{font-size:13px;line-height:18px;font-weight:700;color:#262626}
+.c4-alert-t small{font-size:11px;line-height:14px;color:#8A5A12}
+.c4-chev{width:16px;height:16px;color:#C77A12;flex:none;transform:scaleX(-1)}
+
+.c4-h{margin:0;padding:20px 16px 10px;font-size:16px;line-height:22px;font-weight:700;color:#262626}
+.c4-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 16px}
+.c4-tile{display:grid;gap:2px;padding:12px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(38,38,38,.04),0 6px 20px -6px rgba(38,38,38,.10);cursor:pointer;min-height:112px;align-content:start}
+.c4-tile-h{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.c4-tile-h img{width:40px;height:40px}
+.c4-badge{font-style:normal;font-size:10px;line-height:16px;font-weight:700;padding:0 6px;border-radius:4px;background:#E5F6F8;color:#368E8D}
+.c4-tile b{font-size:14px;line-height:20px;font-weight:700;color:#262626}
+.c4-tile small{display:flex;align-items:center;gap:6px;font-size:11px;line-height:14px;color:#757575}
+.c4-tile small i{width:6px;height:6px;border-radius:50%;background:#14AF5B;flex:none}
+.c4-tile small.warn i{background:#F99F3C}
+
+.c4-help{margin:12px 16px 0;padding:14px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(38,38,38,.04),0 6px 20px -6px rgba(38,38,38,.10),inset 0 0 0 1px #AEECEB}
+.c4-help-t{display:grid;gap:2px}
+.c4-help-t b{font-size:14px;line-height:20px;font-weight:700;color:#262626}
+.c4-help-t small{font-size:11px;line-height:14px;color:#757575}
+.c4-help-a{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.c4-btn{display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border-radius:8px;background:#F0F4F5;color:#262626;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
+.c4-btn.p{background:#61D4D2}
+.c4-btn svg{width:16px;height:16px}
+
+.c4-specs{margin:0 16px;padding:4px 14px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(38,38,38,.04),0 6px 20px -6px rgba(38,38,38,.10)}
+.c4-spec{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:13px}
+.c4-spec + .c4-spec{border-top:1px solid #ECECEC}
+.c4-spec span{color:#757575}
+.c4-spec b{font-weight:700;color:#262626;font-variant-numeric:tabular-nums}
+
+/* ================= 4. tab pages: same band, no back row ================= */
+.proto:not(#v2) .band-tab{padding-bottom:24px!important}
+.proto:not(#v2) .band-tab .lt2.tabt{padding:20px 16px 0!important;font-size:24px!important;line-height:30px!important}
+.proto:not(#v2) .band-tab .sub3{padding:4px 16px 0!important}
+.proto:not(#v2) .band-tab + .fsec{padding-top:20px!important}
+
+/* cars: each car / charger is its own card, image leads */
+.proto:not(#v2) .mlist:has(.mrow){background:transparent!important;box-shadow:none!important;display:grid!important;gap:10px!important;overflow:visible!important}
+.proto:not(#v2) .mlist .mrow{display:grid!important;grid-template-columns:88px 1fr 16px!important;align-items:center!important;gap:12px!important;padding:12px 14px!important;min-height:84px!important;border-radius:16px!important;background:#fff!important;box-shadow:0 1px 2px rgba(38,38,38,.04),0 6px 20px -6px rgba(38,38,38,.10)!important;border:0!important}
+.proto:not(#v2) .mlist .mrow + .mrow{border-top:0!important}
+.proto:not(#v2) .mlist .mrow img{width:88px!important;height:52px!important;object-fit:contain!important;transform:scaleX(-1)}
+.proto:not(#v2) .mlist .mrow.hc img{transform:none;height:56px!important}
+.proto:not(#v2) .mlist .mrow .rtx{display:grid!important;gap:2px!important}
+.proto:not(#v2) .mlist .mrow .rtx b{font-size:15px!important;line-height:20px!important}
+.proto:not(#v2) .mlist .mrow .rtx small{font-size:12px!important}
+.proto:not(#v2) .mlist .mrow .rtx em{display:inline-flex!important;align-items:center!important;gap:6px!important;justify-self:start!important;margin-top:4px!important;padding:2px 8px!important;border-radius:4px!important;background:#DDFFED!important;color:#258750!important;font-style:normal!important;font-size:11px!important;font-weight:700!important;line-height:16px!important}
+.proto:not(#v2) .mlist .mrow .rtx em.warn{background:#FFF6EC!important;color:#C77A12!important}
+.proto:not(#v2) .mlist .mrow .rtx em i{width:6px!important;height:6px!important;border-radius:50%!important;background:currentColor!important}
+.proto:not(#v2) .mlist .mrow .sch,.proto:not(#v2) .mlist .srow .sch{width:16px!important;height:16px!important;color:#A3A3A3!important}
+.proto:not(#v2) .mlist .srow .qi{width:40px!important;height:40px!important;border-radius:10px!important;background:#E5F6F8!important;display:grid!important;place-items:center!important;flex:none!important}
+.proto:not(#v2) .mlist .srow .qi img{width:30px!important;height:30px!important}
+/* services grid (home-charger and guest personas) */
+.proto:not(#v2) .sgrid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:8px!important;padding:0 16px!important}
+.proto:not(#v2) .sg{display:grid!important;justify-items:center!important;gap:6px!important;padding:12px 4px!important;border-radius:16px!important;background:#fff!important;box-shadow:0 1px 2px rgba(38,38,38,.04),0 6px 20px -6px rgba(38,38,38,.10)!important;text-align:center!important}
+.proto:not(#v2) .sg .qi{width:40px!important;height:40px!important;background:none!important}
+.proto:not(#v2) .sg .qi img{width:36px!important;height:36px!important}
+.proto:not(#v2) .sg b{font-size:11px!important;line-height:14px!important;font-weight:700!important;white-space:normal!important}
+.proto:not(#v2) .lnk{margin:16px 16px 0!important;text-align:center!important;font-size:12px!important}
+
+/* ================= 5. החשבון שלי ================= */
+.proto:not(#v2) .band-me{padding-bottom:44px!important}
+.me-row{display:flex;align-items:center;gap:14px;padding:16px 16px 0}
+.me-row img{width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px rgba(255,255,255,.25);flex:none}
+.me-row span{display:grid;gap:2px;min-width:0}
+.me-row small{font-size:11px;line-height:14px;color:rgba(255,255,255,.7)}
+.me-row b{font-size:22px;line-height:28px;font-weight:700;color:#fff}
+.me-row em{font-style:normal;font-size:12px;line-height:16px;color:rgba(255,255,255,.8)}
+.proto:not(#v2) .band-me + .msearch{position:relative!important;z-index:2!important;margin:-24px 16px 0!important;height:48px!important;border-radius:12px!important;background:#fff!important;box-shadow:0 1px 2px rgba(38,38,38,.04),0 10px 24px -10px rgba(38,38,38,.22)!important;font-size:13px!important;color:#757575!important;padding:0 14px!important;display:flex!important;align-items:center!important;gap:8px!important}
+.proto:not(#v2) .band-me + .msearch svg{width:18px!important;height:18px!important;color:#368E8D!important}
+.proto:not(#v2) .band-me ~ .grp{margin-left:16px!important;margin-right:16px!important}
+.proto:not(#v2) .band-me ~ .grp .rw > span:nth-child(2){font-size:14px!important;font-weight:400!important}
+.proto:not(#v2) .band-me ~ .grp[style]{margin-top:12px!important}
+.proto:not(#v2) .rw .v .nb{background:#FB4118!important;color:#fff!important;border-radius:10px!important;font-size:11px!important;padding:1px 8px!important}
+
+/* ================= 6. scan: dark, same structure ================= */
+.proto:not(#v2) .band-dark{background:radial-gradient(80% 70% at 100% 0%,rgba(97,212,210,.28) 0%,rgba(97,212,210,0) 60%),linear-gradient(180deg,#0B1414 0%,#122222 100%)!important;padding-bottom:20px!important}
+.proto:not(#v2) .band-dark::after{display:none}
+.proto:not(#v2) .band-dark + .scv{margin-top:16px!important}
+.proto:not(#v2) .scv{min-height:0!important;padding:28px 16px 20px!important;gap:6px!important}
+.proto:not(#v2) .scv b{font-size:15px!important;line-height:20px!important}
+.proto:not(#v2) .scv small{font-size:12px!important}
+.proto:not(#v2) .scv .scalt{font-size:12px!important;margin-top:8px!important}
+.proto:not(#v2) .scfd{margin:12px 16px 0!important;padding:16px!important;border-radius:16px!important;background:#fff!important;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)!important;display:grid!important;gap:12px!important}
+.proto:not(#v2) .scfd .sc-h{display:flex!important;align-items:center!important;gap:12px!important;margin:0!important}
+.proto:not(#v2) .scfd .sc-h img{width:40px!important;height:40px!important;flex:none!important}
+.proto:not(#v2) .scfd .sc-h span{display:grid!important;gap:2px!important;min-width:0!important}
+.proto:not(#v2) .scfd .sc-h small{font-size:11px!important;line-height:14px!important;color:#368E8D!important;font-weight:700!important;white-space:normal!important}
+.proto:not(#v2) .scfd .sc-h b{font-size:16px!important;line-height:22px!important;color:#262626!important;white-space:normal!important}
+.sc-facts{display:grid;grid-template-columns:repeat(3,1fr);border-radius:12px;background:#F5F8F9}
+.sc-facts div{display:grid;gap:2px;padding:10px 12px}
+.sc-facts div + div{border-right:1px solid #ECECEC}
+.sc-facts small{font-size:11px;line-height:14px;color:#757575}
+.sc-facts b{font-size:14px;line-height:20px;font-weight:700;color:#262626;white-space:nowrap}
+.proto:not(#v2) .scfd .cfl{margin:0!important;font-size:12px!important;line-height:16px!important;white-space:normal!important;display:flex!important;align-items:center!important;gap:8px!important;color:#258750!important}
+.proto:not(#v2) .scfd .cfl span{white-space:normal!important;overflow:visible!important}
+.proto:not(#v2) .scfd .rgo{margin:0!important}
+.proto:not(#v2) .band-me + .msearch{top:auto!important;left:auto!important;right:auto!important;inset:auto!important}
+.proto:not(#v2) .band-me ~ .grp[style]{margin-top:12px!important}
+.proto:not(#v2) .mlist .mrow .rtx em{white-space:nowrap!important}
+.proto:not(#v2) .scv{padding:20px 16px 16px!important;min-height:0!important;height:auto!important}
+.proto:not(#v2) .scv .scf{width:120px!important;height:120px!important;margin:0 auto 12px!important}
+.proto:not(#v2) .screen:has(.band-dark) .content{padding-bottom:32px!important}
+</style><style data-layer="layer-align.css">/* freesbe · V2 alignment layer (last, on top of layer-ds / layer-nav / layer-v3)
+   1. header row: one back / close button, on the 16px gutter
+   2. buttons: one size system
+   3. list rows: one icon box, icon centred on its text
+   4. map: sheet sits on the tab bar with room to breathe
+   5. scan: full dark camera screen + docked result sheet
+   6. services: same band as the other tabs, even tiles
+   7. account band */
+
+/* ================= 1. header row ================= */
+.proto:not(#v2) .band .gh{display:flex!important;align-items:center!important;justify-content:space-between!important;height:44px!important;padding:0 16px!important;box-sizing:border-box!important}
+.proto:not(#v2) .gh .back,.proto:not(#v2) .gh .back:not(.txt),.proto:not(#v2) .band .gh .back:not(.txt){width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;flex:none!important;font-size:0!important}
+.proto:not(#v2) .gh .back svg{width:18px!important;height:18px!important;display:block!important}
+.proto:not(#v2) .band .gh .back{background:rgba(255,255,255,.16)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)!important;color:#fff!important}
+.proto:not(#v2) .band .lt2{padding:8px 16px 0!important}
+/* the "..." / secondary action on the left gets the same 36 circle */
+.proto:not(#v2) .band .gh > span:last-child:not(:empty){width:36px!important;height:36px!important;border-radius:50%!important;display:grid!important;place-items:center!important}
+
+/* ================= 2. buttons ================= */
+/* primary / secondary: 44 high, radius 8, 14 bold, icon 18 with 8 gap, always centred on the label */
+.proto:not(#v2) .cta .p,.proto:not(#v2) .cta .s,.proto:not(#v2) .cfa .p,.proto:not(#v2) .cfa .s,.proto:not(#v2) .hsb .p,.proto:not(#v2) .hsb .s,
+.proto:not(#v2) .rgo,.proto:not(#v2) .stopb,.proto:not(#v2) .sbtn2 .navb,.proto:not(#v2) .sbtn2 .scan,.proto:not(#v2) .cx-acts .pri,.proto:not(#v2) .cx-acts .sec,
+.proto:not(#v2) .c4-btn,.proto:not(#v2) .wal{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;height:44px!important;min-height:44px!important;padding:0 16px!important;border-radius:8px!important;font-size:14px!important;line-height:20px!important;font-weight:700!important;box-sizing:border-box!important;white-space:nowrap!important}
+.proto:not(#v2) .rgo svg,.proto:not(#v2) .cta svg,.proto:not(#v2) .cfa svg,.proto:not(#v2) .hsb svg,.proto:not(#v2) .sbtn2 svg,.proto:not(#v2) .cx-acts svg,.proto:not(#v2) .c4-btn svg,.proto:not(#v2) .wal svg{width:18px!important;height:18px!important;margin:0!important;flex:none!important}
+/* secondary = white with a visible DS divider line */
+.proto:not(#v2) .cta .s,.proto:not(#v2) .cfa .s,.proto:not(#v2) .hsb .s,.proto:not(#v2) .stopb,.proto:not(#v2) .sbtn2 .navb,.proto:not(#v2) .cx-acts .sec,.proto:not(#v2) .c4-btn:not(.p),.proto:not(#v2) .wal{background:#fff!important;border:1px solid #D8D8D8!important;box-shadow:none!important;color:#262626!important}
+/* pairs: two equal halves, 8 apart */
+.proto:not(#v2) .cta,.proto:not(#v2) .cfa,.proto:not(#v2) .hsb,.proto:not(#v2) .sbtn2,.proto:not(#v2) .cx-acts,.proto:not(#v2) .c4-help-a{display:grid!important;grid-auto-flow:column!important;grid-auto-columns:1fr!important;gap:8px!important}
+/* small inline action (events "להירשם") */
+.proto:not(#v2) .ebt{display:inline-flex!important;align-items:center!important;justify-content:center!important;height:32px!important;padding:0 12px!important;border-radius:8px!important;font-size:12px!important;font-weight:700!important}
+
+/* ================= 3. list rows ================= */
+.proto:not(#v2) .rw,.proto:not(#v2) .srow{align-items:center!important;column-gap:12px!important}
+.proto:not(#v2) .rw .ri,.proto:not(#v2) .srow .qi{width:36px!important;height:36px!important;min-width:36px!important;border-radius:8px!important;display:grid!important;place-items:center!important;flex:none!important;margin:0!important}
+.proto:not(#v2) .rw .ri svg{width:18px!important;height:18px!important}
+.proto:not(#v2) .srow .qi img{width:28px!important;height:28px!important}
+.proto:not(#v2) .rw .v{display:flex!important;align-items:center!important;gap:6px!important}
+.proto:not(#v2) .rw .v svg,.proto:not(#v2) .sch{width:16px!important;height:16px!important;flex:none!important}
+/* status dot / info line: dot sits on the first line of text */
+.proto:not(#v2) .cfl{display:flex!important;align-items:flex-start!important;gap:8px!important}
+.proto:not(#v2) .cfl > i{margin-top:6px!important;flex:none!important}
+
+/* ================= 4. tab bar labels ================= */
+.proto:not(#v2) .tabcap span{white-space:nowrap!important}
+
+/* ================= 4b. map: the "nearby" sheet ================= */
+.proto:not(#v2) .near{left:0!important;right:0!important;bottom:var(--bar-h)!important;border-radius:24px 24px 0 0!important;padding:8px 16px 28px!important;background:#fff!important;box-shadow:0 -8px 24px -12px rgba(38,38,38,.25)!important}
+.proto:not(#v2) .near .grab{margin:0 auto 8px!important}
+.proto:not(#v2) .near h5{font-size:16px!important;line-height:22px!important;margin:0 0 4px!important}
+.proto:not(#v2) .nrw{grid-template-columns:36px 1fr auto!important;column-gap:12px!important;min-height:56px!important;padding:8px 0!important;border-top:1px solid #ECECEC!important}
+.proto:not(#v2) .nrw:first-of-type{border-top:0!important}
+.proto:not(#v2) .nrw img{width:36px!important;height:36px!important}
+.proto:not(#v2) .nrw b{font-size:14px!important;line-height:20px!important}
+.proto:not(#v2) .nrw small{font-size:12px!important;line-height:16px!important}
+.proto:not(#v2) .nrw em{align-self:center!important;white-space:nowrap!important}
+.proto:not(#v2) .msh{left:0!important;right:0!important;bottom:var(--bar-h)!important;border-radius:24px 24px 0 0!important;padding:16px 16px 28px!important}
+.proto:not(#v2) .mfilt{padding-left:16px!important;padding-right:16px!important;gap:8px!important}
+
+/* ================= 5. scan ================= */
+.proto:not(#v2) .scr[data-k="scan"] .screen{background:#0B1414!important}
+.proto:not(#v2) .scr[data-k="scan"] .content{background:radial-gradient(90% 55% at 50% 38%,#1E3A39 0%,#0B1414 70%)!important;min-height:100%!important;padding-bottom:0!important;display:flex!important;flex-direction:column!important}
+.proto:not(#v2) .band-dark{background:none!important;border-radius:0!important;padding-bottom:0!important}
+.proto:not(#v2) .band-dark .lt2{text-align:center!important;font-size:18px!important;line-height:24px!important;padding:0!important;margin-top:-34px!important;pointer-events:none}
+.proto:not(#v2) .band-dark .sc-sub{display:block;text-align:center;font-size:12px;line-height:16px;color:rgba(255,255,255,.7);padding:4px 16px 0}
+.proto:not(#v2) .band-dark + .scv{margin:0!important}
+.proto:not(#v2) .scv{background:none!important;box-shadow:none!important;border-radius:0!important;margin:0!important;height:auto!important;min-height:0!important;padding:20px 16px 0!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:0!important}
+.proto:not(#v2) .scv .scf{width:184px!important;height:184px!important;margin:0 0 16px!important;border-radius:24px;box-shadow:0 0 0 999px rgba(0,0,0,.0)}
+.proto:not(#v2) .scv .scf i{width:40px!important;height:40px!important;border-width:4px!important;border-color:#61D4D2!important}
+.proto:not(#v2) .scv .scf i:nth-child(1){border-top-left-radius:20px!important}
+.proto:not(#v2) .scv .scf i:nth-child(2){border-top-right-radius:20px!important}
+.proto:not(#v2) .scv .scf i:nth-child(3){border-bottom-left-radius:20px!important}
+.proto:not(#v2) .scv .scf i:nth-child(4){border-bottom-right-radius:20px!important}
+.proto:not(#v2) .scv > b{font-size:16px!important;line-height:22px!important;color:#fff!important}
+.proto:not(#v2) .scv > small{font-size:12px!important;line-height:16px!important;color:rgba(255,255,255,.7)!important;opacity:1!important;margin-top:4px!important}
+.proto:not(#v2) .scv .scalt{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;height:44px!important;margin-top:20px!important;padding:0 20px!important;border-radius:22px!important;background:rgba(255,255,255,.12)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)!important;color:#fff!important;font-size:14px!important;font-weight:700!important;text-decoration:none!important;border:0!important}
+.proto:not(#v2) .scv .scalt svg{width:18px;height:18px;flex:none}
+/* found: bottom sheet docked to the screen edge */
+.proto:not(#v2) .scr[data-k="scan"] .scfd{position:absolute!important;left:0!important;right:0!important;bottom:0!important;z-index:30!important;margin:0!important;padding:8px 16px 32px!important;border-radius:24px 24px 0 0!important;gap:16px!important;box-shadow:0 -12px 32px -8px rgba(0,0,0,.5)!important;animation:scsheet .5s cubic-bezier(.2,.8,.2,1) 1.6s both!important}
+.proto:not(#v2) .scr[data-k="scan"] .scfd::before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:#D8D8D8;margin:0 auto -4px}
+@keyframes scsheet{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
+.proto:not(#v2) .scfd .sc-h{display:flex!important;align-items:center!important;gap:12px!important}
+.proto:not(#v2) .scfd .sc-h img{width:44px!important;height:44px!important;padding:4px;box-sizing:border-box;border-radius:12px;background:#E5F6F8}
+.proto:not(#v2) .scfd .sc-h small{display:flex!important;align-items:center!important;gap:6px!important;color:#258750!important}
+.proto:not(#v2) .scfd .sc-h small::before{content:"";width:6px;height:6px;border-radius:50%;background:#14AF5B;flex:none}
+.sc-facts{border-radius:8px!important}
+.sc-facts div{padding:10px 12px!important}
+.proto:not(#v2) .scfd .cfl{color:#757575!important;font-size:12px!important;line-height:16px!important}
+.proto:not(#v2) .scfd .cfl > i{display:none!important}
+.proto:not(#v2) .scfd .cfl .sc-pay{display:flex;align-items:center;gap:8px}
+.proto:not(#v2) .scfd .cfl svg{width:16px;height:16px;color:#368E8D;flex:none}
+
+/* ================= 6. services ================= */
+.proto:not(#v2) .band-tab + .svsec{padding-top:20px!important}
+.proto:not(#v2) .svsec{font-size:16px!important;line-height:22px!important;padding:20px 16px 10px!important}
+.proto:not(#v2) .svg3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;padding:0 16px!important;align-items:stretch!important}
+.proto:not(#v2) .svc{display:grid!important;grid-template-rows:48px auto auto!important;justify-items:center!important;align-content:start!important;row-gap:4px!important;padding:12px 6px!important;min-height:0!important;height:100%!important;box-sizing:border-box!important;border-radius:16px!important;background:#fff!important;box-shadow:0 1px 2px rgba(38,38,38,.04),0 6px 20px -6px rgba(38,38,38,.10)!important}
+.proto:not(#v2) .svc img{width:48px!important;height:48px!important;margin:0 0 4px!important;object-fit:contain!important}
+.proto:not(#v2) .svc b{font-size:13px!important;line-height:18px!important;white-space:nowrap!important;margin-top:4px!important}
+.proto:not(#v2) .svc small{font-size:11px!important;line-height:14px!important;margin:0!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+/* home-charger / guest services tab (sgrid) */
+.proto:not(#v2) .sgrid{padding:0 16px!important;gap:8px!important}
+.proto:not(#v2) .sg{align-content:start!important;row-gap:8px!important;padding:12px 4px!important}
+.proto:not(#v2) .sg .qi{width:40px!important;height:40px!important;margin:0 auto!important}
+.proto:not(#v2) .sg b{line-height:14px!important}
+
+/* ================= 7. account band ================= */
+.me-row b{font-size:22px;line-height:28px}
+.proto:not(#v2) .band-me + .msearch,.proto:not(#v2) .band-me ~ .grp{margin-left:16px!important;margin-right:16px!important}
+
+/* ================= 8. AI composer ================= */
+/* the car-card rule ".vc{width:100%!important}" also hit the mic button - give it back its 42 circle */
+.proto:not(#v2) .cx-in{display:flex!important;align-items:center!important;gap:8px!important;height:52px!important;margin:0 16px!important;padding:0 6px!important;border-radius:26px!important}
+.proto:not(#v2) .cx-in .vc{width:40px!important;height:40px!important;min-height:0!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;flex:none!important;overflow:hidden!important}
+.proto:not(#v2) .cx-in .vc::before{display:none!important}
+.proto:not(#v2) .cx-in .pl{width:40px!important;height:40px!important}
+.proto:not(#v2) .cx-in .cx-tx{flex:1 1 auto!important;min-width:0!important;width:auto!important}
+/* chat thread: one column that never grows past the screen */
+.proto:not(#v2) .cx-thread{grid-template-columns:minmax(0,1fr)!important;padding:6px 16px!important}
+.proto:not(#v2) .cx-thread > *{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+.proto:not(#v2) .cx-me{max-width:76%!important}
+.proto:not(#v2) .cx-ans,.proto:not(#v2) .cx-card{min-width:0!important;max-width:100%!important;grid-template-columns:minmax(0,1fr)!important;box-sizing:border-box!important}
+.proto:not(#v2) .cx-ch{grid-template-columns:36px minmax(0,1fr)!important;column-gap:12px!important;align-items:center!important}
+.proto:not(#v2) .cx-vis{grid-template-columns:112px minmax(0,1fr)!important}
+/* answer actions: stacked full-width buttons, primary first */
+.proto:not(#v2) .cx-acts{grid-auto-flow:row!important;grid-template-columns:minmax(0,1fr)!important}
+.proto:not(#v2) .cx-fu{max-width:100%!important;overflow-x:auto!important;scrollbar-width:none}
+
+/* ================= 9. round 2 (Eden 01.12) ================= */
+/* scan: the band no longer clips the close button */
+.proto:not(#v2) .band-dark{overflow:visible!important;padding-bottom:12px!important}
+
+/* car profile header: more air between label, name, plate and status; the car sits below the text, never under it */
+.c4-id{padding:12px 16px 0!important;gap:0!important}
+.c4-id small{margin-bottom:4px}
+.c4-id h1{line-height:30px!important}
+.c4-plate{margin-top:10px!important}
+.c4-live{margin:12px 16px 0!important;line-height:16px}
+.c4-car{margin:16px auto -16px!important;width:232px!important}
+
+/* number rows (car profile, scan, charging session, home charger): one pattern.
+   equal columns, 1px dividers, everything centred, label 11 on top, value 18 bold, unit 11 on the same baseline */
+.c4-stats,.sc-facts,.proto:not(#v2) .cfs,.proto:not(#v2) .minis{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:start!important}
+.c4-stats{padding:14px 0!important}
+.c4-stats > div,.sc-facts > div,.proto:not(#v2) .cfs > div,.proto:not(#v2) .minis > div{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;text-align:center!important;gap:4px!important;padding:0 8px!important;min-width:0!important}
+.c4-stats > div + div,.sc-facts > div + div,.proto:not(#v2) .cfs > div + div,.proto:not(#v2) .minis > div + div{border-right:1px solid #ECECEC!important;border-left:0!important}
+.c4-stats small,.sc-facts small,.proto:not(#v2) .cfs small,.proto:not(#v2) .minis small{font-size:11px!important;line-height:14px!important;color:#757575!important;font-weight:400!important;margin:0!important;white-space:nowrap!important}
+.c4-stats b,.sc-facts b,.proto:not(#v2) .cfs b,.proto:not(#v2) .minis b{display:flex!important;align-items:baseline!important;justify-content:center!important;gap:2px!important;font-size:18px!important;line-height:24px!important;font-weight:700!important;color:#262626!important;white-space:nowrap!important;margin:0!important;font-variant-numeric:tabular-nums}
+.c4-stats em{font-size:11px!important;font-weight:400!important;color:#757575!important}
+.sc-facts > div{padding:10px 6px!important}
+.sc-facts b{font-size:15px!important;line-height:20px!important}
+.c4-stats .c4-bar{display:none!important}
+
+/* home car carousel: the next car peeks in from the side, so it is clear there is more than one */
+.proto:not(#v2) .ccs{padding:16px var(--g) 12px!important;scroll-padding-inline:var(--g)!important;gap:10px!important}
+.proto:not(#v2) .ccs > .cc{flex:0 0 calc(100% - 24px)!important;scroll-snap-align:start!important}
+/* dots: same 12 above and below, clickable */
+.proto:not(#v2) .ccs + .ccd{margin:0!important;padding:0!important;height:6px!important}
+.proto:not(#v2) .ccs + .ccd + *{margin-top:12px!important;padding-top:0!important}
+.proto:not(#v2) .ccd i{cursor:pointer}
+.proto:not(#v2) .ccs.drag{scroll-snap-type:none!important;cursor:grabbing}
+.proto:not(#v2) .ccs.drag *{pointer-events:none}
+/* charging session: car + percent on one line, bar under them, target time under the bar - all on the 16 gutter */
+.proto:not(#v2) .sesb{display:grid!important;grid-template-columns:1fr auto!important;grid-template-areas:"n p" "bar bar" "s s"!important;align-items:baseline!important;row-gap:6px!important;column-gap:12px!important;margin:16px 16px 0!important;padding:0!important}
+.proto:not(#v2) .sesb > span:first-child{grid-area:n;font-size:14px!important;font-weight:700!important;color:#262626!important}
+.proto:not(#v2) .sesb > b{grid-area:p;font-size:14px!important;font-weight:700!important}
+.proto:not(#v2) .sesb > .vbar{grid-area:bar;width:auto!important;height:6px!important;margin:0!important;border-radius:3px!important}
+.proto:not(#v2) .sesb > small{grid-area:s;font-size:12px!important;color:#757575!important;justify-self:start!important}
+/* button pairs never grow past their half (home charger "בתעריף הזול · 23:00") */
+.proto:not(#v2) .cta,.proto:not(#v2) .cfa,.proto:not(#v2) .hsb,.proto:not(#v2) .sbtn2,.proto:not(#v2) .c4-help-a{grid-auto-columns:minmax(0,1fr)!important}
+.proto:not(#v2) .cta > *,.proto:not(#v2) .cfa > *,.proto:not(#v2) .hsb > *,.proto:not(#v2) .sbtn2 > *,.proto:not(#v2) .c4-help-a > *{min-width:0!important;padding:0 10px!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.proto:not(#v2) .hsb .s{font-size:13px!important}
+/* carousels: grab cursor, no selection while dragging */
+.proto:not(#v2) .ccs,.proto:not(#v2) .hcar{-webkit-user-select:none;user-select:none}
+.proto:not(#v2) .hcar.drag{scroll-snap-type:none!important}
+.proto:not(#v2) .hcar.drag *{pointer-events:none}
+
+/* ================= 10. login, in the V3 language ================= */
+body:not(.proto):not(#v2) .screen:has(.lg){background:#F5F8F9!important}
+body:not(.proto):not(#v2) .screen:has(.lg:not([hidden])) .sb{color:#fff}
+body:not(.proto):not(#v2) .screen:has(.lg:not([hidden])) .sb .bt{border-color:#fff!important}
+body:not(.proto):not(#v2) .v.lg{padding:0!important;display:flex!important;flex-direction:column!important}
+body:not(.proto):not(#v2) .lg-band{position:relative;overflow:hidden;flex:none;background:var(--band);border-radius:0 0 28px 28px;padding:72px 20px 0;min-height:360px;box-sizing:border-box;color:#fff}
+body:not(.proto):not(#v2) .lg-band > *{position:relative;z-index:1}
+body:not(.proto):not(#v2) .lg-band .wm{height:26px!important;margin:0 0 28px!important;filter:brightness(0) invert(1);align-self:auto}
+body:not(.proto):not(#v2) .lg-band h1{font-size:26px!important;line-height:32px!important;font-weight:700!important;color:#fff!important;margin:0!important}
+body:not(.proto):not(#v2) .lg-sub{margin:8px 0 0;font-size:14px;line-height:20px;color:rgba(255,255,255,.78)}
+body:not(.proto):not(#v2) .lg-sub bdi{color:#fff;font-weight:700}
+body:not(.proto):not(#v2) .lg-car{display:block;width:300px;margin:20px auto 0;transform:scaleX(-1);filter:drop-shadow(0 18px 14px rgba(0,0,0,.35));position:relative;z-index:1}
+/* the sheet rides up onto the band, like the first card on every inner page */
+body:not(.proto):not(#v2) .lg-sheet{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;margin:-40px 16px 0;padding:20px 16px 20px;border-radius:24px 24px 0 0;background:#fff;box-shadow:0 -10px 30px -14px rgba(38,38,38,.25)}
+body:not(.proto):not(#v2) .lg-sheet h2{margin:0;font-size:18px;line-height:24px;font-weight:700;color:#262626}
+body:not(.proto):not(#v2) .lg-sheet .sub{margin:4px 0 0!important;font-size:14px!important;line-height:20px!important}
+body:not(.proto):not(#v2) .lg-sheet .fld{display:flex!important;align-items:center!important;gap:12px!important;margin-top:20px!important;height:56px!important;padding:0 14px!important;box-sizing:border-box!important;border-radius:8px!important;border:1px solid #D8D8D8!important;background:#fff!important;box-shadow:none!important}
+body:not(.proto):not(#v2) .lg-sheet .fi{width:36px;height:36px;border-radius:8px;background:#E5F6F8;color:#368E8D;display:grid;place-items:center;flex:none}
+body:not(.proto):not(#v2) .lg-sheet .fi svg{width:18px;height:18px}
+body:not(.proto):not(#v2) .lg-sheet .fw{flex:1;min-width:0;display:grid;gap:0}
+body:not(.proto):not(#v2) .lg-sheet .fld label{font-size:11px!important;line-height:14px!important;margin:0!important}
+body:not(.proto):not(#v2) .lg-sheet .fld input{font-size:18px!important;line-height:24px!important;padding:0!important}
+body:not(.proto):not(#v2) .lg-sheet .btn{height:48px!important;border-radius:8px!important;font-size:15px!important;font-weight:700!important}
+body:not(.proto):not(#v2) .lg-sheet .btn.p{margin-top:12px!important;box-shadow:none!important}
+body:not(.proto):not(#v2) .lg-sheet .or{margin:16px 0!important;font-size:12px!important}
+body:not(.proto):not(#v2) .lg-sheet .legal{margin-top:auto!important;padding-top:16px;font-size:11px!important;line-height:16px}
+/* code step: shorter band with the back button on the 16 gutter */
+body:not(.proto):not(#v2) .lg-band-s{min-height:0;padding:64px 20px 64px}
+body:not(.proto):not(#v2) .lg-band-s .back{width:36px!important;height:36px!important;margin:0 0 20px!important;background:rgba(255,255,255,.16)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)!important;color:#fff!important}
+body:not(.proto):not(#v2) .lg-band-s + .lg-sheet{flex:0 0 auto;border-radius:24px;padding:24px 16px;margin-bottom:auto}
+body:not(.proto):not(#v2) .lg-sheet .otp{margin-top:0!important;gap:8px!important}
+body:not(.proto):not(#v2) .lg-sheet .otp span{width:56px!important;height:64px!important;border-radius:8px!important}
+body:not(.proto):not(#v2) .lg-band:not(.lg-band-s){min-height:0;padding-bottom:40px}
+body:not(.proto):not(#v2) .lg-car{width:270px;margin-top:16px}
+body:not(.proto):not(#v2) .lg-band:not(.lg-band-s) + .lg-sheet{margin-top:-24px}
+
+/* ================= 11. home car card: one clean grid =================
+   name ............ 68%
+   plate ...... 310 ק"מ טווח
+   ━━━━━━━━━━━━━━━━━━━━━━━  (battery, full width)
+   • מחובר למטען
+   [ car ]
+   location · updated
+   [actions]                                                      */
+.proto:not(#v2) .cc.v5:not(.hcc){display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"name pct" "plate range" "bar bar" "stat lbl" "car car" "loc loc" "qa qa"!important;row-gap:0!important;column-gap:12px!important;align-items:center!important;padding:20px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5h,.proto:not(#v2) .cc.v5:not(.hcc) .v5n,.proto:not(#v2) .cc.v5:not(.hcc) .v5m,.proto:not(#v2) .cc.v5:not(.hcc) .v5d{display:contents!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .ccnm{grid-area:name!important;justify-self:start;margin:0!important;font-size:17px!important;line-height:24px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5n > .ccpl{grid-area:plate!important;justify-self:start;margin:8px 0 0!important;position:static!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5p{grid-area:pct!important;justify-self:end;margin:0!important;position:static!important;font-size:26px!important;line-height:24px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5r{grid-area:range!important;justify-self:end;margin:8px 0 0!important;position:static!important;font-size:12px!important;line-height:20px!important;white-space:nowrap}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5bar{grid-area:bar!important;display:block!important;width:auto!important;max-width:none!important;height:6px!important;margin:16px 0 0!important;border-radius:3px!important;position:static!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .ccs2{grid-area:stat!important;justify-self:start;margin:10px 0 0!important;height:auto!important;line-height:16px!important;font-size:12px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5l{grid-area:lbl!important;justify-self:end;margin:10px 0 0!important;position:static!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5d > .v5k,.proto:not(#v2) .cc.v5:not(.hcc) .v5pl{display:none!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5c{grid-area:car!important;justify-self:center;position:static!important;margin:12px 0 0!important;width:72%!important;height:auto!important;transform:none!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5k2{grid-area:loc!important;display:flex!important;align-items:center!important;gap:6px!important;margin:12px 0 0!important;position:static!important;width:auto!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .cqa{grid-area:qa!important;margin:16px 0 0!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5bar,.proto:not(#v2) .cc.v5:not(.hcc) .v5k2,.proto:not(#v2) .cc.v5:not(.hcc) .cqa{justify-self:stretch!important}
+/* the plate never gets squeezed: first column takes what name / plate need */
+.proto:not(#v2) .cc.v5:not(.hcc){grid-template-columns:max-content minmax(0,1fr)!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5n > .ccpl{flex:none!important;white-space:nowrap!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5r{white-space:normal!important;text-align:left!important;justify-content:flex-end!important}
+
+/* ================= 12. one width for every full-width card on home =================
+   service banner, car cards, home charger, promos: all 16 from both edges (288 on the 320 screen) */
+.proto:not(#v2) .svcb{margin-left:16px!important;margin-right:16px!important}
+.proto:not(#v2) .ccs,.proto:not(#v2) .hcar,.proto:not(#v2) .prs{padding-left:16px!important;padding-right:16px!important;scroll-padding-inline:16px!important;gap:16px!important;scroll-snap-type:x mandatory!important}
+.proto:not(#v2) .ccs > *,.proto:not(#v2) .hcar > *,.proto:not(#v2) .prs > *{flex:0 0 100%!important;width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important;scroll-snap-align:start!important}
+.proto:not(#v2) .prs.drag,.proto:not(#v2) .ccs.drag,.proto:not(#v2) .hcar.drag{scroll-snap-type:none!important}
+.proto:not(#v2) .prs.drag *{pointer-events:none}
+.proto:not(#v2) .mx{cursor:grab;-webkit-user-select:none;user-select:none}
+.proto:not(#v2) .mx.drag{cursor:grabbing}
+
+/* dots row - 6 high, 12 from the card above and below (no arrows) */
+.proto:not(#v2) .has-nav{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;height:6px!important;margin:0!important;padding:0!important}
+.proto:not(#v2) .ccs + .has-nav + *,.proto:not(#v2) .hcar + .has-nav + *,.proto:not(#v2) .prs + .has-nav + *{margin-top:12px!important}
+.proto:not(#v2) .ccs:has(+ .has-nav),.proto:not(#v2) .hcar:has(+ .has-nav),.proto:not(#v2) .prs:has(+ .has-nav){padding-bottom:12px!important}
+.cnav{width:28px;height:28px;padding:0;border:0;border-radius:50%;background:#fff;color:#262626;box-shadow:0 1px 2px rgba(38,38,38,.06),0 4px 10px -4px rgba(38,38,38,.25);display:grid;place-items:center;cursor:pointer;flex:none}
+.cnav.prev{margin-left:6px}.cnav.next{margin-right:6px}
+.cnav svg{width:14px;height:14px}
+.cnav:disabled{opacity:.35;cursor:default;box-shadow:none}
+.cnav:not(:disabled):hover{background:#61D4D2}
+.proto:not(#v2) .ccs > .cc,.proto:not(#v2) .ccs > .cc.v5,.proto:not(#v2) .hcar > .hgrp,.proto:not(#v2) .hcar > .hadd,.proto:not(#v2) .prs > .pr{flex:0 0 100%!important;width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+body[data-card] .proto .ccs > .cc,body[data-card] .ccs:has(.v5) > .cc.v5,body[data-card="around"] .cc.v5,body[data-card="around"] .ccs:has(.v5) .ccadd{width:100%!important;flex:0 0 100%!important}
+.proto:not(#v2) .ccs + .ccd.has-nav,.proto:not(#v2) .hcar + .ccd.has-nav,.proto:not(#v2) .prs + .prd.has-nav{height:6px!important;margin:0!important;padding:0!important}
+.proto:not(#v2) .prs,.proto:not(#v2) .ccs,.proto:not(#v2) .hcar{margin-left:0!important;margin-right:0!important;width:auto!important}
+/* car card, fine alignment: every row centred on one line, every text starts on the same right edge after a 16px icon slot */
+.proto:not(#v2) .cc.v5:not(.hcc) .ccnm,.proto:not(#v2) .cc.v5:not(.hcc) .v5p{align-self:center!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5n > .ccpl,.proto:not(#v2) .cc.v5:not(.hcc) .v5r{align-self:center!important;height:20px!important;line-height:20px!important;display:inline-flex!important;align-items:center!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5r{gap:4px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .ccs2{margin-top:12px!important;gap:8px!important;align-items:center!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .ccs2 > i{width:16px!important;height:16px!important;flex:none!important;background:radial-gradient(circle,#61D4D2 0 3px,transparent 3.5px)!important;border-radius:0!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5k2{padding:0!important;gap:8px!important;height:24px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5k2 > svg{width:16px!important;height:16px!important;margin:0!important;flex:none!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5k2 .v5kt{margin:0!important;padding:0!important;line-height:20px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5k2 .v5ku{margin:0 auto 0 0!important;padding:0!important;line-height:20px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5p{position:relative!important;top:2px!important}
+/* login: no car on the opening screen - brand, headline and line only */
+body:not(.proto):not(#v2) .lg-car{display:none!important}
+body:not(.proto):not(#v2) .lg-band:not(.lg-band-s){padding:88px 20px 64px!important}
+body:not(.proto):not(#v2) .lg-band .wm{margin-bottom:32px!important}
+
+/* ================= 13. home car card v2 (Eden: plate by the name, arrow on the left, battery below, shorter) =================
+   [XPeng G6] [412-87-603] ............ (›)
+   68%                              310 ק"מ
+   • מחובר למטען                       טווח
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+              [ car ]
+   ⌖ בחניה בבית ............ עודכן לפני 3 דק׳
+   [ action ][ action ][ action ]                                  */
+.proto:not(#v2) .cc.v5:not(.hcc){grid-template-columns:max-content max-content minmax(0,1fr) 32px!important;
+  grid-template-areas:"name plate . chev" "pct pct . range" "stat stat . range" "bar bar bar bar" "car car car car" "loc loc loc loc" "qa qa qa qa"!important;
+  column-gap:8px!important;padding:16px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .ccnm{font-size:16px!important;line-height:22px!important;gap:0!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .ccnm svg{display:none!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5n > .ccpl{margin:0!important}
+/* the arrow: a 32 circle in the light turquoise, chevron in dark turquoise, on the left */
+.proto:not(#v2) .cc.v5:not(.hcc)::after{content:"";grid-area:chev;width:32px;height:32px;border-radius:50%;background:#E5F6F8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14.5 6.5 9 12l5.5 5.5' fill='none' stroke='%23368E8D' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;justify-self:end;align-self:center}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5p{margin:14px 0 0!important;top:0!important;font-size:24px!important;line-height:28px!important;align-self:end!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .ccs2{margin:2px 0 0!important;align-self:start!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .ccs2 > i{width:6px!important;height:6px!important;border-radius:50%!important;background:#14AF5B!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .ccs2{gap:6px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5r{display:flex!important;flex-direction:column!important;align-items:flex-end!important;justify-content:flex-end!important;align-self:stretch!important;height:auto!important;margin:14px 0 0!important;gap:2px!important;font-size:12px!important;line-height:16px!important;color:#757575!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5r b{font-size:16px!important;line-height:28px!important;color:#262626!important;font-weight:700!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5l{display:none!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5bar{margin:12px 0 0!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5c{width:58%!important;margin:8px 0 0!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5k2{margin:8px 0 0!important;height:20px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .cqa{margin:12px 0 0!important;gap:8px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .cqa .q{padding:8px 4px!important;gap:4px!important;min-height:0!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .cqa .q .qi,.proto:not(#v2) .cc.v5:not(.hcc) .cqa .q .qi img{width:24px!important;height:24px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .cqa .q b{font-size:11px!important;line-height:14px!important}
+
+/* service banner and home charger: same box - 64 high, 16 padding, r16, 40 icon */
+.proto:not(#v2) .svcb,.proto:not(#v2) .hcar .hgrp .hcs,.proto:not(#v2) .hcar .hgrp .hcw{min-height:64px!important;height:64px!important;padding:0 16px!important;box-sizing:border-box!important;align-items:center!important}
+.proto:not(#v2) .svcb{border-radius:16px!important;column-gap:12px!important;grid-template-columns:40px minmax(0,1fr) 28px!important}
+.proto:not(#v2) .svcb .svci{width:40px!important;height:40px!important}
+.proto:not(#v2) .hcar .hgrp{border-radius:16px!important;overflow:hidden!important}
+.proto:not(#v2) .hcar .hgrp .hcs,.proto:not(#v2) .hcar .hgrp .hcw{grid-template-columns:40px minmax(0,1fr) 40px!important;column-gap:12px!important}
+.proto:not(#v2) .hcar .hgrp .hcs > img,.proto:not(#v2) .hcar .hgrp .hcw > img{width:40px!important;height:52px!important;margin:-6px 0!important;transform:none!important}
+.proto:not(#v2) .hcar .hgrp .hbt{width:40px!important;height:40px!important}
+.proto:not(#v2) .hcar .hgrp .hct b{font-size:14px!important;line-height:20px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5p{justify-self:start!important;margin:12px 0 0!important;line-height:24px!important;height:24px!important;display:flex!important;align-items:baseline!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .ccs2{margin:4px 0 0!important;height:16px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5r{margin:12px 0 0!important;gap:4px!important;justify-content:flex-start!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5r b{line-height:24px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5c{width:52%!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .ccnm::after,.proto:not(#v2) .cc.v5:not(.hcc) .ccnm::before{display:none!important}
+.proto:not(#v2) .cc.v5:not(.hcc){grid-template-areas:"name plate . chev" "pct pct range range" "stat stat range range" "bar bar bar bar" "car car car car" "loc loc loc loc" "qa qa qa qa"!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5r{justify-self:end!important;white-space:nowrap!important;gap:0!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5r b{white-space:nowrap!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5c{width:44%!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .cqa .q{padding:6px 4px!important}
+
+/* ================= 14. home car card v3 (Eden: keep the arrow, the car much bigger, a different way) =================
+   [XPeng G6 412-87-603] ............... (›)
+   68%          ┌──────────────────────
+   ━━━━━        │      big car, bleeds
+   310 ק"מ טווח  │      off the left edge
+   • מחובר      └──────────────────────
+   ⌖ בחניה בבית ............ עודכן לפני 3 דק׳
+   [ action ][ action ][ action ]                                  */
+.proto:not(#v2) .cc.v5:not(.hcc){grid-template-columns:112px minmax(0,1fr) 32px!important;
+  grid-template-areas:"head head chev" "pct car car" "bar car car" "range car car" "stat car car" "loc loc loc" "qa qa qa"!important;
+  grid-template-rows:auto auto auto auto 1fr auto auto!important;column-gap:0!important;overflow:hidden!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5n{display:flex!important;grid-area:head!important;align-items:center!important;gap:8px!important;min-width:0!important;justify-self:start!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5p{grid-area:pct!important;justify-self:start!important;margin:16px 0 0!important;font-size:28px!important;line-height:32px!important;height:32px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5bar{grid-area:bar!important;justify-self:stretch!important;height:4px!important;margin:8px 0 0!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5r{grid-area:range!important;justify-self:start!important;flex-direction:row!important;align-items:baseline!important;gap:4px!important;margin:10px 0 0!important;font-size:12px!important;line-height:18px!important;height:18px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5r b{font-size:14px!important;line-height:18px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .ccs2{grid-area:stat!important;justify-self:start!important;align-self:start!important;margin:6px 0 0!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5c{grid-area:car!important;justify-self:end!important;align-self:center!important;width:200px!important;max-width:none!important;margin:14px -36px 0 0!important;margin-left:-36px!important;margin-right:0!important;height:auto!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5k2{grid-area:loc!important;margin:12px 0 0!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .cqa{grid-area:qa!important}
+.proto:not(#v2) .cc.v5:not(.hcc){grid-template-columns:100px minmax(0,1fr) 32px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5c{width:190px!important;margin-left:-40px!important}
+
+/* ================= 15. icon buttons: one size and one place per kind =================
+   in-card corner buttons (close X on the service banner, the car card arrow): 28 circle, 12 from the top and from the left edge, 14 icon
+   card action circles (charge now, add charger): 40, on the 16 padding
+   header buttons (back, close, new chat, more): 36, on the 16 gutter                         */
+.proto:not(#v2) .svcb{position:relative!important}
+.proto:not(#v2) .svcb .svcx{position:absolute!important;top:12px!important;left:12px!important;right:auto!important;bottom:auto!important;width:28px!important;height:28px!important;margin:0!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;transform:none!important}
+.proto:not(#v2) .svcb .svcx svg{width:14px!important;height:14px!important}
+.proto:not(#v2) .ccs .cc.v5:not(.hcc){position:relative!important}
+.proto:not(#v2) .ccs .cc.v5:not(.hcc)::after{position:absolute!important;top:12px!important;left:12px!important;width:28px!important;height:28px!important;background-size:14px!important;margin:0!important}
+/* the name row is centred on the arrow: arrow centre = 12 + 14 = 26 */
+.proto:not(#v2) .ccs .cc.v5:not(.hcc){padding-top:15px!important}
+.proto:not(#v2) .hcar .hplus{width:40px!important;height:40px!important}
+.proto:not(#v2) .cx-hd{padding-left:16px!important;padding-right:16px!important}
+.proto:not(#v2) .cx-nw{width:36px!important;height:36px!important;margin:0!important}
+
+/* ================= 16. corner buttons sit on the content grid (Eden: the arrow must follow the composition) =================
+   same 28 circle, but no free corner offset any more:
+   - left edge on the card's 16 padding line (same line as the actions, the bar and the range text)
+   - vertically centred on the header it belongs to (banner: its whole height; car card: the name / plate block) */
+.proto:not(#v2) .svcb .svcx{top:50%!important;left:16px!important;transform:translateY(-50%)!important}
+.proto:not(#v2) .ccs .cc.v5:not(.hcc){padding-top:16px!important}
+.proto:not(#v2) .ccs .cc.v5:not(.hcc)::after{position:static!important;top:auto!important;left:auto!important;grid-area:chev!important;justify-self:end!important;align-self:center!important;width:28px!important;height:28px!important;margin:0!important}
+
+/* ================= 17. screens that were still in the old look ================= */
+/* receipt: the same turquoise band as every inner page, the summary card rides up onto it */
+.proto:not(#v2) .scr[data-k="receipt"] .content > .gh,.proto:not(#v2) .scr[data-k="receipt"] .content > .lt2:empty{display:none!important}
+.proto:not(#v2) .scr[data-k="receipt"] .rcpt{position:relative;margin:-50px 0 0!important;padding:72px 16px 52px!important;background:var(--band)!important;border-radius:0 0 24px 24px!important;color:#fff!important;display:grid!important;justify-items:center!important;gap:4px!important;text-align:center!important}
+.proto:not(#v2) .scr[data-k="receipt"] .rcpt .okc{width:56px!important;height:56px!important;margin:0 0 8px!important;background:#fff!important;color:#368E8D!important;box-shadow:0 8px 20px -8px rgba(0,0,0,.35)!important}
+.proto:not(#v2) .scr[data-k="receipt"] .rcpt .okc svg{color:#368E8D!important}
+.proto:not(#v2) .scr[data-k="receipt"] .rcpt b{color:#fff!important;font-size:22px!important;line-height:28px!important}
+.proto:not(#v2) .scr[data-k="receipt"] .rcpt small{color:rgba(255,255,255,.75)!important;font-size:12px!important}
+.proto:not(#v2) .scr[data-k="receipt"] .rcpt + .rcpl{position:relative;z-index:2;margin-top:-28px!important}
+.proto:not(#v2) .scr[data-k="receipt"] .screen,.proto:not(#v2) .scr[data-k="receipt"] .content{background:#F5F8F9!important}
+.proto:not(#v2) .screen:has(.scr[data-k="receipt"]) .sb,.proto:not(#v2) .scr[data-k="receipt"] .sb{color:#fff!important}
+.proto:not(#v2) .scr[data-k="receipt"] .rnote{margin:12px 16px 0!important;text-align:right!important;color:#757575!important}
+.proto:not(#v2) .scr[data-k="receipt"] .rcpa{margin:20px 16px 0!important}
+
+/* home charger card (persona "רק עמדה בבית"): the same arrow as the car card, on the title line, on the 16 line */
+.proto:not(#v2) .cc.v5.hcc{position:relative!important}
+.proto:not(#v2) .cc.v5.hcc .ccnm::after,.proto:not(#v2) .cc.v5.hcc .ccnm::before{display:none!important}
+.proto:not(#v2) .cc.v5.hcc::after{content:"";position:absolute;left:16px;top:var(--hcc-arrow-top,16px);width:28px;height:28px;border-radius:50%;background:#E5F6F8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14.5 6.5 9 12l5.5 5.5' fill='none' stroke='%23368E8D' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;z-index:2}
+/* this card's content line is its 20 padding; title centre is 30 -> arrow top 16 */
+.proto:not(#v2) .cc.v5.hcc::after{left:20px;top:16px}
+
+/* ================= 18. AI assistant + AI chat in the V3 language =================
+   header = the same turquoise band as every inner page (white wordmark, 36 glass button on the 16 gutter);
+   everything below sits on the 16 gutter: greeting, 2x2 suggestion cards, DS answer card, composer */
+.proto:not(#v2) .cxm .cx-hd{background:var(--band)!important;border-radius:0 0 24px 24px!important;padding:50px 16px 20px!important;height:auto!important;min-height:0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:20!important}
+.proto:not(#v2) .cxm .cx-hd .cx-tt{display:flex!important;align-items:center!important;gap:6px!important;margin:0!important;position:static!important;transform:none!important}
+.proto:not(#v2) .cxm .cx-hd .cx-logo{height:20px!important;filter:brightness(0) invert(1)!important}
+.proto:not(#v2) .cxm .cx-hd .cx-tt b{color:#fff!important;font-size:16px!important;line-height:20px!important}
+.proto:not(#v2) .cxm .cx-hd .cx-nw{width:36px!important;height:36px!important;border-radius:50%!important;background:rgba(255,255,255,.16)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)!important;color:#fff!important;display:grid!important;place-items:center!important;position:static!important}
+.proto:not(#v2) .cxm .cx-hd .cx-nw svg{width:18px!important;height:18px!important;color:#fff!important}
+.proto:not(#v2) .cxm .sb{color:#fff!important}
+.proto:not(#v2) .cxm .sb .bt{border-color:#fff!important}
+.proto:not(#v2) .screen.cxm,.proto:not(#v2) .cxm .content{background:#F5F8F9!important}
+.proto:not(#v2) .cxm .content{padding-top:122px!important}
+
+/* assistant home: greeting on the gutter, start-aligned, orb beside it */
+.proto:not(#v2) .cx-hi{display:grid!important;grid-template-columns:44px minmax(0,1fr)!important;grid-template-areas:"orb t" "orb p"!important;column-gap:12px!important;row-gap:4px!important;align-items:start!important;justify-items:start!important;text-align:right!important;padding:8px 16px 0!important;margin:0!important;min-height:0!important;height:auto!important}
+.proto:not(#v2) .cx-hi .cx-orb{grid-area:orb;width:44px!important;height:44px!important;margin:0!important}
+.proto:not(#v2) .cx-hi h3{grid-area:t;margin:0!important;font-size:22px!important;line-height:28px!important;text-align:right!important}
+.proto:not(#v2) .cx-hi p{grid-area:p;margin:0!important;font-size:14px!important;line-height:20px!important;color:#757575!important;text-align:right!important;max-width:none!important}
+.proto:not(#v2) .cxe .content{display:block!important}
+/* suggestions: 2 x 2 DS cards on the gutter, right above the composer */
+.proto:not(#v2) .cx-sgs{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;padding:0 16px!important;margin:0 0 12px!important;overflow:visible!important}
+.proto:not(#v2) .cx-sg{display:grid!important;gap:2px!important;width:auto!important;min-width:0!important;padding:12px!important;border-radius:16px!important;background:#fff!important;box-shadow:0 1px 2px rgba(38,38,38,.04),0 6px 20px -6px rgba(38,38,38,.10)!important;border:0!important;text-align:right!important}
+.proto:not(#v2) .cx-sg b{font-size:13px!important;line-height:18px!important;font-weight:700!important;color:#262626!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.proto:not(#v2) .cx-sg small{font-size:11px!important;line-height:14px!important;color:#757575!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+/* composer: white field on the gutter, + in light turquoise, mic in primary */
+.proto:not(#v2) .cx-in{background:#fff!important;border-radius:26px!important;box-shadow:0 1px 2px rgba(38,38,38,.04),0 8px 24px -8px rgba(38,38,38,.18)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.proto:not(#v2) .cx-in .pl{background:#E5F6F8!important;color:#368E8D!important;border-radius:50%!important;display:grid!important;place-items:center!important;order:0!important}
+.proto:not(#v2) .cx-in .pl svg{width:20px!important;height:20px!important;color:#368E8D!important;stroke:#368E8D!important}
+.proto:not(#v2) .cx-in .cx-tx{font-size:14px!important;padding:0 4px!important}
+
+/* chat: thread on the gutter, the user's photo message as a DS bubble, the answer as a DS card */
+.proto:not(#v2) .cx-thread{padding:8px 16px 16px!important;row-gap:12px!important}
+.proto:not(#v2) .cx-me{border-radius:16px 16px 16px 4px!important;padding:6px!important;box-shadow:0 1px 2px rgba(38,38,38,.04),0 6px 20px -6px rgba(38,38,38,.14)!important}
+.proto:not(#v2) .cx-me span{font-size:13px!important;padding:6px 6px 2px!important}
+.proto:not(#v2) .cx-card{border-radius:16px!important;padding:16px!important;background:#fff!important;box-shadow:0 1px 2px rgba(38,38,38,.04),0 6px 20px -6px rgba(38,38,38,.10)!important;display:grid!important;row-gap:12px!important}
+.proto:not(#v2) .cx-card > *{margin:0!important}
+.proto:not(#v2) .cx-ch .cx-wi{width:36px!important;height:36px!important;border-radius:8px!important;display:grid!important;place-items:center!important}
+.proto:not(#v2) .cx-ch b{font-size:15px!important;line-height:20px!important}
+.proto:not(#v2) .cx-ch small{font-size:11px!important;line-height:14px!important}
+.proto:not(#v2) .cx-sev{display:flex!important;align-items:center!important;gap:8px!important;font-size:12px!important;line-height:16px!important}
+.proto:not(#v2) .cx-vis{border-radius:8px!important;padding:12px!important;column-gap:12px!important;align-items:center!important}
+.proto:not(#v2) .cx-vis p{font-size:13px!important;line-height:18px!important;margin:0!important}
+.proto:not(#v2) .cx-acts{gap:8px!important}
+.proto:not(#v2) .cx-acts .pri small{font-weight:400!important;opacity:.8}
+.proto:not(#v2) .cx-fu{display:flex!important;gap:8px!important;padding:0!important;margin:12px 0 0!important}
+.proto:not(#v2) .cx-fu span{flex:none!important;height:32px!important;display:inline-flex!important;align-items:center!important;padding:0 12px!important;border-radius:16px!important;background:#fff!important;border:1px solid #D8D8D8!important;box-shadow:none!important;font-size:12px!important;font-weight:700!important;color:#262626!important;white-space:nowrap!important}
+/* attach sheet: DS sheet on the screen edge */
+.proto:not(#v2) .cx-sh{left:0!important;right:0!important;border-radius:24px 24px 0 0!important;padding:8px 16px 24px!important;background:#fff!important}
+.proto:not(#v2) .cx-att{gap:8px!important}
+.proto:not(#v2) .att{border-radius:16px!important;box-shadow:0 1px 2px rgba(38,38,38,.04),0 6px 20px -6px rgba(38,38,38,.10)!important;font-size:12px!important}
+.proto:not(#v2) .act{border-radius:8px!important;min-height:48px!important;font-size:14px!important}
+/* assistant home: greeting sits right under the band, not floating in the middle */
+.proto:not(#v2) .content.cxe{display:block!important;align-content:start!important}
+.proto:not(#v2) .content.cxe .cx-hi{padding-top:12px!important}
+.proto:not(#v2) .cx-acth{margin:16px 0 8px!important;padding:0!important;font-size:12px!important}
+
+/* ================= 19. round 02.12 ================= */
+/* --- הבית שלי: the status is a fixed row under the photo, never on top of it, same size whatever the text --- */
+.proto:not(#v2) .garage2{display:flex!important;flex-direction:column!important;overflow:hidden!important;padding:0!important}
+.proto:not(#v2) .garage2 > img{display:block!important;margin:0 auto!important}
+.proto:not(#v2) .garage2 .tag{position:static!important;inset:auto!important;transform:none!important;order:2;display:block!important;width:auto!important;height:56px!important;box-sizing:border-box!important;margin:0!important;padding:10px 40px 10px 16px!important;border-radius:0!important;border-top:1px solid #ECECEC!important;background:#fff!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;font-size:14px!important;line-height:20px!important;font-weight:700!important;color:#262626!important;text-align:right!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;position:relative!important}
+.proto:not(#v2) .garage2 .tag > i{position:absolute!important;right:16px!important;top:17px!important;width:8px!important;height:8px!important;margin:0!important;border-radius:50%!important}
+.proto:not(#v2) .garage2 .tag small{display:block!important;font-size:12px!important;line-height:16px!important;font-weight:400!important;color:#757575!important;margin:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+
+/* --- טוען עכשיו: one card riding onto the band - ring, car line, numbers, note, stop --- */
+.proto:not(#v2) .scr[data-k="session"] .band{padding-bottom:44px!important}
+.proto:not(#v2) .scr[data-k="session"] .ring{position:relative!important;z-index:2!important;margin:-28px 16px 0!important;padding:20px 0 4px!important;width:auto!important;height:auto!important;background:#fff!important;border-radius:16px 16px 0 0!important;display:grid!important;place-items:center!important;box-shadow:none!important}
+.proto:not(#v2) .scr[data-k="session"] .ring svg{width:176px!important;height:176px!important;display:block!important}
+.proto:not(#v2) .scr[data-k="session"] .ring .rin{position:absolute!important;inset:20px 0 4px!important;display:grid!important;place-content:center!important;justify-items:center!important;gap:2px!important}
+.proto:not(#v2) .scr[data-k="session"] .ring .rin b{font-size:36px!important;line-height:40px!important}
+.proto:not(#v2) .scr[data-k="session"] .ring .rin small{font-size:12px!important;color:#757575!important}
+.proto:not(#v2) .scr[data-k="session"] .sesb{margin:0 16px!important;padding:12px 16px 16px!important;background:#fff!important}
+.proto:not(#v2) .scr[data-k="session"] .rcar.sesc{margin:0 16px!important;padding:16px!important;border-radius:0 0 16px 16px!important;border-top:1px solid #ECECEC!important;background:#fff!important;box-shadow:0 10px 20px -12px rgba(38,38,38,.18)!important;display:grid!important;row-gap:14px!important}
+.proto:not(#v2) .scr[data-k="session"] .rcar.sesc > *{margin:0!important}
+.proto:not(#v2) .scr[data-k="session"] .cfl{font-size:12px!important;line-height:16px!important;color:#368E8D!important}
+.proto:not(#v2) .scr[data-k="session"] .cfl > i{margin-top:4px!important;width:8px!important;height:8px!important}
+.proto:not(#v2) .scr[data-k="session"] .stopb{color:#C0392B!important;border-color:#F2C9C1!important}
+
+/* --- receipt note: two lines --- */
+.proto:not(#v2) .scr[data-k="receipt"] .rnote{line-height:18px!important;font-size:12px!important}
+
+/* --- השכרה: where / when rows with an icon and a chevron, they open sheets --- */
+.proto:not(#v2) .rsr .rf[data-s]{display:grid!important;grid-template-columns:36px minmax(0,1fr) 16px!important;align-items:center!important;column-gap:12px!important;min-height:60px!important;padding:10px 0!important;cursor:pointer}
+.proto:not(#v2) .rsr .rf .rf-ic{width:36px;height:36px;padding:9px;box-sizing:border-box;border-radius:8px;background:#E5F6F8;color:#368E8D}
+.proto:not(#v2) .rsr .rf .rf-t{display:grid;gap:2px;min-width:0}
+.proto:not(#v2) .rsr .rf .rf-t small{font-size:12px;line-height:16px;color:#757575}
+.proto:not(#v2) .rsr .rf .rf-t b{font-size:14px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proto:not(#v2) .rsr .rf .rf-ch{width:16px;height:16px;color:#A3A3A3}
+.rs-dim{position:absolute;inset:0;z-index:40;background:rgba(10,20,20,.4);opacity:0;pointer-events:none;transition:opacity .2s}
+.rs-dim.on{opacity:1;pointer-events:auto}
+.rs-sheet{position:absolute;left:0;right:0;bottom:0;z-index:41;background:#fff;border-radius:24px 24px 0 0;padding:8px 16px 28px;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 -12px 32px -12px rgba(0,0,0,.3);max-height:86%;overflow:auto;box-sizing:border-box}
+.rs-sheet.on{transform:none}
+.rs-sheet .grab{display:block;width:36px;height:4px;border-radius:2px;background:#D8D8D8;margin:0 auto 12px}
+.rs-h{display:grid;gap:2px;margin-bottom:12px}
+.rs-h b{font-size:18px;line-height:24px;color:#262626}
+.rs-h small{font-size:12px;line-height:16px;color:#757575}
+.rs-list{display:grid}
+.rs-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 0;border:0;border-top:1px solid #ECECEC;background:none;font:inherit;text-align:right;cursor:pointer;color:#262626}
+.rs-opt:first-child{border-top:0}
+.rs-opt span{display:grid;gap:2px}
+.rs-opt b{font-size:14px;line-height:20px}
+.rs-opt small{font-size:12px;line-height:16px;color:#757575}
+.rs-opt i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px #D8D8D8;flex:none}
+.rs-opt.on i{box-shadow:inset 0 0 0 6px #61D4D2}
+.cal-m{display:flex;align-items:center;justify-content:space-between;height:36px}
+.cal-m b{font-size:15px;line-height:20px;color:#262626}
+.cal-nav{width:32px;height:32px;border:0;border-radius:50%;background:#F5F8F9;color:#262626;display:grid;place-items:center;cursor:pointer;padding:0}
+.cal-nav svg{width:14px;height:14px}
+.cal-w,.cal-g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.cal-w{margin:8px 0 4px}
+.cal-w span{font-size:11px;line-height:16px;color:#757575}
+.cal-g{row-gap:4px}
+.cal-g button,.cal-g .e{height:36px;border:0;background:none;font:600 13px/36px -apple-system,"SF Pro Text",system-ui,sans-serif;color:#262626;padding:0;cursor:pointer}
+.cal-g button.past{color:#C9C9C9;cursor:default}
+.cal-g button.today{box-shadow:inset 0 0 0 1px #61D4D2;border-radius:50%}
+.cal-g button.in{background:#E5F6F8}
+.cal-g button.from,.cal-g button.to{background:#61D4D2;color:#262626;border-radius:50%}
+.cal-g button.edge.from{border-radius:0 50% 50% 0;background:linear-gradient(#61D4D2,#61D4D2)}
+.cal-g button.edge.to{border-radius:50% 0 0 50%}
+.rs-times{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.rs-times label{display:grid;gap:4px}
+.rs-times small{font-size:11px;line-height:14px;color:#757575}
+.rs-time{height:44px;border-radius:8px;border:1px solid #D8D8D8;background:#fff;font:700 14px -apple-system,"SF Pro Text",system-ui,sans-serif;padding:0 12px;color:#262626;direction:ltr;text-align:right}
+.rs-sum{margin:12px 0 0;min-height:16px;font-size:12px;line-height:16px;color:#368E8D;font-weight:700}
+.rs-ok{display:flex;align-items:center;justify-content:center;width:100%;height:44px;margin-top:12px;border:0;border-radius:8px;background:#61D4D2;color:#262626;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.rs-ok:disabled{background:#E5F6F8;color:#A3A3A3;cursor:default}
+
+/* --- טעינה (map): three equal filters that fit on the gutter; filtered pins / rows step aside --- */
+.proto:not(#v2) .mfilt{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important;padding:0 16px!important;left:0!important;right:0!important;overflow:visible!important}
+.proto:not(#v2) .mfilt span{display:flex!important;align-items:center!important;justify-content:center!important;height:36px!important;min-height:36px!important;padding:0 8px!important;border-radius:18px!important;font-size:13px!important;font-weight:700!important;white-space:nowrap!important;background:#fff!important;color:#262626!important;box-shadow:0 1px 2px rgba(38,38,38,.06),0 4px 12px -4px rgba(38,38,38,.18)!important;cursor:pointer}
+.proto:not(#v2) .mfilt span.on{background:#262626!important;color:#fff!important}
+.proto:not(#v2) .msearch:not([style]){left:16px!important;right:16px!important}
+.mpn.fout{opacity:.0;pointer-events:none;transform:scale(.6)!important;transition:opacity .2s,transform .2s}
+.nrw.fout{display:none!important}
+.proto:not(#v2) .scr[data-k="session"] .ring svg{position:static!important;inset:auto!important;margin:0 auto!important}
+.proto:not(#v2) .scr[data-k="session"] .ring{min-height:200px!important}
+.proto:not(#v2) .garage2{height:auto!important;max-height:none!important}
+.proto:not(#v2) .garage2 > img{height:180px!important;width:auto!important;max-width:100%!important;object-fit:contain!important;padding:12px 0 8px!important}
+.proto:not(#v2) .garage2{background:#fff!important}
+.proto:not(#v2) .rsr .rf[data-s="when"] .rf-v{direction:ltr!important;text-align:right!important}
+
+/* ================= 20. map popups: room around the text (Eden 02.12) ================= */
+/* selected pin pill: icon hugs the right (RTL start) at 5, the text gets 16 on the left and 10 from the icon */
+.proto:not(#v2) .mpn.sel{padding:0 5px 0 16px!important;gap:10px!important;height:46px!important;align-items:center!important}
+.proto:not(#v2) .mpn.sel b{font-size:13px!important;line-height:18px!important;white-space:nowrap!important}
+/* station sheet: 20 inside, calm rhythm, price and plugs on clear lines */
+.proto:not(#v2) .msh{padding:10px 20px 28px!important}
+.proto:not(#v2) .msh::before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:#D8D8D8;margin:0 auto 14px}
+.proto:not(#v2) .msh .r{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:16px!important;margin:0!important}
+.proto:not(#v2) .msh .r + .r{margin-top:14px!important;padding-top:14px!important;border-top:1px solid #ECECEC!important;align-items:center!important}
+.proto:not(#v2) .msh h4{margin:0 0 4px!important;font-size:16px!important;line-height:22px!important}
+.proto:not(#v2) .msh .r small{font-size:12px!important;line-height:16px!important;color:#757575!important}
+.proto:not(#v2) .msh .price{font-size:16px!important;line-height:22px!important;font-weight:700!important;white-space:nowrap!important}
+.proto:not(#v2) .msh .price small{font-size:11px!important;margin-inline-start:2px!important}
+.proto:not(#v2) .msh .plugs{display:flex!important;align-items:center!important;gap:4px!important}
+.proto:not(#v2) .msh .plugs b{margin-inline-start:6px!important;font-size:13px!important}
+.proto:not(#v2) .msh .sbtn2{margin-top:18px!important}
+</style><style data-layer="layer-v4.css">/* freesbe · V2 layer (on top of every V3 layer)
+   Home car card, option 3 (Eden: no cropped car, plate under the name, think of another option):
+   XPeng G6 .................................. (›)
+   412-87-603
+            [      the whole car, centred      ]
+   68%  ━━━━━━━━━━━━━━━━━━━━━━━━━━━  310 ק"מ טווח
+   ⌖ בחניה בבית ........................ • מחובר למטען
+   [ action ][ action ][ action ]                                  */
+.proto:not(#v2) .cc.v5:not(.hcc){grid-template-columns:auto minmax(0,1fr) auto 32px!important;
+  grid-template-areas:"name name name chev" "plate plate plate chev" "car car car car" "pct bar range range" "loc loc stat stat" "qa qa qa qa"!important;
+  grid-template-rows:auto auto auto auto auto auto!important;column-gap:10px!important;row-gap:0!important;overflow:hidden!important}
+/* name and plate stacked on the right */
+.proto:not(#v2) .cc.v5:not(.hcc) .v5n{display:contents!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .ccnm{grid-area:name!important;justify-self:start!important;font-size:16px!important;line-height:22px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5n > .ccpl{grid-area:plate!important;justify-self:start!important;margin:2px 0 0!important}
+.proto:not(#v2) .cc.v5:not(.hcc)::after{align-self:center!important}
+/* the whole car, centred, never cropped */
+.proto:not(#v2) .cc.v5:not(.hcc) .v5c{grid-area:car!important;justify-self:center!important;align-self:center!important;width:196px!important;max-width:100%!important;margin:8px 0 0!important;transform:none!important}
+/* battery on one line: % · bar · range */
+.proto:not(#v2) .cc.v5:not(.hcc) .v5p{grid-area:pct!important;justify-self:start!important;align-self:center!important;margin:10px 0 0!important;font-size:22px!important;line-height:24px!important;height:24px!important;top:0!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5bar{grid-area:bar!important;justify-self:stretch!important;align-self:center!important;height:6px!important;margin:10px 0 0!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5r{grid-area:range!important;justify-self:end!important;align-self:center!important;flex-direction:row!important;align-items:baseline!important;gap:4px!important;margin:10px 0 0!important;height:24px!important;line-height:24px!important;font-size:12px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5r b{font-size:14px!important;line-height:24px!important}
+/* place on the right, live status on the left, one row */
+.proto:not(#v2) .cc.v5:not(.hcc) .v5k2{grid-area:loc!important;margin:12px 0 0!important;height:20px!important;min-width:0!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5k2 .v5ku{display:none!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5k2 .v5kt{overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;min-width:0!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .ccs2{grid-area:stat!important;justify-self:end!important;align-self:center!important;margin:12px 0 0!important;height:20px!important;gap:6px!important;white-space:nowrap!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .cqa{grid-area:qa!important;margin:14px 0 0!important}
+/* the arrow sits on the name line, not between name and plate */
+.proto:not(#v2) .cc.v5:not(.hcc){grid-template-areas:"name name name chev" "plate plate plate plate" "car car car car" "pct bar range range" "loc loc stat stat" "qa qa qa qa"!important}
+
+/* ================= V4 · headers: the gradient stays, the bottom edge is a straight line (client: rounded corners looked off) ================= */
+.proto:not(#v2) .band,.proto:not(#v2) .band-tab,.proto:not(#v2) .band-me,.proto:not(#v2) .c4-band,
+.proto:not(#v2) .scr[data-k="receipt"] .rcpt,.proto:not(#v2) .cxm .cx-hd{border-radius:0!important}
+body:not(.proto):not(#v2) .lg-band{border-radius:0!important}
+
+/* ================= V4 · car page (Figma DS "עמוד רכב" + "מפרט טכני") ================= */
+.proto:not(#v2) .c5-band{padding-bottom:52px!important}
+/* gallery: white card riding onto the band, slides snap, dots under it */
+.c5-gal-card{position:relative;z-index:2;margin:-36px 16px 0;padding:12px 0 12px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(38,38,38,.04),0 10px 24px -10px rgba(38,38,38,.22)}
+.proto:not(#v2) .c5-gal{display:flex!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;scrollbar-width:none;gap:0!important;padding:0!important;margin:0!important}
+.c5-gal::-webkit-scrollbar{display:none}
+.proto:not(#v2) .c5-gal > .c5-sl{flex:0 0 100%!important;width:100%!important;margin:0!important;scroll-snap-align:start!important;height:150px;display:grid;place-items:center;position:relative}
+.c5-sl img{display:block;max-width:86%;max-height:120px;object-fit:contain}
+.c5-sl.top img{max-width:none;height:252px;max-height:none;transform:rotate(-90deg)}
+.c5-sl.side img{transform:scaleX(-1)}
+.c5-sl figcaption{position:absolute;top:0;right:12px;font-size:11px;line-height:16px;font-weight:700;color:#368E8D;background:#E5F6F8;border-radius:4px;padding:2px 8px}
+.proto:not(#v2) .c5-gal + .c5-dots{height:6px!important;margin:8px 0 0!important}
+/* colour + trim, then features */
+.c5-meta{display:flex;align-items:center;justify-content:space-between;margin:16px 16px 0;font-size:12px;line-height:16px;color:#757575}
+.c5-col{display:flex;align-items:center;gap:8px;color:#262626;font-weight:700}
+.c5-col i{width:14px;height:14px;border-radius:50%;background:#F4F4F2;box-shadow:inset 0 0 0 1px #C9C9C9}
+.c5-fts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 16px 0}
+.c5-ft{display:grid;justify-items:center;gap:6px;padding:10px 4px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px #ECECEC;font-size:11px;line-height:14px;font-weight:700;color:#262626;text-align:center;white-space:nowrap}
+.c5-ft svg{width:20px;height:20px;color:#368E8D}
+.proto:not(#v2) .c5 .c4-stats{margin-top:12px!important}
+/* spec accordion */
+.c5-spec{margin:0 16px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(38,38,38,.04),0 6px 20px -6px rgba(38,38,38,.10);overflow:hidden}
+.c5-sec + .c5-sec{border-top:1px solid #ECECEC}
+.c5-sec summary{list-style:none;display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 16px;cursor:pointer}
+.c5-sec summary::-webkit-details-marker{display:none}
+.c5-sec summary b{font-size:14px;line-height:20px;color:#262626}
+.c5-sec summary svg{width:16px;height:16px;color:#757575;transition:transform .2s}
+.c5-sec[open] summary svg{transform:rotate(180deg)}
+.c5-sr{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;margin:0 16px;border-top:1px solid #F2F2F2;font-size:13px;line-height:18px}
+.c5-sec[open] .c5-sr:last-child{margin-bottom:8px}
+.c5-sr span{color:#757575}
+.c5-sr b{color:#262626;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c5-desc{margin:0 16px;font-size:14px;line-height:22px;color:#5E5E5E}
+.c5-sl.top img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg)}
+
+/* ================= V4 · licence plate: no yellow, a quiet outlined number (Eden 02.12) ================= */
+.proto:not(#v2) .ccpl,.proto:not(#v2) .cc.v5 .ccpl,.proto:not(#v2) .cc.v5 .v5n > .ccpl,.plate{display:inline-flex!important;align-items:center!important;height:22px!important;padding:0 7px!important;border-radius:4px!important;background:transparent!important;box-shadow:inset 0 0 0 1px #D8D8D8!important;color:#5E5E5E!important;font:600 12px/22px -apple-system,"SF Pro Text",system-ui,sans-serif!important;letter-spacing:.6px!important;font-variant-numeric:tabular-nums!important;overflow:visible!important}
+.proto:not(#v2) .ccpl i,.proto:not(#v2) .cc.v5 .ccpl i{display:none!important}
+.proto:not(#v2) .ccpl span{padding:0!important}
+.band .plate{color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)!important}
+
+/* ================= V4 · car page take 2 ================= */
+.proto:not(#v2) .c6-band{padding-bottom:44px!important}
+.c6-id{padding:8px 16px 0}
+.c6-id h1{margin:0;font-size:22px;line-height:28px;font-weight:700;color:#fff}
+.c6-sub{display:flex;align-items:center;gap:12px;margin-top:8px}
+.c6-live{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:rgba(255,255,255,.85)}
+.c6-live i{width:6px;height:6px;border-radius:50%;background:#5DE3B0}
+/* hero: tyre pressure on the top view */
+.c6-hero{position:relative;z-index:2;margin:-28px 16px 0;padding:16px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(38,38,38,.04),0 10px 24px -10px rgba(38,38,38,.22);cursor:pointer}
+.c6-h{display:flex;align-items:baseline;justify-content:space-between}
+.c6-h b{font-size:16px;line-height:22px;color:#262626}
+.c6-h small{font-size:12px;line-height:16px;color:#757575}
+.c6-car{position:relative;height:196px;margin:12px 0 0}
+.c6-car img{position:absolute;left:50%;top:0;height:196px;width:auto;transform:translateX(-50%)}
+.c6-psi{position:absolute;display:flex;align-items:baseline;gap:2px;height:28px;padding:0 10px;border-radius:14px;background:#F5F8F9;box-shadow:inset 0 0 0 1px #ECECEC;font:700 14px/28px -apple-system,"SF Pro Text",system-ui,sans-serif;color:#262626}
+.c6-psi small{font-size:10px;font-weight:600;color:#757575}
+.c6-psi.warn{background:#FFF6EC;box-shadow:inset 0 0 0 1px #F9C98F;color:#C77A12}
+.c6-psi.warn small{color:#C77A12}
+.c6-psi.fl,.c6-psi.rl{left:0}.c6-psi.fr,.c6-psi.rr{right:0}
+.c6-psi.fl,.c6-psi.fr{top:30px}.c6-psi.rl,.c6-psi.rr{top:138px}
+.c6-front{position:absolute;top:0;right:0;font-size:11px;line-height:14px;color:#A3A3A3}
+.c6-note{display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:center;column-gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid #ECECEC}
+.c6-note > i{width:8px;height:8px;border-radius:50%;background:#F99F3C}
+.c6-note span{display:grid;gap:2px;min-width:0}
+.c6-note b{font-size:14px;line-height:20px;color:#262626}
+.c6-note small{font-size:12px;line-height:16px;color:#757575}
+.c6-link{display:flex!important;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#368E8D;white-space:nowrap}
+.c6 .c6-link .c6-ch{width:14px;height:14px}
+.proto:not(#v2) .c6 .c4-stats{margin-top:12px!important}
+/* list cards: same row pattern as everywhere - 36 icon box, title + sub, value / chevron */
+.c6-list{margin:0 16px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(38,38,38,.04),0 6px 20px -6px rgba(38,38,38,.10);overflow:hidden}
+.c6-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;column-gap:12px;min-height:60px;padding:0 16px;box-sizing:border-box}
+.c6-row + .c6-row{border-top:1px solid #F2F2F2}
+.c6-row[data-go]{cursor:pointer}
+.c6-ri{width:36px;height:36px;border-radius:8px;background:#E5F6F8;color:#368E8D;display:grid;place-items:center}
+.c6-ri svg{width:18px;height:18px}
+.c6-rt{display:grid;gap:2px;min-width:0}
+.c6-rt b{font-size:14px;line-height:20px;color:#262626;font-weight:700}
+.c6-rt small{font-size:12px;line-height:16px;color:#757575;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c6-rv{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;white-space:nowrap}
+.c6-rv b{font-weight:700;color:#262626;font-variant-numeric:tabular-nums}
+.c6-rv b.warn{color:#C77A12}
+.c6-rv em{font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px}
+.c6-rv em.ok{background:#DDFFED;color:#258750}
+.c6-ch{width:16px;height:16px;color:#A3A3A3;flex:none}
+.c6-tag{font-size:10px;line-height:16px;font-weight:700;padding:0 6px;border-radius:4px;background:#E5F6F8;color:#368E8D}
+
+/* ================= V4 · home car card: place and status in the same type (Eden) ================= */
+.proto:not(#v2) .cc.v5 .ccs2,.proto:not(#v2) .cc.v5 .ccs2 .cst,.proto:not(#v2) .cc.v5 .v5k2 .v5kt,.proto:not(#v2) .cc.v5 .v5k2{font-size:12px!important;line-height:16px!important;font-weight:400!important;color:#5E5E5E!important}
+.proto:not(#v2) .cc.v5 .v5k2 .v5kt{text-decoration:none!important;border:0!important}
+
+/* ================= V4 · one type scale everywhere (Eden: same-role text = same size) =================
+   22 page title · 18 card title · 16 card / item name · 14 body & labels · 12 secondary · 11 captions */
+.proto:not(#v2) .pfh b,.proto:not(#v2) .pf b:first-child{font-size:18px!important}
+.proto:not(#v2) .pfr b,.proto:not(#v2) .svcb .svct b{font-size:14px!important;line-height:20px!important}
+.proto:not(#v2) .pfr small,.proto:not(#v2) .pfh small,.proto:not(#v2) .ebt + small,.proto:not(#v2) .erow small,.proto:not(#v2) .docw small,.proto:not(#v2) .addrow small,.proto:not(#v2) .cx-acts .pri small{font-size:12px!important;line-height:16px!important}
+.proto:not(#v2) .pfe{font-size:12px!important}
+.proto:not(#v2) .chip b,.proto:not(#v2) .chip{font-size:14px!important}
+.proto:not(#v2) .ccnm,.proto:not(#v2) .addrow b,.proto:not(#v2) .ccadd b,.proto:not(#v2) .mlist .mrow .rtx b,.proto:not(#v2) .cx-ch b{font-size:16px!important;line-height:22px!important}
+.proto:not(#v2) .ccpl span,.proto:not(#v2) .ccpl{font-size:12px!important}
+.proto:not(#v2) .v5p sup{font-size:12px!important}
+.proto:not(#v2) .hbt b,.proto:not(#v2) .hsb .s{font-size:14px!important}
+.proto:not(#v2) .edate b,.proto:not(#v2) .erow .ed b{font-size:22px!important;line-height:26px!important}
+.proto:not(#v2) .nextd .k + h4,.proto:not(#v2) .docw b{font-size:18px!important;line-height:24px!important}
+.proto:not(#v2) .nextd p,.proto:not(#v2) .nextd .nx-t{font-size:12px!important}
+.sc-facts b{font-size:14px!important}
+.proto:not(#v2) .msearch,.proto:not(#v2) .mfilt span,.proto:not(#v2) .msh .plugs b{font-size:14px!important}
+.c5-sr{font-size:14px!important;line-height:20px!important;min-height:40px!important}
+.proto:not(#v2) .svc b,.proto:not(#v2) .sg b{font-size:12px!important;line-height:16px!important}
+.proto:not(#v2) .cx-sg b{font-size:14px!important;line-height:20px!important}
+.proto:not(#v2) .cx-sg small{font-size:12px!important;line-height:16px!important}
+.proto:not(#v2) .cx-me span,.proto:not(#v2) .cx-vis p,.proto:not(#v2) .cx-vis b{font-size:14px!important;line-height:20px!important}
+.proto:not(#v2) .cfh small,.proto:not(#v2) .ccadd small,.proto:not(#v2) .hst em,.proto:not(#v2) .hat small,.proto:not(#v2) .prb{font-size:12px!important;line-height:16px!important}
+.proto:not(#v2) .eqr span{font-size:14px!important;line-height:20px!important}
+.proto:not(#v2) .edt b{font-size:22px!important;line-height:26px!important}
+.proto:not(#v2) .hat b{font-size:14px!important;line-height:20px!important}
+.proto:not(#v2) .band-me + .msearch{font-size:14px!important}
+.proto:not(#v2) .cx-sg b{white-space:normal!important}
+.proto:not(#v2) .cgb,.proto:not(#v2) .cgt small,.proto:not(#v2) .cgn,.proto:not(#v2) .st3 small,.proto:not(#v2) .lnk span{font-size:12px!important;line-height:16px!important}
+.proto:not(#v2) .cgx{font-size:14px!important}
+.proto:not(#v2) .st3 i{font-size:12px!important}
+
+/* ================= V4 · plate beside the name (Eden) ================= */
+.c6-t{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.c6-id .c6-live{margin-top:8px}
+/* home card: name and plate on one line, the arrow stays on that line */
+.proto:not(#v2) .cc.v5:not(.hcc){grid-template-areas:"name name name chev" "car car car car" "pct bar range range" "loc loc stat stat" "qa qa qa qa"!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5n{display:flex!important;grid-area:name!important;align-items:center!important;gap:10px!important;min-width:0!important;justify-self:start!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5n > .ccpl{grid-area:auto!important;margin:0!important;flex:none!important}
+
+/* ================= V4 · ניהול הרכב: one featured card + three tiles ================= */
+.c6-ins{display:grid;grid-template-columns:52px minmax(0,1fr) 16px;align-items:center;column-gap:12px;margin:0 16px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#E5F6F8 0%,#FFFFFF 70%);box-shadow:inset 0 0 0 1px #CDEEEF,0 6px 20px -8px rgba(38,38,38,.12);cursor:pointer}
+.c6-ins img{width:52px;height:52px;object-fit:contain}
+.c6-ins-t{display:grid;gap:2px;min-width:0;justify-items:start}
+.c6-ins-t .c6-tag{margin-bottom:2px}
+.c6-ins-t b{font-size:16px;line-height:22px;color:#262626}
+.c6-ins-t small{font-size:12px;line-height:16px;color:#5E5E5E}
+.c6-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 16px 0}
+.c6-tile{display:grid;justify-items:start;gap:2px;padding:12px 10px 12px 12px;min-width:0;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(38,38,38,.04),0 6px 20px -6px rgba(38,38,38,.10);cursor:pointer}
+.c6-tile img{width:36px;height:36px;object-fit:contain;margin-bottom:6px}
+.c6-tile b{font-size:14px;line-height:20px;color:#262626}
+.c6-tile small{display:flex;align-items:center;gap:4px;font-size:12px;line-height:16px;color:#757575;white-space:nowrap;max-width:100%;letter-spacing:-.1px}
+.c6-tile small i{width:6px;height:6px;border-radius:50%;background:#14AF5B;flex:none}
+.c6-tile small.warn i{background:#F99F3C}
+.proto:not(#v2) .c6 .c4-help{margin-top:12px!important}
+
+/* ================= V4 · plate back under the name (Eden 02.12, final) ================= */
+.proto:not(#v2) .cc.v5:not(.hcc){grid-template-areas:"name name name chev" "plate plate plate plate" "car car car car" "pct bar range range" "loc loc stat stat" "qa qa qa qa"!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5n{display:contents!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5n > .ccpl{grid-area:plate!important;justify-self:start!important;margin:4px 0 0!important}
+.c6-id{display:grid;justify-items:start}
+.c6-id .plate{margin-top:6px}
+.c6-id .c6-live{margin-top:10px}
+
+/* ================= V4 · one background on every page: the home screen's soft gradient (Eden) ================= */
+:root{--page-bg:radial-gradient(130% 50% at 50% -4%,rgba(97,212,210,.22),rgba(97,212,210,0) 62%),radial-gradient(55% 22% at 12% 46%,rgba(97,212,210,.16),rgba(0,0,0,0) 72%),radial-gradient(45% 20% at 92% 58%,rgba(255,228,0,.12),rgba(0,0,0,0) 72%),radial-gradient(60% 24% at 30% 92%,rgba(127,232,229,.14),rgba(0,0,0,0) 72%),#F5F8F9}
+.proto:not(#v2) .scr:not([data-k="scan"]):not([data-k="map"]) .screen,
+.proto:not(#v2) .scr:not([data-k="scan"]):not([data-k="map"]) .screen:has(.band),
+.proto:not(#v2) .scr[data-k="receipt"] .screen,.proto:not(#v2) .screen.cxm{background:var(--page-bg)!important}
+.proto:not(#v2) .scr:not([data-k="scan"]):not([data-k="map"]) .content,
+.proto:not(#v2) .screen:has(.band) .content,.proto:not(#v2) .cxm .content,.proto:not(#v2) .scr[data-k="receipt"] .content{background:transparent!important}
+/* home card: plate tight under the name (Eden) - name line 20, plate right under it */
+.proto:not(#v2) .cc.v5:not(.hcc) .ccnm{line-height:20px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5n > .ccpl{margin:0!important;height:20px!important;line-height:20px!important}
+/* the arrow made the name row 28 high - let it span name + plate and sit centred on the name line */
+.proto:not(#v2) .cc.v5:not(.hcc){grid-template-areas:"name name name chev" "plate plate plate chev" "car car car car" "pct bar range range" "loc loc stat stat" "qa qa qa qa"!important}
+.proto:not(#v2) .ccs .cc.v5:not(.hcc)::after{align-self:start!important;margin-top:-4px!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .ccnm{align-self:start!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5n > .ccpl{margin-top:4px!important;align-self:start!important}
+.proto:not(#v2) .cc.v5:not(.hcc) .v5n > .ccpl{margin-top:0!important}
+/* login + code step: the same soft page gradient as every other page */
+body:not(.proto):not(#v2) .screen,body:not(.proto):not(#v2) .screen:has(.lg){background:var(--page-bg)!important}
+
+/* ================= car page: sections are blocks (V3 can rearrange them with a long press) ================= */
+.c7-blk{margin-top:20px}
+.c7-blk > .c4-h:first-child{padding-top:0!important}
+.proto:not(#v2) .c7-blk > .c6-hero,.proto:not(#v2) .c7-blk > .c4-stats,.proto:not(#v2) .c7-blk > .c4-help{margin-top:0!important}
+/* the first block rides up onto the band when it is a card (not a titled section) */
+.c7-blk:first-child{margin-top:-28px;position:relative;z-index:2}
+.c7-blk:first-child:has(> .c4-h:first-child){margin-top:20px}
+.c7-blk + .c7-blk:has(> .c4-stats){margin-top:12px}
+</style><style data-layer="layer-reorder.css">/* V2 + V3 · long-press rearrange on the car page */
+.c7-hint{position:relative;z-index:3;display:flex;align-items:center;gap:8px;margin:-22px 16px 0;padding:10px 12px;border-radius:12px;background:#fff;color:#368E8D;font-size:12px;line-height:16px;font-weight:500;box-shadow:0 6px 18px -10px rgba(38,38,38,.3)}
+.c7-hint + .c7-wrap > .c7-blk:first-child{margin-top:12px!important}
+.c7-hint svg{width:18px;height:18px;flex:none}
+.c7-hint .c7-h2{display:none}
+.c7-edit .c7-hint .c7-h1{display:none}
+.c7-edit .c7-hint .c7-h2{display:inline}
+.c7-wrap{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.c7-done{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:60;height:32px;padding:0 18px;border:0;border-radius:16px;background:#262626;color:#fff;font-family:inherit;font-weight:700;font-size:13px;box-shadow:0 8px 20px -8px rgba(0,0,0,.45);display:none;cursor:pointer}
+.c7-edit .c7-done{display:block}
+.c7-edit .c7-blk{position:relative;border-radius:18px;outline:1.5px dashed rgba(54,142,141,.45);outline-offset:4px;cursor:grab;touch-action:none;animation:c7wig .9s ease-in-out infinite}
+.c7-edit .c7-blk:nth-child(2n){animation-delay:-.45s}
+.c7-edit .c7-blk::after{content:"";position:absolute;top:-10px;left:50%;width:28px;height:4px;margin-left:-14px;border-radius:2px;background:#368E8D;opacity:.7;z-index:5}
+.c7-edit .c7-blk.c7-drag{animation:none;z-index:30;cursor:grabbing;outline-color:#368E8D;box-shadow:0 18px 40px -14px rgba(38,38,38,.35);transition:none}
+.c7-edit .c7-blk:not(.c7-drag){transition:transform .2s}
+@keyframes c7wig{0%,100%{transform:rotate(-.25deg)}50%{transform:rotate(.25deg)}}
+</style><style data-layer="layer-map.css">/* V2 + V3 · charging map, cleaner and closer to a real phone map (Eden 03.12, after V5).
+   Full-bleed map you can drag, small price pills instead of big 3D pins, compact filter chips,
+   the "near you" list and the station card float as one card above the tab bar, a locate button. */
+.proto:not(#v2) .rmap{touch-action:none;cursor:grab}
+.proto:not(#v2) .rmap.drag{cursor:grabbing}
+.proto:not(#v2) .rmap.drag .mly{transition:none!important}
+.proto:not(#v2) .mattr{left:auto!important;right:6px!important;bottom:calc(var(--bar-h) + 4px)!important;font-size:8px!important;color:rgba(38,38,38,.45)!important}
+/* search + chips */
+.proto:not(#v2) .msearch:not([style]){height:44px!important;border-radius:22px!important;background:#fff!important;box-shadow:0 4px 14px -6px rgba(38,38,38,.25)!important;font-size:14px!important;color:#757575!important;border:0!important}
+.proto:not(#v2) .msearch:not([style]) svg{color:#368E8D!important}
+.proto:not(#v2) .mfilt{display:flex!important;justify-content:flex-start!important;gap:8px!important;padding:0 16px!important}
+.proto:not(#v2) .mfilt span{flex:none!important;height:32px!important;min-height:32px!important;padding:0 14px!important;border-radius:16px!important;font-size:13px!important;font-weight:500!important;background:#fff!important;color:#262626!important;box-shadow:0 3px 10px -5px rgba(38,38,38,.3)!important;border:0!important}
+.proto:not(#v2) .mfilt span.on{background:#262626!important;color:#fff!important;font-weight:700!important}
+/* pins: a white pill = free count + power · price */
+.proto:not(#v2) .mpn{width:auto!important;height:30px!important;padding:0 10px 0 4px!important;gap:6px!important;border-radius:15px!important;background:#fff!important;color:#262626!important;box-shadow:0 4px 12px -4px rgba(38,38,38,.35)!important;transform:translate(-50%,calc(-100% - 6px))!important;transition:transform .2s,background .2s,opacity .2s!important;direction:ltr!important}
+.proto:not(#v2) .mpn::before,.proto:not(#v2) .mpn::after{display:none!important}
+.proto:not(#v2) .mpn .pi3{display:none!important}
+.proto:not(#v2) .mpn .bdg{position:static!important;display:flex!important;align-items:center;justify-content:center;min-width:22px!important;width:22px!important;height:22px!important;padding:0!important;border-radius:11px!important;background:#61D4D2!important;color:#fff!important;font:700 12px/1 -apple-system,system-ui,sans-serif!important;box-shadow:none!important;border:0!important}
+.proto:not(#v2) .mpn.busy .bdg{background:#F5A524!important}
+.proto:not(#v2) .mpn.off .bdg{background:#BDBDBD!important}
+.proto:not(#v2) .mpn.off{color:#757575!important}
+.proto:not(#v2) .mpn b{display:block!important;font:600 12px/1 -apple-system,system-ui,sans-serif!important;white-space:nowrap!important}
+.proto:not(#v2) .mpn.cl{padding:0!important;width:32px!important;height:32px!important;border-radius:16px!important;background:#368E8D!important;justify-content:center!important}
+.proto:not(#v2) .mpn.cl .bdg{background:transparent!important}
+.proto:not(#v2) .mpn.sel{height:34px!important;padding:0 12px 0 6px!important;background:#368E8D!important;color:#fff!important;z-index:4!important;transform:translate(-50%,calc(-100% - 6px)) scale(1.06)!important}
+.proto:not(#v2) .mpn.sel .bdg{display:flex!important;background:#fff!important;color:#368E8D!important}
+.proto:not(#v2) .mpn.sel b{font-size:12px!important;line-height:1!important}
+.proto:not(#v2) .mpn.fout{opacity:0!important;pointer-events:none!important;transform:translate(-50%,calc(-100% - 6px)) scale(.6)!important}
+/* near list + station card: one floating card above the tab bar */
+.proto:not(#v2) .near,.proto:not(#v2) .msh{left:12px!important;right:12px!important;bottom:calc(var(--bar-h) + 10px)!important;border-radius:20px!important;background:#fff!important;box-shadow:0 10px 30px -12px rgba(38,38,38,.3)!important;overflow:visible!important}
+.proto:not(#v2) .near{padding:6px 16px 6px!important}
+.proto:not(#v2) .near .grab{display:block;width:32px;height:4px;border-radius:2px;background:#E0E0E0;margin:0 auto 6px!important}
+.proto:not(#v2) .near h5{font-size:14px!important;line-height:20px!important;margin:0 0 2px!important;font-weight:700!important}
+.proto:not(#v2) .nrw{grid-template-columns:32px 1fr auto!important;min-height:52px!important;padding:6px 0!important;border-top:1px solid #F0F0F0!important}
+.proto:not(#v2) .nrw img{width:32px!important;height:32px!important;padding:3px!important;border-radius:8px!important;background:#E5F6F8!important;object-fit:contain!important}
+.proto:not(#v2) .nrw b{font-size:14px!important;line-height:18px!important}
+.proto:not(#v2) .nrw small{font-size:12px!important;line-height:16px!important;color:#757575!important}
+.proto:not(#v2) .nrw em.busy{background:#FFF4E0!important;color:#B26A00!important}
+.proto:not(#v2) .msh{padding:10px 16px 16px!important}
+.proto:not(#v2) .msh::before{margin:0 auto 10px!important;width:32px!important;background:#E0E0E0!important}
+.proto:not(#v2) .msh .sbtn2{margin-top:14px!important}
+/* locate me */
+.mloc{position:absolute;top:-52px;left:0;width:40px;height:40px;border-radius:20px;border:0;background:#fff;color:#368E8D;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px -4px rgba(38,38,38,.35);cursor:pointer;z-index:3}
+.mloc svg{width:20px;height:20px}
+/* round 2 (Eden 03.12): closer to V4's map, V2 language (solid white, no glass) */
+.proto:not(#v2) .near.lgl,.proto:not(#v2) .msh.lgl,.proto:not(#v2) .msearch.lgl{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#fff!important}
+.proto:not(#v2) .nrw .nic{width:36px;height:36px;border-radius:10px;background:#E5F6F8;color:#368E8D;display:grid;place-items:center}
+.proto:not(#v2) .nrw .nic svg{width:18px;height:18px}
+.proto:not(#v2) .nrw{grid-template-columns:36px 1fr auto!important}
+/* station card: name + distance | price, one status line, two buttons */
+.proto:not(#v2) .msh{padding:10px 16px 16px!important;touch-action:none}
+.proto:not(#v2) .msh h4{font-size:16px!important;line-height:22px!important;margin:0 0 2px!important;padding-left:40px}
+.proto:not(#v2) .msh .price{font:600 16px/1 -apple-system,system-ui,sans-serif!important;white-space:nowrap!important;margin-inline-start:auto!important;color:#262626!important}
+.proto:not(#v2) .msh .price small{font-size:11px!important;color:#757575!important}
+.proto:not(#v2) .msh .r + .r{margin-top:12px!important;padding-top:0!important;border-top:0!important;justify-content:flex-start!important;align-items:center!important;gap:8px!important}
+.proto:not(#v2) .msh .plugs svg{display:none!important}
+.proto:not(#v2) .msh .plugs b{margin:0!important;padding:3px 8px;border-radius:6px;background:#E6F6EC;color:#1E7A46;font-size:12px!important;font-weight:700}
+.proto:not(#v2) .msh .plugs b.none{background:#F0F0F0;color:#757575}
+.proto:not(#v2) .msh .sbtn2{margin-top:14px!important;grid-template-columns:1fr 1.4fr!important}
+.proto:not(#v2) .msh .sbtn2 .navb,.proto:not(#v2) .msh .sbtn2 .scan{height:44px!important;border-radius:12px!important;justify-content:center!important;font-size:14px!important;padding:0 12px!important}
+.proto:not(#v2) .msh .sbtn2 .navb svg{width:16px!important;height:16px!important;transform:none!important;color:#262626!important}
+.proto:not(#v2) .msh .sbtn2 .scan svg{width:16px!important;height:16px!important}
+.proto:not(#v2) .msh.mdrag{transition:none!important}
+.mx-close{position:absolute;top:10px;left:10px;width:32px;height:32px;border-radius:16px;border:0;background:#F2F4F5;color:#262626;display:grid;place-items:center;cursor:pointer;z-index:2}
+.mx-close svg{width:14px;height:14px}
+</style><style data-layer="layer-icons.css">/* V2 (Eden 03.12): icons were too big in places - one size scale for 3D icons and product shots.
+   list/tile icon 32-36, card icon 40, promo icon 44, product shot max 120 tall */
+.proto:not(#v2) .pr img{width:60px!important;height:60px!important;object-fit:contain!important}
+.proto:not(#v2) .svc img{width:40px!important;height:40px!important;object-fit:contain!important}
+.proto:not(#v2) .docw img,.proto:not(#v2) .c6-ins > img{width:40px!important;height:40px!important;object-fit:contain!important}
+.proto:not(#v2) .garage2.prod img{height:120px!important;width:auto!important;max-width:160px!important;object-fit:contain!important;margin:8px auto 0!important;display:block!important}
+/* cars list: photos sit inside a soft tile with room around them; the charger gets the same tile, smaller */
+.proto:not(#v2) .mrow > img{width:88px!important;height:56px!important;object-fit:contain!important;padding:6px!important;border-radius:12px!important;background:#F2F6F7!important;flex:none!important;box-sizing:border-box!important}
+.proto:not(#v2) .mrow.hc > img{padding:10px 26px!important}
+.proto:not(#v2) img.hcimg{height:120px!important;width:auto!important;max-width:170px!important;object-fit:contain!important}
+</style><style data-layer="layer-rhythm.css">/* One vertical rhythm on every page (Eden 03.12: "all spacing between boxes and texts equal")
+   - card to card: 12 (stacked and in grids, both directions)
+   - section title: 20 above it, 10 under it (same on every page)
+   - pairs of buttons keep 8 between them; swipe rows keep 16 so the next card peeks */
+.proto:not(#v2){--gap:12px}
+/* grids of cards */
+.proto:not(#v2) .fgrid,.proto:not(#v2) .svg3,.proto:not(#v2) .tiles2,.proto:not(#v2) .c6-tiles{gap:var(--gap)!important}
+.proto:not(#v2) .mlist,.proto:not(#v2) .mlist:has(.mrow){gap:var(--gap)!important}
+/* car page: blocks without a title sit one card-gap below the previous card */
+.proto:not(#v2) .c7-blk:not(:has(> .c4-h)){margin-top:var(--gap)!important}
+.proto:not(#v2) .c7-blk:first-child{margin-top:-28px!important}
+.proto:not(#v2) .c6-tiles{margin-top:var(--gap)!important}
+/* section titles: one size of space everywhere */
+.proto:not(#v2) .fsec,.proto:not(#v2) .fsec.sm2,.proto:not(#v2) .gsec,.proto:not(#v2) .svsec,.proto:not(#v2) .h5{padding-top:20px!important;padding-bottom:10px!important}
+/* cars: "+ add" row */
+.proto:not(#v2) .addrow{margin-top:var(--gap)!important}
+/* home: alert card and car cards one card-gap apart */
+.proto:not(#v2) .svcb{margin-top:8px!important}
+.proto:not(#v2) .ccs.mx{padding-top:var(--gap)!important}
+/* station: buttons under the charger photo */
+.proto:not(#v2) .hsb{margin-top:var(--gap)!important}
+/* events: the ticket card has no extra space under it */
+.proto:not(#v2) .rcar.ek{margin-bottom:0!important}
+/* rental: search card right under its title */
+.proto:not(#v2) .rsr{margin-top:0!important}
+/* user pages (only a home charger / nothing yet): same gutter (16) and the same gaps */
+.proto:not(#v2) .chips.top + .ccs{padding-top:8px!important}
+.proto:not(#v2) .ccs.one + .fsec{padding-top:8px!important}
+.proto:not(#v2) .cgc{margin-left:16px!important;margin-right:16px!important}
+.proto:not(#v2) .chips.top + .cgc{margin-top:8px!important}
+.proto:not(#v2) .cgo{margin:var(--gap) 16px 0!important}
+.proto:not(#v2) .cgn{margin-left:16px!important;margin-right:16px!important}
+.proto:not(#v2) .st3{margin:var(--gap) 16px 0!important;gap:var(--gap)!important}
+.proto:not(#v2) .cgc + .prw,.proto:not(#v2) .st3 + .prw{margin-top:var(--gap)!important}
+/* V5 charging tab: its section title gets the same space as every other title */
+.proto:not(#v2) .cg .cg-h{margin-top:20px!important}
+</style><style data-layer="layer-type.css">/* Type hierarchy (Eden 03.12, client: "too much cognitive load, fix weights and hierarchy").
+   Only 3 weights exist (Erica Sans FOT Light 300 / Regular 400 / Bold 700), so hierarchy comes from size + weight + colour:
+     T1 screen title ........ 22/28 Bold, ink
+     T2 section title ....... 16/22 Bold, ink
+     T3 card title .......... 16/22 Bold, ink   (featured card headline 18/24 Bold)
+     T4 tile title .......... 14/20 Bold, ink   (one bold line per tile)
+     row / body ............. 14/20 Regular, ink (list rows are NOT bold any more)
+     secondary .............. 12/16 Regular, #757575 (one grey everywhere)
+     caption / units ........ 11/14 Regular, #757575
+     numbers ................ system font: key figures 18 Medium, hero figures Light
+     buttons 14 Bold, status tags 12 Bold in their colour. No 500/600/800 in Erica (they only fell back anyway). */
+.proto:not(#v2){--ink:#262626;--mut:#757575;--numf:-apple-system,"SF Pro Display","SF Pro Text",system-ui,sans-serif}
+
+/* T1 screen titles: one size */
+.proto:not(#v2) .band .lt2,.proto:not(#v2) .band .lt2.tabt,.proto:not(#v2) .c6-id h1,.proto:not(#v2) .me-row>span>b{font-size:22px!important;line-height:28px!important;font-weight:700!important}
+.proto:not(#v2) .fhh .hello{font-size:24px!important;line-height:30px!important;font-weight:700!important}
+.proto:not(#v2) .band .sub2,.proto:not(#v2) .band .sub3{font-size:12px!important;line-height:16px!important;font-weight:400!important}
+
+/* T2 section titles */
+.proto:not(#v2) .fsec>b,.proto:not(#v2) .gsec,.proto:not(#v2) .svsec,.proto:not(#v2) .h5,.proto:not(#v2) .c4-h{font-size:16px!important;line-height:22px!important;font-weight:700!important;color:var(--ink)!important}
+
+/* T3 card titles (16) and featured headlines (18) */
+.proto:not(#v2) .c6-h>b,.proto:not(#v2) .c6-ins-t>b,.proto:not(#v2) .c4-help-t>b,.proto:not(#v2) .mrow .rtx>b,.proto:not(#v2) .cc .ccnm,.proto:not(#v2) .pr>b,.proto:not(#v2) .cc>b{font-size:16px!important;line-height:22px!important;font-weight:700!important}
+.proto:not(#v2) .nextd h4,.proto:not(#v2) .cfh b,.proto:not(#v2) .pfh b,.proto:not(#v2) .rs-h b{font-size:18px!important;line-height:24px!important;font-weight:700!important}
+
+/* T4 tile titles: one bold line per tile, subtitle secondary */
+.proto:not(#v2) .c6-tile>b,.proto:not(#v2) .t .tx>b,.proto:not(#v2) .svc>b,.proto:not(#v2) .hgrp .hat>b,.proto:not(#v2) .hct>b,.proto:not(#v2) .hbt>b{font-size:14px!important;line-height:20px!important;font-weight:700!important;color:var(--ink)}
+.proto:not(#v2) .svc>small{font-size:12px!important;line-height:16px!important}
+
+/* list rows: Regular, not bold (the biggest source of noise) */
+.proto:not(#v2) .c6-row .c6-rt>b,.proto:not(#v2) .c6-row .c6-rv>b,.proto:not(#v2) .c5-sr>b,.proto:not(#v2) .srow .rtx>b,.proto:not(#v2) .rrow .rtx>b,.proto:not(#v2) .erow .etx>b,
+.proto:not(#v2) .rs-opt b,.proto:not(#v2) .pfr>span>b,.proto:not(#v2) .rf-t>b.rf-v,.proto:not(#v2) .cg-near b{font-size:14px!important;line-height:20px!important;font-weight:400!important;color:var(--ink)!important}
+.proto:not(#v2) .c6-row .c6-rv>b.warn{color:#C77A12!important}
+/* spec rows: label grey, value ink, both regular */
+.proto:not(#v2) .c5-sr>span{font-size:14px!important;font-weight:400!important;color:var(--mut)!important}
+.proto:not(#v2) .c5-sec>summary>b{font-size:14px!important;line-height:20px!important;font-weight:700!important}
+
+/* secondary text: one size, one grey */
+.proto:not(#v2) .c6-rt>small,.proto:not(#v2) .rtx>small,.proto:not(#v2) .etx>small,.proto:not(#v2) .rw small,.proto:not(#v2) .rw>span.v,.proto:not(#v2) .c6-tile>small,.proto:not(#v2) .t .tx>small:not(.tdue),
+.proto:not(#v2) .c6-h>small,.proto:not(#v2) .c6-ins-t>small,.proto:not(#v2) .pfr>span>small,.proto:not(#v2) .rf-t>small,.proto:not(#v2) .rpr>small,.proto:not(#v2) .rs-opt small,.proto:not(#v2) .nextd .place,
+.proto:not(#v2) .cst,.proto:not(#v2) .v5kt,.proto:not(#v2) .hst em,.proto:not(#v2) .minis small,.proto:not(#v2) .t2>small,.proto:not(#v2) .cfh small,.proto:not(#v2) .top .meta span{font-size:12px!important;line-height:16px!important;font-weight:400!important;color:var(--mut)!important}
+.proto:not(#v2) .c6-tile>small.warn{color:var(--mut)!important}
+
+/* captions and units */
+.proto:not(#v2) .c4-stats small,.proto:not(#v2) .c4-help-t>small,.proto:not(#v2) .c4-stats em,.proto:not(#v2) .c6-front{font-size:11px!important;line-height:14px!important;font-weight:400!important;color:var(--mut)!important}
+.proto:not(#v2) .c4-help-t>small{font-size:12px!important;line-height:16px!important}
+.proto:not(#v2) .c6-psi small{font-size:11px!important}
+.proto:not(#v2) .c6-tag{font-size:11px!important}
+
+/* quick actions under the car card: small label, regular */
+.proto:not(#v2) .cqa .q>b{font-size:12px!important;line-height:16px!important;font-weight:400!important;color:var(--ink)!important}
+
+/* numbers: system font, one rhythm */
+.proto:not(#v2) .c4-stats div>b,.proto:not(#v2) .t2>b,.proto:not(#v2) .minis b,.proto:not(#v2) .rpr>b,.proto:not(#v2) .edt>b{font-family:var(--numf)!important;font-size:18px!important;line-height:24px!important;font-weight:500!important;color:var(--ink)!important}
+.proto:not(#v2) .edt>b{font-size:20px!important}
+.proto:not(#v2) .edt>small{font-weight:400!important;color:var(--mut)!important}
+.proto:not(#v2) .statc .pct,.proto:not(#v2) .v5p{font-family:var(--numf)!important;font-weight:300!important}
+
+/* buttons and status labels keep bold; tab bar: regular, the current tab bold */
+.proto:not(#v2) .tabcap span{font-weight:400!important}
+.proto:not(#v2) .tabcap span.on{font-weight:700!important}
+.proto:not(#v2) .addrow{font-weight:700!important}
+
+/* ---- pass 2 (Eden 03.12: "percentages not in the right weight", calm + optically centred) ----
+   Numbers: ONE weight. Every figure is system font Semibold 600; its unit (% / ק"מ / kWh / PSI) is Regular, grey, smaller,
+   sitting on the same baseline (no superscript). Sizes: screen hero 34, card hero 26, featured 24, key figure 18, inline 14. */
+.proto:not(#v2) .scr .c4-stats div>b,.proto:not(#v2) .scr .t2>b,.proto:not(#v2) .scr .minis b,.proto:not(#v2) .scr .rpr>b,.proto:not(#v2) .scr .edt>b{font-weight:600!important;letter-spacing:-.01em}
+.proto:not(#v2) .scr .v5p{font:600 26px/30px var(--numf)!important;letter-spacing:-.02em;color:var(--ink)!important}
+.proto:not(#v2) .scr .v5p sup{font:400 14px/1 var(--numf)!important;color:var(--mut)!important;vertical-align:baseline!important;top:0!important;margin-inline-start:1px}
+.proto:not(#v2) .scr .v5r>b{font:600 14px/20px var(--numf)!important;color:var(--ink)!important}
+.proto:not(#v2) .scr .cg-nums b{font:600 34px/1 var(--numf)!important;letter-spacing:-.02em}
+.proto:not(#v2) .scr .cg-nums b em,.proto:not(#v2) .scr .c4-stats em{font:400 14px/1 var(--numf)!important;color:var(--mut)!important;font-style:normal!important;margin-inline-start:2px}
+.proto:not(#v2) .scr .cg-nums small{font-size:12px!important;font-weight:400!important;color:var(--mut)!important}
+.proto:not(#v2) .scr .cg-left b,.proto:not(#v2) .scr .kwh{font-family:var(--numf)!important;font-size:34px!important;font-weight:600!important;letter-spacing:-.02em}
+.proto:not(#v2) .scr .cg-big{font:600 24px/1.2 var(--numf)!important}
+.proto:not(#v2) .scr .statc .pct{font-family:var(--numf)!important;font-weight:600!important}
+.proto:not(#v2) .scr .c6-psi{font-family:var(--numf)!important;font-weight:600!important}
+.proto:not(#v2) .scr .c6-psi small{font-weight:400!important;color:var(--mut)!important}
+.proto:not(#v2) .scr .edt>b{font-size:20px!important}
+
+/* Erica has no 500/600/800: say what is really drawn. Labels/chips Regular, names Bold */
+.proto:not(#v2) .scr .tdue,.proto:not(#v2) .scr .tdue bdi{font-weight:400!important;color:#368E8D!important}
+.proto:not(#v2) .scr .cfl>span,.proto:not(#v2) .scr .att,.proto:not(#v2) .scr .cx-acth,.proto:not(#v2) .scr .c7-h1,.proto:not(#v2) .scr .act{font-weight:400!important}
+.proto:not(#v2) .scr .band .gh>b{font-weight:700!important}
+.proto:not(#v2) .scr .statc .meta>b{font-weight:400!important;color:var(--ink)!important}
+.proto:not(#v2) .scr .docw>span>b{font-weight:700!important}
+.proto:not(#v2) .scr .v5l,.proto:not(#v2) .scr .v5l em{font-size:12px!important;font-weight:400!important}
+.proto:not(#v2) .scr .v5ku{font-size:11px!important;font-weight:400!important}
+.proto:not(#v2) .scr .cg-nums b em,.proto:not(#v2) .scr .c4-stats em{margin:0 1px!important}
+/* charging session: figures follow the number rule, sub-line regular */
+.proto:not(#v2) .scr .cfs>div>b{font:600 18px/24px var(--numf)!important;color:var(--ink)!important}
+.proto:not(#v2) .scr .sesb>b{font:600 14px/20px var(--numf)!important;color:var(--ink)!important}
+.proto:not(#v2) .scr .sesb>small{font-weight:400!important;color:var(--mut)!important}
+.proto:not(#v2) .scr .ring .kwh{font-size:34px!important}
+.proto:not(#v2) .scr .cx-sg{padding:12px 10px!important}
+.proto:not(#v2) .scr .cfs>div>small,.proto:not(#v2) .scr .c4-stats small,.proto:not(#v2) .scr .minis small{font-size:12px!important;line-height:16px!important;font-weight:400!important;color:var(--mut)!important}
+/* number + unit on one baseline: % hugs the number, a word unit (ק"מ) gets a small space */
+.proto:not(#v2) .scr .c4-stats div>b{align-items:baseline!important;gap:3px!important}
+.proto:not(#v2) .scr .c4-stats div>b[dir=ltr]{gap:1px!important}
+.proto:not(#v2) .scr .c4-stats em{margin:0!important}
+
+/* ---- pass 3 (Eden 03.12) ---- */
+/* home car card: the bar kept changing length when charging started (the longer status "טוען · מלא ב-12:10" widened
+   the range column). Fixed columns: the bar is the same length in every state. */
+.proto:not(#v2) .scr .cc.v5:not(.hcc){grid-template-columns:auto minmax(0,1fr) 64px 32px!important}
+.proto:not(#v2) .scr .cc.v5:not(.hcc) .ccs2{white-space:nowrap!important;min-width:0!important}
+
+/* home chips (ביטוח / מימון / השכרה...): the 3D icons carry ~3px of transparent edge, so 14px on the icon side looked
+   much wider than the 10px after the word. 10 (icon side) + 12 (text end) reads as an even 12/12. */
+.proto:not(#v2) .scr .chips .chip{padding:0 10px 0 12px!important;gap:6px!important}
+
+/* status tags in a list column ("2 פנויות" / "תפוסה" / "1 פנויות"): one width, text centred */
+.proto:not(#v2) .scr .nrw em,.proto:not(#v2) .scr .cg-tag,.proto:not(#v2) .scr .c6-tag{min-width:72px!important;box-sizing:border-box!important;text-align:center!important;justify-content:center!important;display:inline-flex!important;align-items:center!important}
+.proto:not(#v2) .scr .c6-tag{min-width:48px!important}
+
+/* (pin nudge removed 03.12: measured ink, the text body and the pin are centred without it) */
+
+/* bottom nav: same shadow language as the cards, cast upwards */
+.proto:not(#v2) .tabs{box-shadow:0 -1px 2px rgba(38,38,38,.04),0 -10px 24px -10px rgba(38,38,38,.22)!important}
+
+
+/* "מועד אחר" calendar popover (service-cal.js) */
+.proto:not(#v2) .scr[data-k="service"] .content{position:relative}
+.proto:not(#v2) .svcal{position:absolute;left:16px;right:16px;z-index:15;padding:12px 12px 8px;border-radius:16px;background:#fff;
+  box-shadow:0 1px 2px rgba(38,38,38,.04),0 16px 36px -12px rgba(38,38,38,.32);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top center;pointer-events:none;transition:opacity .18s,transform .18s}
+.proto:not(#v2) .svcal.on{opacity:1;transform:none;pointer-events:auto}
+.proto:not(#v2) .svcal .cal-m b{font-size:14px;line-height:20px;font-weight:700}
+.proto:not(#v2) .svcal .cal-nav.nx svg{transform:scaleX(-1)}
+.proto:not(#v2) .svcal .cal-g{row-gap:2px}
+.proto:not(#v2) .svcal .cal-g button,.proto:not(#v2) .svcal .cal-g .e{height:32px;line-height:32px;font:600 13px/32px var(--numf)}
+.proto:not(#v2) .svcal .cal-g button.from{border-radius:50%;background:#61D4D2}
+.proto:not(#v2) .scr .nextd .cta .s.on{box-shadow:inset 0 0 0 1.5px #61D4D2!important}
+
+/* battery / range / odometer row: one alignment line per column (label and figure share the right edge, like the
+   charge screen), every figure has its unit, units 12 grey. Centred figures with uneven grey units read as crooked. */
+.proto:not(#v2) .scr .c4-stats>div{align-items:flex-start!important;text-align:right!important;padding:0 14px!important;gap:2px!important}
+.proto:not(#v2) .scr .c4-stats div>b{justify-content:flex-start!important;gap:3px!important}
+.proto:not(#v2) .scr .c4-stats div>b[dir=ltr]{direction:ltr;justify-content:flex-end!important;align-self:flex-start!important;gap:1px!important}
+.proto:not(#v2) .scr .c4-stats em{font-size:12px!important}
+.proto:not(#v2) .scr .c4-stats{grid-template-columns:minmax(0,.8fr) minmax(0,.95fr) minmax(0,1.25fr)!important}
+.proto:not(#v2) .scr .c4-stats>div{padding:0 12px!important;min-width:0!important}
+/* give the bar its length back: status runs under bar+range, the location line no longer sizes the first column */
+.proto:not(#v2) .scr .cc.v5:not(.hcc){grid-template-columns:auto minmax(0,1fr) 44px 32px!important;
+  grid-template-areas:"name name name chev" "plate plate plate chev" "car car car car" "pct bar range range" "loc stat stat stat" "qa qa qa qa"!important}
+.proto:not(#v2) .scr .cc.v5:not(.hcc) .v5k{justify-self:start!important;white-space:nowrap!important;margin-left:-200px!important}
+.proto:not(#v2) .scr .cc.v5:not(.hcc) .ccs2{justify-self:end!important}
+
+/* notifications: a small red count right after the word; the row's arrow stays alone and lines up with every other row */
+.proto:not(#v2) .scr .rw .ntt{display:inline-flex!important;align-items:center!important;gap:6px!important}
+.proto:not(#v2) .scr .rw .ntt .nb{min-width:16px!important;height:16px!important;padding:0 4px!important;border-radius:8px!important;box-sizing:border-box!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;font:600 10px/16px var(--numf)!important;color:#fff!important;background:#FB4118!important;font-style:normal!important}
+
+/* status bar tone (sbtone.js): white over the band, dark once the light page is behind it; the soft fade only in dark mode */
+.proto:not(#v2) .screen .sb,.proto:not(#v2) .screen .sb *{transition:color .2s,border-color .2s}
+.proto:not(#v2) .screen .sb::before{transition:opacity .2s}
+.proto:not(#v2) .screen:not(.sbd) .sb::before{opacity:0!important}
+.proto:not(#v2) .screen.sbd .sb,.proto:not(#v2) .screen.sbd .sb span:not(.di){color:#262626!important;border-color:#262626!important}
+.proto:not(#v2) .screen.sbd .sb .bt::before,.proto:not(#v2) .screen.sbd .sb .bt::after{background:#262626!important;border-color:#262626!important}
+
+/* scan button: the same upward shadow as the bar it sits on */
+.proto:not(#v2) .tabs .aibtn{box-shadow:0 0 0 4px #fff,0 -1px 2px rgba(38,38,38,.04),0 -10px 24px -10px rgba(38,38,38,.22)!important}
+
+/* % is part of the number: same font, size, weight and colour as the digits */
+.proto:not(#v2) .scr .v5p sup,.proto:not(#v2) .scr .cg-nums>div:first-child b em,.proto:not(#v2) .scr .c4-stats b[dir=ltr] em{font:inherit!important;color:inherit!important;letter-spacing:inherit!important;margin:0!important}
+/* home chips: the 3D icons' drawn part sits ~1px above the letters (measured ink, 03.12) -> lower them 1px */
+.proto:not(#v2) .scr .chips .chip img{transform:translateY(1px)}
+
+/* ---- home promo carousel (Eden 06.12, final): the cards stay exactly as they were (colours, ink, eyebrow, button).
+   Only the titles are fixed: 16 Bold in a 2-line slot, so the details line and button sit at the same height in every card. */
+.proto:not(#v2) .scr .pr>b{min-height:44px!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+
+/* section titles never carry an arrow (only "בשבילך" had one) */
+.proto:not(#v2) .scr .fsec svg{display:none!important}
+</style>
+<style data-layer="type-pass">
+/* type pass 17.12 · see concepts/build/apply_type_pass.py for the scale */
+/* sheet title 18/24 Bold */
+.proto:not(#v2):not(#x):not(#y) .c8-sh>b{font-size:18px!important;line-height:24px!important;font-weight:700!important}
+/* card title 16/22 Bold */
+.proto:not(#v2):not(#x):not(#y) .hct>b,.proto:not(#v2):not(#x):not(#y) .c8-nx>b,.proto:not(#v2):not(#x):not(#y) .rw.tot>span:first-child,.proto:not(#v2):not(#x):not(#y) .cc .ccnm,.proto:not(#v2):not(#x):not(#y) .cx-tt>b{font-size:16px!important;line-height:22px!important;font-weight:700!important}
+/* promo title, wraps to two lines: 16/20 Bold */
+.proto:not(#v2):not(#x):not(#y) .pr>b{font-size:16px!important;line-height:20px!important;font-weight:700!important;min-height:0!important}
+/* promo card: text block centred */
+.proto:not(#v2):not(#x):not(#y) .pr{justify-content:center!important}
+/* total on the receipt: digits */
+.proto:not(#v2):not(#x):not(#y) .rw.tot>span.v{font-family:var(--numf)!important;font-size:16px!important;line-height:22px!important;font-weight:600!important}
+/* group header / strong line 14/20 Bold */
+.proto:not(#v2):not(#x):not(#y) .c8-dt>b,.proto:not(#v2):not(#x):not(#y) .c8-tt>b,.proto:not(#v2):not(#x):not(#y) .gh>b,.proto:not(#v2):not(#x):not(#y) .scalt,.proto:not(#v2):not(#x):not(#y) .sesb>span,.proto:not(#v2):not(#x):not(#y) .addrow,.proto:not(#v2):not(#x):not(#y) .sv-b,.proto:not(#v2):not(#x):not(#y) .c8-fbtn>span,.proto:not(#v2):not(#x):not(#y) .nrw>span>b,.proto:not(#v2):not(#x):not(#y) .c8-seg>button.on,.proto:not(#v2):not(#x):not(#y) .mfilt>span.on{font-size:14px!important;line-height:20px!important;font-weight:700!important}
+/* buttons 14 Bold (height comes from the button) */
+.proto:not(#v2):not(#x):not(#y) .c7-done,.proto:not(#v2):not(#x):not(#y) .c8-act>button{font-size:14px!important;font-weight:700!important}
+/* body 14/20 Regular */
+.proto:not(#v2):not(#x):not(#y) .c8-empty,.proto:not(#v2):not(#x):not(#y) .cx-actl>.act,.proto:not(#v2):not(#x):not(#y) .msearch,.proto:not(#v2):not(#x):not(#y) .c8-seg>button:not(.on),.proto:not(#v2):not(#x):not(#y) .mfilt>span:not(.on){font-size:14px!important;line-height:20px!important;font-weight:400!important}
+/* timer: digits */
+.proto:not(#v2):not(#x):not(#y) .cx-rec>.rt{font-family:var(--numf)!important;font-size:14px!important;line-height:20px!important;font-weight:600!important}
+/* secondary 12/16 Regular */
+.proto:not(#v2):not(#x):not(#y) .c6-ins-t>small,.proto:not(#v2):not(#x):not(#y) .c8-dt>small,.proto:not(#v2):not(#x):not(#y) .c8-fsum>small,.proto:not(#v2):not(#x):not(#y) .rtx>small,.proto:not(#v2):not(#x):not(#y) .sv-bt>small,.proto:not(#v2):not(#x):not(#y) .sv-tt>small,.proto:not(#v2):not(#x):not(#y) .sv-none,.proto:not(#v2):not(#x):not(#y) .c8-from,.proto:not(#v2):not(#x):not(#y) .c8-to,.proto:not(#v2):not(#x):not(#y) .c8-note,.proto:not(#v2):not(#x):not(#y) .pr>small,.proto:not(#v2):not(#x):not(#y) .rcpt>small,.proto:not(#v2):not(#x):not(#y) .sesb>small,.proto:not(#v2):not(#x):not(#y) .cx-att>.att,.proto:not(#v2):not(#x):not(#y) .hct>small,.proto:not(#v2):not(#x):not(#y) .rin>small,.proto:not(#v2):not(#x):not(#y) .cx-acth,.proto:not(#v2):not(#x):not(#y) .rnote,.proto:not(#v2):not(#x):not(#y) .svct>small,.proto:not(#v2):not(#x):not(#y) .v5l>em,.proto:not(#v2):not(#x):not(#y) .tx>small.tdue,.proto:not(#v2):not(#x):not(#y) .c8-nx>em,.proto:not(#v2):not(#x):not(#y) .c8-rng small,.proto:not(#v2):not(#x):not(#y) .c8-tt>span{font-size:12px!important;line-height:16px!important;font-weight:400!important}
+/* tag / kicker / small link 12/16 Bold */
+.proto:not(#v2):not(#x):not(#y) .prb,.proto:not(#v2):not(#x):not(#y) .c6-link,.proto:not(#v2):not(#x):not(#y) .nextd>.k,.proto:not(#v2):not(#x):not(#y) .cx-fu>span,.proto:not(#v2):not(#x):not(#y) .cx-sev>.pill,.proto:not(#v2):not(#x):not(#y) .nrw>em,.proto:not(#v2):not(#x):not(#y) .pfe,.proto:not(#v2):not(#x):not(#y) .prk,.proto:not(#v2):not(#x):not(#y) .plugs>b,.proto:not(#v2):not(#x):not(#y) .rtag,.proto:not(#v2):not(#x):not(#y) .sv-live>em,.proto:not(#v2):not(#x):not(#y) .sv-steps>li>b{font-size:12px!important;line-height:16px!important;font-weight:700!important}
+/* small button label 12 Bold */
+.proto:not(#v2):not(#x):not(#y) .hbt>b{font-size:12px!important;font-weight:700!important}
+/* caption 11/14 Regular */
+.proto:not(#v2):not(#x):not(#y) .v5ku,.proto:not(#v2):not(#x):not(#y) .c8-fine{font-size:11px!important;line-height:14px!important;font-weight:400!important}
+/* small status 11/14 Bold */
+.proto:not(#v2):not(#x):not(#y) .c6-tag,.proto:not(#v2):not(#x):not(#y) .rtx>em{font-size:11px!important;line-height:14px!important;font-weight:700!important}
+/* location link in the car card: ink, Regular, underlined */
+.proto:not(#v2):not(#x):not(#y) .cc.v5 a.v5k.v5k2 .v5kt{font-size:12px!important;line-height:16px!important;font-weight:400!important;color:#262626!important;text-decoration:underline!important;text-decoration-color:rgba(38,38,38,.35)!important;text-decoration-thickness:1px!important;text-underline-offset:4px!important}
+/* location link: pin and arrow stay turquoise */
+.proto:not(#v2):not(#x):not(#y) .cc.v5 a.v5k.v5k2>svg{color:#00BDBB!important}
+/* digits in the range row: Semibold */
+.proto:not(#v2):not(#x):not(#y) .v5r>b{font-weight:600!important}
+</style>
+<style data-layer="pill-rule">html:not(#a):not(#b):not(#c) .btn{border-radius:999px!important}</style></body>
+</html>

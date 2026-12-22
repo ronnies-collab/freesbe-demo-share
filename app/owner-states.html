@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Freesbe · ארבעת המצבים של בעל רכב</title>
+<style>
+@font-face{font-family:"Erica";src:url(v2/fonts/EricaSansFOT-Bold.ttf) format("truetype");font-weight:700}
+*{box-sizing:border-box}html,body{margin:0;background:#EEF2F3;color:#262626;font:15px/1.5 -apple-system,system-ui,sans-serif}
+.top{padding:28px 24px 8px;text-align:center}.back{display:inline-block;margin-bottom:12px;font-size:13px;font-weight:700;color:#368E8D;text-decoration:none;border:1px solid #CFE3E4;border-radius:999px;padding:7px 14px}
+.top h1{margin:0 0 6px;font:700 26px/1.25 "Erica",-apple-system,sans-serif;text-wrap:balance}.top p{margin:0 auto;color:#6B7375;max-width:660px;text-wrap:pretty}
+.sw{display:inline-flex;gap:4px;margin-top:18px;padding:4px;border-radius:999px;background:#DDE5E6;flex-wrap:wrap;justify-content:center}
+.sw button{border:0;background:none;font:700 14px/20px inherit;font-family:inherit;padding:8px 18px;border-radius:999px;color:#4A5153;cursor:pointer}
+.sw button.on{background:#fff;color:#262626;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.row{display:flex;justify-content:safe center;align-items:flex-start;gap:32px;padding:22px 20px 60px;overflow-x:auto}
+.col{flex:none;width:356px;display:flex;flex-direction:column;gap:14px}
+.hd{padding:10px 4px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-height:62px}.hd b{font-size:18px}.hd small{display:block;color:#6B7375;font-size:12.5px;text-wrap:pretty}
+.tag{flex:none;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;background:#E5F6F8;color:#368E8D}.tag.g{background:#E3E8EA;color:#555}
+.open{align-self:flex-start;font-size:13px;font-weight:700;color:#368E8D;text-decoration:none;border:1px solid #CFE3E4;border-radius:999px;padding:7px 14px;background:#fff}
+.ph{width:356px;border-radius:46px;padding:8px;background:#1d1d1f;box-shadow:0 24px 50px -20px rgba(0,0,0,.45)}
+.ph iframe{display:block;width:340px;height:736px;border:0;border-radius:38px;background:#fff}
+.pc{margin:0;padding:0 4px;list-style:none;display:grid;gap:6px;font-size:13.5px;color:#4A5153}
+.pc li{display:flex;gap:8px;align-items:baseline}.pc i{flex:none;font-style:normal;font-weight:700;width:14px;text-align:center}.pc .y i{color:#2C8E8C}.pc .n i{color:#A05A2C}
+</style></head><body>
+<div class="top"><a class="back" href="index.html">→ חזרה לאפליקציה</a><h1>ארבעת המצבים של בעל רכב</h1><p>אותו משתמש בארבעה מצבים, זה לצד זה. הטלפונים חיים: אפשר ללחוץ ולגלול בתוך כל אחד. הכפתורים למטה מעבירים את כולם יחד לאותו מסך.</p>
+<div class="sw" role="group"><button type="button" class="on" data-s="home">בית</button><button type="button" data-s="cars">הרכב שלי</button><button type="button" data-s="about">על הרכב</button><button type="button" data-s="more">אזור אישי</button></div></div>
+<div class="row">
+<section class="col"><div class="hd"><div><b>חשמלי · עם פוינטר</b><small>XPeng G6 · המצב המלא</small></div><span class="tag g">הבסיס</span></div><div class="ph"><iframe data-f="fh-c-daniel.html" title="חשמלי עם פוינטר"></iframe></div>
+<ul class="pc"><li class="y"><i>+</i>סוללה, טווח ומיקום</li><li class="y"><i>+</i>עמדת טעינה ביתית</li><li class="y"><i>+</i>נסיעות ומצב הרכב</li></ul></section>
+<section class="col"><div class="hd"><div><b>חשמלי · בלי פוינטר</b><small>XPeng G6 · בלי נתונים חיים</small></div><span class="tag">חדש</span></div><div class="ph"><iframe data-f="fh-c-ev-nop.html" title="חשמלי בלי פוינטר"></iframe></div>
+<ul class="pc"><li class="n"><i>−</i>בלי סוללה, טווח ומיקום</li><li class="y"><i>+</i>עמדת טעינה ביתית</li><li class="n"><i>−</i>בלי נסיעות ומצב הרכב</li></ul></section>
+<section class="col"><div class="hd"><div><b>בנזין · עם פוינטר</b><small>Tiggo 7 Pro · דלק במקום סוללה</small></div><span class="tag">חדש</span></div><div class="ph"><iframe data-f="fh-c-ice-p.html" title="בנזין עם פוינטר"></iframe></div>
+<ul class="pc"><li class="y"><i>+</i>דלק, טווח ומיקום</li><li class="y"><i>+</i>רכב אחד: "הרכב שלי" נפתח ישר על הרכב</li><li class="n"><i>−</i>בלי עמדה ובלי תוכן על טעינה</li><li class="y"><i>+</i>נסיעות ומצב הרכב</li></ul></section>
+<section class="col"><div class="hd"><div><b>בנזין · בלי פוינטר</b><small>Tiggo 7 Pro · המצב הבסיסי ביותר</small></div><span class="tag">חדש</span></div><div class="ph"><iframe data-f="fh-c-ice-nop.html" title="בנזין בלי פוינטר"></iframe></div>
+<ul class="pc"><li class="n"><i>−</i>בלי דלק, טווח ומיקום</li><li class="n"><i>−</i>בלי עמדה ובלי תוכן על טעינה</li><li class="n"><i>−</i>בלי נסיעות ומצב הרכב</li></ul></section>
+</div>
+<script>
+var FIT='html .pbar,html .pfoot{display:none!important}html,body{overflow:hidden!important}html body .stagewrap{position:static!important;display:block!important;padding:0!important;margin:0!important;overflow:visible!important}html body .stagewrap>.stage{transform:none!important;margin:0!important;height:736px!important}.scr,.scr .phone,.scr .screen{height:736px!important;max-height:none!important}.scr .phone{border-radius:0!important;box-shadow:none!important}';
+var B=Date.now();
+function fit(f){try{var d=f.contentDocument;if(!d||!d.head||d.getElementById('os-fit'))return;var s=d.createElement('style');s.id='os-fit';s.textContent=FIT;d.head.appendChild(s);}catch(e){}}
+function load(f,scr){if(scr==='cars'&&/ice/.test(f.dataset.f))scr='about';f.src='v2/'+f.dataset.f+'?embed=1&os='+scr+'&b='+B+'#s='+scr;}
+document.querySelectorAll('iframe[data-f]').forEach(function(f){
+ f.addEventListener('load',function(){[0,150,600].forEach(function(t){setTimeout(function(){fit(f)},t)});});load(f,'home');});
+document.querySelectorAll('.sw button').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.sw button').forEach(function(x){x.classList.toggle('on',x===b);});
+ document.querySelectorAll('iframe[data-f]').forEach(function(f){load(f,b.dataset.s);});});});
+</script></body></html>
