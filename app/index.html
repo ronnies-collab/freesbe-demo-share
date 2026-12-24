@@ -71,6 +71,7 @@ button:focus-visible{outline:2px solid var(--tq-d);outline-offset:2px}
       ['docs','מסמכים','fh-c-daniel.html#s=docs'],['rental','השכרה','fh-c-daniel.html#s=rental'],['events','אירועים','fh-c-daniel.html#s=events'],
       ['lights','מקרא נורות','fh-c-daniel.html#s=lights'],['more','אזור אישי','fh-c-daniel.html#s=more'],['ai','עוזר AI','fh-c-daniel.html#s=ai'],['aichat','שיחה עם AI','fh-c-daniel.html#s=aichat']]],
     ['בעל רכב · עוד מצבים',[['evnop','חשמלי בלי פוינטר','fh-c-ev-nop.html'],['icep','בנזין עם פוינטר','fh-c-ice-p.html'],['icenop','בנזין בלי פוינטר','fh-c-ice-nop.html']]],
+    ['בעלות + ליסינג',[['multi','שני רכבים, שני עולמות','fh-c-multi.html']]],
     ['ליסינג',[
       ['lhome','בית','fh-c-leasing.html'],['lcars','הרכב שלי','fh-c-leasing.html#s=cars'],['labout','על הרכב','fh-c-leasing.html#s=about'],
       ['lservice','טיפולים ופניות','fh-c-leasing.html#s=service'],['lfinance','הליסינג שלי','fh-c-leasing.html#s=finance'],
@@ -79,7 +80,7 @@ button:focus-visible{outline:2px solid var(--tq-d);outline-offset:2px}
       ['lmore','אזור אישי','fh-c-leasing.html#s=more'],['lai','עוזר AI','fh-c-leasing.html#s=ai']]],
     ['עוד משתמשים',[['phome','רק עמדה בבית','fh-c-home.html'],['pcharge','אין כלום, רוצה להטעין','fh-c-charge.html'],['pnew','נרשמה, עוד בלי רכב','fh-c-new.html']]]
   ];
-  var BASIC=['login','home','phome','pcharge','pnew','evnop','icep','icenop'];          // the original prototype has no deep links
+  var BASIC=['login','home','phome','pcharge','pnew','multi','evnop','icep','icenop'];          // the original prototype has no deep links
   // V2 = the teammate's version: his own 13 screens, opened through his own menu
   var TEAM=[['כניסה',[['login','כניסה','index.html#s=login'],['guest','מה יש לך?','index.html#s=guest']]],
     ['האפליקציה',[['home','בית','index.html#s=home'],['energy','טעינה','index.html#s=energy'],['map','מפת עמדות','index.html#s=map'],
@@ -105,7 +106,7 @@ button:focus-visible{outline:2px solid var(--tq-d);outline-offset:2px}
   function has(v,s){ return !v.only||v.only.indexOf(s)>-1; }
   function menu(v){ return v.menu||ALL; }
   function file(s,v){ var M=menu(v||V(state.v)); for(var g=0;g<M.length;g++) for(var i=0;i<M[g][1].length;i++) if(M[g][1][i][0]===s) return M[g][1][i][2]; return null; }
-  var BUST='&b=1797983600';   // build stamp (client build sets it) so phones never show a cached page after an update
+  var BUST='&b=1797990000';   // build stamp (client build sets it) so phones never show a cached page after an update
   function src(v,s){ var f=file(s,v), h=f.indexOf('#'), q='?embed=1'+BUST; return v.id+'/'+(h<0?f+q:f.slice(0,h)+q+f.slice(h)); }
   function render(){
     var v=V(state.v); if(!file(state.s,v)||!has(v,state.s)) state.s='home';
