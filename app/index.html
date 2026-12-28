@@ -106,7 +106,7 @@ button:focus-visible{outline:2px solid var(--tq-d);outline-offset:2px}
   function has(v,s){ return !v.only||v.only.indexOf(s)>-1; }
   function menu(v){ return v.menu||ALL; }
   function file(s,v){ var M=menu(v||V(state.v)); for(var g=0;g<M.length;g++) for(var i=0;i<M[g][1].length;i++) if(M[g][1][i][0]===s) return M[g][1][i][2]; return null; }
-  var BUST='&b=1797996000';   // build stamp (client build sets it) so phones never show a cached page after an update
+  var BUST='&b=1797996600';   // build stamp (client build sets it) so phones never show a cached page after an update
   function src(v,s){ var f=file(s,v), h=f.indexOf('#'), q='?embed=1'+BUST; return v.id+'/'+(h<0?f+q:f.slice(0,h)+q+f.slice(h)); }
   function render(){
     var v=V(state.v); if(!file(state.s,v)||!has(v,state.s)) state.s='home';
