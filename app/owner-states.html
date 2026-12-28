@@ -2,12 +2,12 @@
 <style>
 @font-face{font-family:"Erica";src:url(v2/fonts/EricaSansFOT-Bold.ttf) format("truetype");font-weight:700}
 *{box-sizing:border-box}html,body{margin:0;background:#EEF2F3;color:#262626;font:15px/1.5 -apple-system,system-ui,sans-serif}
-.top{padding:28px 24px 8px;text-align:center}.back{display:inline-block;margin-bottom:12px;font-size:13px;font-weight:700;color:#368E8D;text-decoration:none;border:1px solid #CFE3E4;border-radius:999px;padding:7px 14px}
+.top{padding:16px 24px 4px;text-align:center}.back{display:inline-block;margin-bottom:8px;font-size:13px;font-weight:700;color:#368E8D;text-decoration:none;border:1px solid #CFE3E4;border-radius:999px;padding:7px 14px}
 .top h1{margin:0 0 6px;font:700 26px/1.25 "Erica",-apple-system,sans-serif;text-wrap:balance}.top p{margin:0 auto;color:#6B7375;max-width:660px;text-wrap:pretty}
-.sw{display:inline-flex;gap:4px;margin-top:18px;padding:4px;border-radius:999px;background:#DDE5E6;flex-wrap:wrap;justify-content:center}
+.sw{display:inline-flex;gap:4px;margin-top:12px;padding:4px;border-radius:999px;background:#DDE5E6;flex-wrap:wrap;justify-content:center}
 .sw button{border:0;background:none;font:700 14px/20px inherit;font-family:inherit;padding:8px 18px;border-radius:999px;color:#4A5153;cursor:pointer}
 .sw button.on{background:#fff;color:#262626;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.row{display:flex;justify-content:safe center;align-items:flex-start;gap:32px;padding:22px 20px 60px;overflow-x:auto}
+.row{display:flex;justify-content:safe center;align-items:flex-start;gap:32px;padding:12px 20px 40px;overflow-x:auto}
 .col{flex:none;width:356px;display:flex;flex-direction:column;gap:14px}
 .hd{padding:10px 4px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-height:62px}.hd b{font-size:18px}.hd small{display:block;color:#6B7375;font-size:12.5px;text-wrap:pretty}
 .tag{flex:none;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;background:#E5F6F8;color:#368E8D}.tag.g{background:#E3E8EA;color:#555}
@@ -36,6 +36,8 @@ function fit(f){try{var d=f.contentDocument;if(!d||!d.head||d.getElementById('os
 function load(f,scr){if(scr==='cars'&&/ice/.test(f.dataset.f))scr='about';f.src='v2/'+f.dataset.f+'?embed=1&os='+scr+'&b='+B+'#s='+scr;}
 document.querySelectorAll('iframe[data-f]').forEach(function(f){
  f.addEventListener('load',function(){[0,150,600].forEach(function(t){setTimeout(function(){fit(f)},t)});});load(f,'home');});
+function fitRow(){var r=document.querySelector('.row'),top=document.querySelector('.top').offsetHeight,need=12+62+14+752+12,w=4*356+3*32+40;var z=Math.min(1,(window.innerHeight-top)/need,window.innerWidth/w);r.style.zoom=Math.max(.45,Math.round(z*100)/100);}
+fitRow();window.addEventListener('resize',fitRow);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitRow);
 document.querySelectorAll('.sw button').forEach(function(b){b.addEventListener('click',function(){
  document.querySelectorAll('.sw button').forEach(function(x){x.classList.toggle('on',x===b);});
  document.querySelectorAll('iframe[data-f]').forEach(function(f){load(f,b.dataset.s);});});});
