@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Freesbe · עמוד הבית בשני פונטים</title>
+<style>
+@font-face{font-family:"Erica";src:url(v2/fonts/EricaSansFOT-Bold.ttf) format("truetype");font-weight:700}
+*{box-sizing:border-box}html,body{margin:0;background:#EEF2F3;color:#262626;font:15px/1.5 -apple-system,system-ui,sans-serif}
+.top{padding:28px 24px 8px;text-align:center}.back{display:inline-block;margin-bottom:12px;font-size:13px;font-weight:700;color:#368E8D;text-decoration:none;border:1px solid #CFE3E4;border-radius:999px;padding:7px 14px}
+.top h1{margin:0 0 6px;font:700 26px/1.25 "Erica",-apple-system,sans-serif;text-wrap:balance}.top p{margin:0 auto;color:#6B7375;max-width:640px;text-wrap:pretty}
+.row{display:flex;justify-content:center;align-items:flex-start;gap:32px;padding:22px 20px 60px;overflow-x:auto}
+.col{flex:none;width:356px;display:flex;flex-direction:column;gap:14px}
+.hd{position:sticky;top:0;z-index:2;background:#EEF2F3;padding:10px 4px;display:flex;align-items:center;justify-content:space-between;gap:8px}.hd b{font-size:18px}.hd small{display:block;color:#6B7375;font-size:12.5px}
+.tag{flex:none;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;background:#E5F6F8;color:#368E8D}.tag.p{background:#FFF4DC;color:#8A6412}.tag.g{background:#E3E8EA;color:#555}
+.open{align-self:flex-start;font-size:13px;font-weight:700;color:#368E8D;text-decoration:none;border:1px solid #CFE3E4;border-radius:999px;padding:7px 14px;background:#fff}
+.ph{width:356px;border-radius:46px;padding:8px;background:#1d1d1f;box-shadow:0 24px 50px -20px rgba(0,0,0,.45)}
+.ph iframe{display:block;width:340px;height:736px;border:0;border-radius:38px;background:#fff}
+.ph.empty{background:none;box-shadow:none;border:2px dashed #C9D3D5;height:752px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:30px}
+.ph.empty b{font-size:16px}.ph.empty p{margin:0;color:#6B7375;font-size:14px;text-wrap:pretty}.ph.empty a{font-size:14px;font-weight:700;color:#368E8D;text-decoration:none;border:1px solid #BFE6E6;border-radius:999px;padding:9px 16px}
+</style></head><body>
+<div class="top"><a class="back" href="index.html">→ חזרה לאפליקציה</a><h1>עמוד הבית בשני פונטים</h1><p>אותו עמוד בית, מלא לכל אורכו. כל אפשרות היא פונט אחד לכל האפליקציה.</p></div>
+<div class="row">
+<section class="col"><div class="hd"><div><b>Erica</b><small>הפונט של היום (המספרים ב-SF)</small></div><span class="tag g">היום</span></div><a class="open" href="index.html#v2-home">לפתוח בגודל מלא ←</a><div class="ph"><iframe data-f="erica" title="Erica"></iframe></div></section>
+<section class="col"><div class="hd"><div><b>Rubik</b><small>Google Fonts</small></div><span class="tag">חינם</span></div><a class="open" href="index.html?font=rubik#v2-home">לפתוח בגודל מלא ←</a><div class="ph"><iframe data-f="rubik" title="Rubik"></iframe></div></section>
+</div>
+<script>
+var FONTS={rubik:`@font-face{font-family:"RubikC";src:url(../fonts-cmp/rubik-hebrew-300.woff2) format("woff2");font-weight:300;font-display:block;unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;size-adjust:92.5%;ascent-override:82.2%;descent-override:25.9%;line-gap-override:0%}
+@font-face{font-family:"RubikC";src:url(../fonts-cmp/rubik-latin-300.woff2) format("woff2");font-weight:300;font-display:block;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;size-adjust:92.5%;ascent-override:82.2%;descent-override:25.9%;line-gap-override:0%}
+@font-face{font-family:"RubikC";src:url(../fonts-cmp/rubik-hebrew-400.woff2) format("woff2");font-weight:400;font-display:block;unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;size-adjust:92.5%;ascent-override:82.2%;descent-override:25.9%;line-gap-override:0%}
+@font-face{font-family:"RubikC";src:url(../fonts-cmp/rubik-latin-400.woff2) format("woff2");font-weight:400;font-display:block;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;size-adjust:92.5%;ascent-override:82.2%;descent-override:25.9%;line-gap-override:0%}
+@font-face{font-family:"RubikC";src:url(../fonts-cmp/rubik-hebrew-500.woff2) format("woff2");font-weight:500;font-display:block;unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;size-adjust:92.5%;ascent-override:82.2%;descent-override:25.9%;line-gap-override:0%}
+@font-face{font-family:"RubikC";src:url(../fonts-cmp/rubik-latin-500.woff2) format("woff2");font-weight:500;font-display:block;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;size-adjust:92.5%;ascent-override:82.2%;descent-override:25.9%;line-gap-override:0%}
+@font-face{font-family:"RubikC";src:url(../fonts-cmp/rubik-hebrew-600.woff2) format("woff2");font-weight:600;font-display:block;unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;size-adjust:92.5%;ascent-override:82.2%;descent-override:25.9%;line-gap-override:0%}
+@font-face{font-family:"RubikC";src:url(../fonts-cmp/rubik-latin-600.woff2) format("woff2");font-weight:600;font-display:block;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;size-adjust:92.5%;ascent-override:82.2%;descent-override:25.9%;line-gap-override:0%}
+@font-face{font-family:"RubikC";src:url(../fonts-cmp/rubik-hebrew-700.woff2) format("woff2");font-weight:700;font-display:block;unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;size-adjust:92.5%;ascent-override:82.2%;descent-override:25.9%;line-gap-override:0%}
+@font-face{font-family:"RubikC";src:url(../fonts-cmp/rubik-latin-700.woff2) format("woff2");font-weight:700;font-display:block;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;size-adjust:92.5%;ascent-override:82.2%;descent-override:25.9%;line-gap-override:0%}`};
+var NAME={rubik:'"RubikC"'};
+function fit(f){try{var d=f.contentDocument;if(!d||!d.head)return;var k=f.dataset.f;
+ if(FONTS[k]&&!d.getElementById('cmp-font')){var p=d.createElement('style');p.id='cmp-font';var n=NAME[k]+',-apple-system,system-ui,sans-serif';
+  p.textContent=FONTS[k]+'html,html.erica{--sys:'+n+'!important}.proto{--numf:'+n+'!important}html body *:not(svg):not(svg *){font-family:'+n+'!important}';d.head.appendChild(p);}
+ var c=d.querySelector('.scr[data-k="home"] .content');var last=c&&c.lastElementChild;var H=Math.max(736,last?Math.ceil(last.offsetTop+last.offsetHeight+parseFloat(getComputedStyle(c).paddingBottom)):736);
+ var s=d.getElementById('cmp-fit');if(!s){s=d.createElement('style');s.id='cmp-fit';d.head.appendChild(s);}
+ s.textContent='html .pbar,html .pfoot{display:none!important}html,body{overflow:hidden!important}html body .stagewrap{position:static!important;display:block!important;padding:0!important;margin:0!important;overflow:visible!important}html body .stagewrap>.stage{transform:none!important;margin:0!important;height:'+H+'px!important}.scr[data-k="home"],.scr[data-k="home"] .phone,.scr[data-k="home"] .screen{height:'+H+'px!important;max-height:none!important}.scr[data-k="home"] .phone{border-radius:0!important;box-shadow:none!important}';
+ f.style.height=H+'px';
+}catch(e){}}
+document.querySelectorAll('iframe[data-f]').forEach(function(f){
+ f.addEventListener('load',function(){[0,150,600,1500].forEach(function(t){setTimeout(function(){fit(f)},t)});});
+ f.src='v2/fh-c-daniel.html?embed=1&cmp='+f.dataset.f+'#s=home';});
+</script></body></html>

@@ -51,7 +51,7 @@ button:focus-visible{outline:2px solid var(--tq-d);outline-offset:2px}
 
 <header class="top">
   <img src="v2/img/freesbe-wordmark.svg" alt="freesbe">
-  <div style="display:flex;align-items:center;gap:10px"><a href="owner-states.html" style="font-size:13px;font-weight:700;color:var(--tq-d);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;white-space:nowrap">4 מצבי בעל רכב</a><div class="vers" id="vers" role="group" aria-label="גרסה" hidden></div></div>
+  <div style="display:flex;align-items:center;gap:10px"><div class="fsw" id="fsw" role="group" aria-label="פונט"><button type="button" data-f="erica">Erica</button><button type="button" data-f="rubik">Rubik</button></div><a class="fcmp" href="fonts.html">השוואת פונטים</a><a class="fcmp" href="owner-states.html">4 מצבי בעל רכב</a><div class="vers" id="vers" role="group" aria-label="גרסה" hidden></div></div>
 </header>
 <div class="main">
   <nav class="nav" id="nav" aria-label="עמודים"></nav>
@@ -131,6 +131,26 @@ button:focus-visible{outline:2px solid var(--tq-d);outline-offset:2px}
       +'html body .stagewrap > .stage{transform:scale('+k+')!important;transform-origin:center!important;margin:'+((k-1)*368)+'px '+((k-1)*170)+'px!important}';
   }catch(e){} }
 
+  // 09.12 font switcher: shows every screen in Erica (today) or Rubik (free). Nothing in the app files changes.
+  var FCSS={rubik:`@font-face{font-family:"RubikC";src:url(../fonts-cmp/rubik-hebrew-300.woff2) format("woff2");font-weight:300;font-display:block;unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;size-adjust:92.5%;ascent-override:82.2%;descent-override:25.9%;line-gap-override:0%}
+@font-face{font-family:"RubikC";src:url(../fonts-cmp/rubik-latin-300.woff2) format("woff2");font-weight:300;font-display:block;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;size-adjust:92.5%;ascent-override:82.2%;descent-override:25.9%;line-gap-override:0%}
+@font-face{font-family:"RubikC";src:url(../fonts-cmp/rubik-hebrew-400.woff2) format("woff2");font-weight:400;font-display:block;unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;size-adjust:92.5%;ascent-override:82.2%;descent-override:25.9%;line-gap-override:0%}
+@font-face{font-family:"RubikC";src:url(../fonts-cmp/rubik-latin-400.woff2) format("woff2");font-weight:400;font-display:block;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;size-adjust:92.5%;ascent-override:82.2%;descent-override:25.9%;line-gap-override:0%}
+@font-face{font-family:"RubikC";src:url(../fonts-cmp/rubik-hebrew-500.woff2) format("woff2");font-weight:500;font-display:block;unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;size-adjust:92.5%;ascent-override:82.2%;descent-override:25.9%;line-gap-override:0%}
+@font-face{font-family:"RubikC";src:url(../fonts-cmp/rubik-latin-500.woff2) format("woff2");font-weight:500;font-display:block;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;size-adjust:92.5%;ascent-override:82.2%;descent-override:25.9%;line-gap-override:0%}
+@font-face{font-family:"RubikC";src:url(../fonts-cmp/rubik-hebrew-600.woff2) format("woff2");font-weight:600;font-display:block;unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;size-adjust:92.5%;ascent-override:82.2%;descent-override:25.9%;line-gap-override:0%}
+@font-face{font-family:"RubikC";src:url(../fonts-cmp/rubik-latin-600.woff2) format("woff2");font-weight:600;font-display:block;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;size-adjust:92.5%;ascent-override:82.2%;descent-override:25.9%;line-gap-override:0%}
+@font-face{font-family:"RubikC";src:url(../fonts-cmp/rubik-hebrew-700.woff2) format("woff2");font-weight:700;font-display:block;unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;size-adjust:92.5%;ascent-override:82.2%;descent-override:25.9%;line-gap-override:0%}
+@font-face{font-family:"RubikC";src:url(../fonts-cmp/rubik-latin-700.woff2) format("woff2");font-weight:700;font-display:block;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;size-adjust:92.5%;ascent-override:82.2%;descent-override:25.9%;line-gap-override:0%}`}, FNAME={rubik:'"RubikC"'};
+  var font=(/[?&]font=(rubik)/.exec(location.search)||[])[1]||'erica', fsw=document.getElementById('fsw');
+  function paintF(){ [].forEach.call(fsw.children,function(b){ b.setAttribute('aria-pressed',b.dataset.f===font); }); }
+  function applyFont(){ try{ var d=frame.contentDocument; if(!d||!d.head) return; var el=d.getElementById('vw-font');
+    if(font==='erica'){ if(el) el.remove(); return; } if(!el){ el=d.createElement('style'); el.id='vw-font'; d.head.appendChild(el); }
+    var n=FNAME[font]+',-apple-system,system-ui,sans-serif';
+    el.textContent=FCSS[font]+'html,html.erica{--sys:'+n+'!important}.proto{--numf:'+n+'!important}html body *:not(svg):not(svg *){font-family:'+n+'!important}'; }catch(e){} }
+  [].forEach.call(fsw.children,function(b){ b.onclick=function(){ font=b.dataset.f; paintF(); applyFont();
+    var q=font==='erica'?'':'?font='+font; history.replaceState(null,'',location.pathname+q+location.hash); }; });
+  paintF(); frame.addEventListener('load',applyFont);
   addEventListener('resize',function(){ fit(); setTimeout(fit,120); });
   frame.addEventListener('load',function(){ fit(); setTimeout(fit,80); setTimeout(fit,500); try{
     // the original login page has no embed mode: hide its page bar here (the file itself stays untouched)
